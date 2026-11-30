@@ -502,6 +502,23 @@ async function main() {
             "baustelle",
           ),
         );
+        await page
+          .getByRole("button", { name: "Eine andere Welt", exact: true })
+          .click();
+        await page
+          .getByRole("button", { name: "Die Dino-Insel bei Ebbe", exact: true })
+          .click();
+        assert.equal(
+          await page.locator(".seek-scene").getAttribute("src"),
+          "templates/find/tideninsel.webp",
+        );
+        const figures = await page
+          .locator(".seek-friend")
+          .evaluateAll((buttons) => buttons.map((button) => button.dataset.friend));
+        assert.equal(figures.length, 5);
+        assert.ok(
+          figures.every((file) => file.startsWith("templates/find/sprites/dino-")),
+        );
       },
     );
     await check(

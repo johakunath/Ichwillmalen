@@ -1,0 +1,175 @@
+{
+  "set": "expansion-puzzle",
+  "variants": 1,
+  "target": {
+    "section": "puzzle",
+    "dir": "templates/puzzle"
+  },
+  "jobs": [
+    {
+      "id": "seilbahn-kueste",
+      "name": "Die Seilbahn am Meer",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 1897,
+      "subject": "A seaside funicular railway arriving at an island cliff garden, in a wide elevated storybook view. A single cherry red cable car with plain front windows on track running diagonally in the middle, lavender terraced flower garden at left, yellow station with striped awning at right, bright teal sea below, stone steps and pink succulents at the bottom, white clouds with flying gulls above. Every corner has its own motif, colour and texture. One rich little travel story with softly textured hand-painted light.",
+      "theme": "vehicles",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "flussmarkt",
+      "name": "Der schwimmende Markt",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9354,
+      "subject": "A handful of distinct little wooden market boats with baskets of golden fruit and ochre fabric canopies in an emerald river town. Rose-coloured steps at one side, a tall arched stone bridge in the distance, ducks and water lilies in a lower corner. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "everyday",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "kanalschleuse",
+      "name": "Durch die Kanalschleuse",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9491,
+      "subject": "A blue narrowboat in a canal lock with tall brown timber gates, brick side walls and a towpath. A quiet lockkeeper in a green coat on the path, yellow cottage in one corner, scarlet poppies below, a bend and hills beyond the other gate. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "vehicles",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "drachenflieger",
+      "name": "Der kleine Segelflugplatz",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 24401,
+      "subject": "A single full-sized white glider with long narrow straight wings and a closed blue tinted cockpit rests on green grass diagonally in the middle of a small hilltop aerodrome. A scarlet windsock on a pole upper left, a low aqua wooden open garage at right with a rolled yellow glider transport trailer well away from the single white aircraft, purple flowers below left, pink hills and clouds in upper background. Painted gouache picture book, bright kind color, all four corners distinct, continuous single scene.",
+      "theme": "vehicles",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "kuerbishof",
+      "name": "Die Kürbisse gehen auf Reisen",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9765,
+      "subject": "A harvest barn with a sunny sorting table full of round orange pumpkins, boxes on the left wall, children and adults in coloured smocks sorting by size, a broad teal barn door and a cream cat asleep in a high open window, lively foreground textures. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "everyday",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "brunnenhof",
+      "name": "Der Brunnenhof am Abend",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9902,
+      "subject": "A courtyard of jewel-toned paper lanterns in an old Mediterranean village at twilight. A purple tiled fountain at the centre, peach stairs and a blue arch in different corners, flowering jasmine, reflections and small swallows far back. Calm luminous light. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "nature",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "baustein-werkstatt",
+      "name": "Die Baustein-Werkstatt",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 10039,
+      "subject": "A busy toy workshop with oversized generic rectangular toy bricks with plain round studs, laid in separate colour groups on a wooden floor. A half-built arched tram shed near a blue toy tram, plain square windows. Red tool shelf, green finished tower, large loose yellow pillars and blue bins at different corners. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "bricks",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "gezeitenbecken",
+      "name": "Was das Meer zurücklässt",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 10176,
+      "subject": "A view down at a rich ocean tidepool. Two little black and white shore birds on the upper edge, pale turquoise water, violet mussels and sea glass to the left, orange sea stars on warm grey rocks in the foreground, green strands and rose coral at the right. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "animals",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "bootswerft",
+      "name": "In der kleinen Bootswerft",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 25086,
+      "subject": "A storybook wooden boat repair yard on completely dry flat yellow gravel directly BESIDE the teal tidal river, large wide three-quarter view. A red canoe sitting on two wooden sawhorses on the dry beige quay to left of centre, small freshly painted blue and orange buoy shapes along the wall upper left, a low aqua shed at upper right, one yellow boat far out on the WATER in the back. Curving shore and brightly coloured shapes in each corner, dark brown contours and softly textured gouache.",
+      "theme": "vehicles",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "fahrradwerkstatt",
+      "name": "Fahrräder in der Hinterhofwerkstatt",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 10450,
+      "subject": "A light-filled neighbourhood bicycle workshop with an open mint garage, two clearly distinct bicycles on stands, hanging wheels on one wall, a child with red helmet and an adult in blue overalls looking at a yellow bike by a low workbench. Rust-coloured brick, notice-free blank walls, flowers outside. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "vehicles",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "steinbruch",
+      "name": "Im weichen Sandsteinbruch",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 10587,
+      "subject": "Stacked pastel stone blocks in a shallow terraced quarry. A little red rock conveyor stretches from one separate blue hopper below to a gravel pile far away. Timber work shed, striped lavender rock, ochre paths, prickly plants and clear sky in different corners. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "vehicles",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "baumschule",
+      "name": "Die junge Baumschule",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 10724,
+      "subject": "A busy tree nursery at the edge of a forest with oak seedlings of different shapes in neat open rows, small wooden wagons, children watering from turquoise cans, a shaded red garden shed, birch leaves, seed trays and smooth pebble footpaths. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "nature",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "wasserhalt-wueste",
+      "name": "Wasserstopp in der Wüste",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 25634,
+      "subject": "Full side-view picture-book illustration of a forest green old steam locomotive and lemon yellow passenger coach stopped at a desert rail stop. The long black cylindrical boiler is seen exactly from the side with one straight smokestack. Separate tall water tower on brown wooden trestles stands BEHIND the railway at upper right. Dry red ochre desert and muted violet pink mesas, two emerald palms at alternate corners, apricot station house. Textured hand-painted watercolour gouache, clean dark brown contours, whole scene fills the page. A technical steam engine in complete true side profile.",
+      "theme": "vehicles",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "ballonhalle",
+      "name": "Die Heißluftballon-Halle",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 10998,
+      "subject": "Inside a broad hangar whose door frames an open meadow. Red, violet and yellow striped hot-air balloon fabrics spread over different parts of a wooden floor, wicker baskets at left and right well apart, a worker carrying a rolled patch, a wind sock outside, rows of skylights, broad distinctive shapes. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "vehicles",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "sternwarte",
+      "name": "Die Sternwarte auf dem Hochplateau",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 11135,
+      "subject": "A busy but calm observatory campus on a high desert plateau at sunset. Rounded white dome upper left, silver telescope roof upper right, moss-green terraces, an ochre stair spiral, peach boulders and blue-violet clouds. Quiet observers by a railing. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. A visually rich scene. Every corner has its own motif, silhouette and dominant colour so jigsaw pieces are easy to tell apart. The composition fills the frame.",
+      "theme": "nature",
+      "variants": 2,
+      "pick": 2
+    }
+  ]
+}

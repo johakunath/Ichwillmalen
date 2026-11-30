@@ -2,6 +2,12 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Picture expansion on 2026-11-30
+
+- The phase 0d selection is wired into the picture pickers. Export recipes are in `tools/art/jobs/expansion-*.json` and provenance is in `templates/SOURCES.md`.
+- Suchspaß worlds can share existing figures and props by theme. Cache `studio-v12` contains the expanded library. `npm run check` passed all 50 checks in Chrome. A separate offline browser check opened the new artwork in every active picture mode and verified colouring, puzzle and sticker placement, and Suchspaß draft restoration.
+- The phase is ready for PR review and tablet check ART-01 in [FEATURE-REQUESTS.md](FEATURE-REQUESTS.md).
+
 ## State on 2026-11-24
 
 - **Phases 0 and 0b are merged.** 53 new FLUX pictures ship: 25 colouring pages (with the new Space Shuttle), 16 Zauberwasser scenes, 12 Bilderpuzzle scenes (its own list now). 37 weak old pictures are retired: hidden from the pickers, files still cached so old drafts open. Sources in `templates/SOURCES.md`.
@@ -30,4 +36,4 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 
 ## Last validation
 
-2026-11-24, `npm run check` on this PC (Windows, Edge 158): 15 core and 34 browser checks passed. GitHub CI runs the same suites on Linux Chromium.
+See the phase 0d validation above. GitHub CI runs the project checks on Linux Chromium.

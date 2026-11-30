@@ -41,7 +41,7 @@ A different style on purpose:
 
 ## Content plan
 
-A subject is used once. "Count" is the number of final pictures; two variants are generated for each and the owner picks from contact sheets.
+A subject is used once. "Count" is the number of final pictures. Follow the [image pipeline](IMAGE_PIPELINE.md) when preparing contact sheets for the owner.
 
 | Activity | Image type | Subjects | Count |
 | --- | --- | --- | --- |

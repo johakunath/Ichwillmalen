@@ -5,7 +5,7 @@ How pictures for Ich will malen are made, checked and shipped. Written for any a
 ## Principle
 
 1. **Local first.** FLUX.2 klein 4B in the owner's ComfyUI (RTX 4070, 12 GB) is free, private and fast (10 to 25 seconds per picture at 1536×1024). Licence: Apache 2.0.
-2. **Two variants per picture, the owner picks** from a contact sheet. Taste is his call.
+2. **Show checked pictures on a contact sheet.** Offer two variants per picture from local image models for the owner to pick from. Show one checked version per picture from Codex ImageGen.
 3. **Codex only where FLUX keeps failing** after two prompt attempts. Ask the owner before using it; ChatGPT/Codex image generation uses his quota.
 4. **One path for every picture**, whoever made it: work folder → contact sheet → pick → export → manifest and source record.
 
@@ -72,7 +72,7 @@ Stickers: complete object, clean cut-out edge with no white fringe on a dark bac
 - **Never write "no faces" or anything about vehicles into a style text.** In the first batch the sentence "vehicles are machines without faces" made FLUX add little trucks to almost every scene, even the dinosaur jungle, and put faces on some of them. FLUX has no negative prompt here: naming a thing invites it. Describe what is there instead, in the subject of the one picture that needs it ("the front of the locomotive is a plain round black boiler door with one lamp").
 - **Trains, tugboats and brick toys get faces most often.** Give them a described plain front.
 - **Round windows on a rocket turn into eyes.** Ask for one small porthole near the tip.
-- **Cut-outs:** `export` removes the white that touches the picture edge (white inside the outline stays). A job with `"holes": true` also clears pure-white gaps enclosed by the figure (a digger arm); do not set it for figures with white bodies (ambulance, helicopter, astronaut).
+- **Cut-outs:** `export` removes the white that touches the picture edge. Lower the job's `white` threshold from 232 if a light backdrop shadow survives. A job with `"holes": true` also clears pure-white gaps enclosed by the figure, such as a digger arm. Leave it off for white-bodied figures such as ambulances and astronauts.
 - **Stage backgrounds grow faces** on houses, trees and toy bricks. Pick the clean variant, repair with `edit`, or crop the spot away.
 - **The word "sticker" adds a white border and a drop shadow.** The sticker style says "cut-out illustration" instead.
 - **Line art comes out clean** (no grey after clean-up), but detailed machines blow the region budget: the dino-in-digger samples had 50 to 65 areas and over 250 tiny ones, mostly track links; the easy brick car had 13 areas. Ask for "tracks drawn as one smooth band" and "very simple, only a few big shapes", then run `check`.
@@ -92,7 +92,7 @@ Screen every batch yourself before the owner sees it; in the first batch about o
 
 - **More variants:** raise `variants` on the job (new files get new seeds) and rewrite the subject. Dinosaurs and anything with a described pose need four to six.
 - **Repair instead of regenerating** when a picture is good except for one thing: `edit` uses the picture itself as reference and changes one detail. It removed faces from trains, a second planet Earth and scrambled lettering on signs in one try each. Say what should be there afterwards, not what to remove. It can shift colours when the instruction is broad ("all vans ..."), so name the object.
-- **Offer two:** per job, `show` lists the two variants to offer and `suggest` the one you would take. `picksheet` shows them as a and b under a number (A1, W3, P7) and the German name, with a green frame around the suggestion.
+- **Local model variants:** per job, `show` lists the two variants to offer and `suggest` the one you would take. `picksheet` shows them as a and b under a number (A1, W3, P7) and the German name, with a green frame around the suggestion.
 
 ## Pick, export and retire
 
@@ -103,6 +103,8 @@ Screen every batch yourself before the owner sees it; in the first batch about o
 ```
 
 `export` converts each picked variant to the format in the table above, writes it to the jobs file's `target.dir`, lists it first in the manifest section `target.section` (German `name`, `file`, `level`, `theme` from the job) and records it in `templates/SOURCES.md`. Running it again replaces the same entries. A Codex variant is picked by its suffix, for example `bagger=c1`.
+
+A hand-drawn variant uses a `v` suffix. Its job records `source_svg` with the editable source. Render that SVG to PNG at the generate size and run the line-art check before exporting.
 
 `retire` sets `"retired": true` on manifest entries. The pickers skip retired pictures, but the files stay in the repository and in the offline cache, and a saved draft that points to one still opens.
 
@@ -126,7 +128,7 @@ Codex gets the pictures FLUX is weak at. The list combines what the phase 0 samp
 
 - Read [ART_BIBLE.md](ART_BIBLE.md) first. Use the style text of the matching kind from `STYLES` in `tools/art/make_art.py` word for word, and attach the matching approved samples from `docs/art-samples/` (scene, line art, sticker) as style references, so Codex pictures and FLUX pictures look like one hand.
 - Take the subject and `id` from the jobs file; do not invent new subjects.
-- Save PNGs to `art-work/<set>/<id>_c1.png` and `_c2.png` (the `c` marks Codex variants) at the generate size in the table above. Stickers on plain white, not transparent: the cut-out is done by the pipeline.
+- Generate one picture per job and save the checked result to `art-work/<set>/<id>_c1.png` at the size in the table above. Use a plain white background for stickers so the pipeline can cut them out.
 - Run `make_art.py sheet art-work/<set>` and, for line art, `make_art.py check`. Report the sheet paths and the check numbers.
 - Do not edit `templates/manifest.json`, `sw.js` or app code, and do not commit anything from `art-work/`. Picking and exporting stay with the owner and the main session.
 - Record the tool and model you used for each id in your report, for `templates/SOURCES.md`.
