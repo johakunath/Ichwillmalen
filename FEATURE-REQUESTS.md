@@ -30,6 +30,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | 0b | First picture batch: Bunte Bilder, Zauberwasser, Bilderpuzzle (own list); export step; retire weak pictures from the pickers | Done, merged 2026-11-24; not yet seen on the tablet |
 | 0c | Remaining pictures: Klebewelten stickers and stages, Suchspaß worlds and sprites | Klebewelten done (40 stickers, 10 stages, tray on the left), not yet seen on the tablet. Suchspaß done as a hidden-picture game (4 worlds, 32 figures, 19 hiding things; owner chose "find them all in any order"), not yet seen on the tablet. |
 | 0d | 15 new pictures for each of the five active picture modes | Implemented and browser-tested. Klebewelten has ten stages and five figures in the chosen Spielzeugwelt style. The other four modes use Bilderbuch. Needs device validation. |
+| 0e | Picture clean-up after the owner's review of all 288 pictures | 11 weak pictures retired, the submarine relabelled, 17 replaced with Codex ImageGen (8 colouring pages, 2 stages, the Bergwacht world, 4 Suchspaß figures, 2 hiding things). Browser-tested; needs device validation. |
 | 1 | Home screen and app feel: illustrated cards, grouping (Malen, Spielen, Entdecken), transitions, palette; ask about optional sounds | Not started; mockup first |
 | 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Not started |
 | 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Not started; mockup and a natural ending for each |
@@ -45,6 +46,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | TAB-04 | Fullscreen and protection against leaving | Fullscreen from a new and a reopened picture; tools, camera, undo and picture survive. Install the app and test Android pinning with a PIN. |
 | PLAY-01 | Independent use and return visits | What he chooses, what he returns to, where he needs help, what frustrates him, whether he stops without trouble at an ending. |
 | ART-01 | Try the new pictures on the Tab S9 | Load the app once online and reopen it offline. Reveal the pear dinosaur, fill a sunflower-house window, place a piece in the lantern courtyard, put the forklift on a miniature stage, and find a dinosaur on the tide island. |
+| ART-02 | Try the replaced pictures on the Tab S9 | Colour the new garbage truck and Ankylosaurus with tap fill (no leaks), put a sticker on the new helipad and brick-plate stages, and play the Baustein-Bergwacht and a building-site round in Suchspaß (cat, mole, child with digger). |
 
 ## Device findings
 

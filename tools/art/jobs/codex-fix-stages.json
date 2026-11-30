@@ -13,7 +13,8 @@
       "kind": "scene",
       "style": "scenery",
       "replaces": "templates/stages/kuestenlandeplatz.webp",
-      "subject": "A photographed hand-built toy diorama of a helicopter landing place on a sea cliff, in the same handmade look as the other Klebewelten stages: chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. Across the top third a calm teal clay sea with three small pale sailboats, a little wooden lighthouse-coloured shed on the right edge and a short wooden lookout rail on the left edge. The lower two thirds is one broad flat light-grey felt landing pad with a soft clover-green felt border and one large plain white painted circle in the middle, with nothing inside the circle. No letters, no H, no markings other than the circle. No objects in the middle or foreground."
+      "subject": "A photographed hand-built toy diorama of a helicopter landing place on a sea cliff, in the same handmade look as the other Klebewelten stages: chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. Across the top third a calm teal clay sea with three small pale sailboats, a little wooden lighthouse-coloured shed on the right edge and a short wooden lookout rail on the left edge. The lower two thirds is one broad flat light-grey felt landing pad with a soft clover-green felt border and one large plain white painted circle in the middle, with nothing inside the circle. No letters, no H, no markings other than the circle. No objects in the middle or foreground.",
+      "pick": "c1"
     },
     {
       "id": "bausteinplatte-gross",
@@ -21,7 +22,8 @@
       "kind": "scene",
       "style": "scenery",
       "replaces": "templates/stages/bausteinplatte.webp",
-      "subject": "A big green toy building baseplate lying on a warm wooden playroom floor, seen from the front and slightly from above so that it fills the lower two thirds of the picture. The studs are small, neat, identical round cylinders in a perfectly even straight grid, all the same size, each with a soft highlight on its top; they are clearly plastic studs, not bubbles or blobs. Along the top edge a low toy shelf with a few plain coloured toy bricks and a window with daylight. The baseplate itself is calm and empty, nothing stands on it."
+      "subject": "A big green toy building baseplate lying on a warm wooden playroom floor, seen from the front and slightly from above so that it fills the lower two thirds of the picture. The studs are small, neat, identical round cylinders in a perfectly even straight grid, all the same size, each with a soft highlight on its top; they are clearly plastic studs, not bubbles or blobs. Along the top edge a low toy shelf with a few plain coloured toy bricks and a window with daylight. The baseplate itself is calm and empty, nothing stands on it.",
+      "pick": "c1"
     }
   ]
 }
