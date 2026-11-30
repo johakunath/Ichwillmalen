@@ -2,6 +2,13 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Picture clean-up on 2026-11-30 (phase 0e)
+
+- The owner reviewed all 288 shipped pictures on numbered sheets (`art-work/review/`, `liste.txt` maps numbers to files; not in git).
+- 11 weak pictures retired (2 Zauberwasser, 9 Bunte Bilder). The Zauberwasser submarine `sunflower.webp` was labelled "Sunflower" and is now "Das gelbe U-Boot".
+- 17 replacements made with Codex ImageGen, recipes in `tools/art/jobs/codex-fix-*.json`. Colouring pages and stages got new ids and their old files are retired; the Bergwacht world, four Suchspaß figures and two hiding things were overwritten in place. The Suchspaß home card was rebuilt (it uses the mole). Cache `studio-v13`. `npm run check` passed all 50 checks.
+- Ready for PR review and tablet check ART-02 in [FEATURE-REQUESTS.md](FEATURE-REQUESTS.md).
+
 ## Picture expansion on 2026-11-30
 
 - The phase 0d selection is wired into the picture pickers. Export recipes are in `tools/art/jobs/expansion-*.json` and provenance is in `templates/SOURCES.md`.

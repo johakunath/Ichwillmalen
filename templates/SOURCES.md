@@ -111,8 +111,6 @@ Every picture added through `tools/art/make_art.py export`. Older pictures in th
 | `templates/find/baustelle.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-worlds.json: baustelle |
 | `templates/find/bahnhof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-worlds.json: bahnhof |
 | `templates/find/bausteinstadt.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-worlds.json: bausteinstadt |
-| `templates/find/props/dino-tal-busch.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-props.json: dino-tal-busch |
-| `templates/find/props/dino-tal-farn.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-props.json: dino-tal-farn |
 | `templates/find/props/dino-tal-fels.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-props.json: dino-tal-fels |
 | `templates/find/props/dino-tal-baumstamm.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-props.json: dino-tal-baumstamm |
 | `templates/find/props/dino-tal-nest.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-props.json: dino-tal-nest |
@@ -141,9 +139,6 @@ Every picture added through `tools/art/make_art.py export`. Older pictures in th
 | `templates/find/sprites/bau-schubkarre.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-schubkarre |
 | `templates/find/sprites/bau-schaufel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-schaufel |
 | `templates/find/sprites/bau-hund.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-hund |
-| `templates/find/sprites/bau-katze.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-katze |
-| `templates/find/sprites/bau-maulwurf.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-maulwurf |
-| `templates/find/sprites/bau-kind.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-kind |
 | `templates/find/sprites/bau-wasserwaage.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-wasserwaage |
 | `templates/find/sprites/bau-vogel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bau-vogel |
 | `templates/find/sprites/bahn-schaffner.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: bahn-schaffner |
@@ -160,7 +155,6 @@ Every picture added through `tools/art/make_art.py export`. Older pictures in th
 | `templates/find/sprites/stein-roboter.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-roboter |
 | `templates/find/sprites/stein-dino.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-dino |
 | `templates/find/sprites/stein-vogel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-vogel |
-| `templates/find/sprites/stein-auto.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-auto |
 | `templates/find/sprites/stein-giraffe.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-giraffe |
 | `templates/water/birnen-dino.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: birnen-dino |
 | `templates/water/pistenraupe.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: pistenraupe |
@@ -228,7 +222,6 @@ Every picture added through `tools/art/make_art.py export`. Older pictures in th
 | `templates/find/eiszeit-tal.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: eiszeit-tal |
 | `templates/find/kanal-baustelle.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: kanal-baustelle |
 | `templates/find/farnwald.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: farnwald |
-| `templates/find/baustein-bergwacht.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: baustein-bergwacht |
 | `templates/find/seebahnhof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: seebahnhof |
 | `templates/find/spielzeughof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: spielzeughof |
 | `templates/find/sandsteinschlucht.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: sandsteinschlucht |
@@ -237,3 +230,20 @@ Every picture added through `tools/art/make_art.py export`. Older pictures in th
 | `templates/find/schluchtbruecke.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: schluchtbruecke |
 | `templates/find/tideninsel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: tideninsel |
 | `templates/find/baustein-skulpturenpark.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: baustein-skulpturenpark |
+| `templates/coloring/motorrad-beiwagen.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: motorrad-beiwagen |
+| `templates/coloring/flugsaurier-gross.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: flugsaurier-gross |
+| `templates/coloring/ankylosaurus-gross.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: ankylosaurus-gross |
+| `templates/coloring/muellauto-seite.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: muellauto-seite |
+| `templates/coloring/traktor-anhaenger.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: traktor-anhaenger |
+| `templates/coloring/baustein-turm-gross.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: baustein-turm-gross |
+| `templates/coloring/baustein-auto-gross.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: baustein-auto-gross |
+| `templates/coloring/triceratops-feuerwehr-2.png` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-coloring.json: triceratops-feuerwehr-2 |
+| `templates/stages/hubschrauberplatz.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-stages.json: hubschrauberplatz |
+| `templates/stages/bausteinplatte-gross.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-stages.json: bausteinplatte-gross |
+| `templates/find/baustein-bergwacht.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-find.json: baustein-bergwacht |
+| `templates/find/sprites/bau-katze.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-sprites.json: bau-katze |
+| `templates/find/sprites/bau-maulwurf.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-sprites.json: bau-maulwurf |
+| `templates/find/sprites/bau-kind.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-sprites.json: bau-kind |
+| `templates/find/sprites/stein-auto.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-sprites.json: stein-auto |
+| `templates/find/props/dino-tal-busch.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-props.json: dino-tal-busch |
+| `templates/find/props/dino-tal-farn.webp` | ChatGPT image generation via Codex | 2026-11-30 | codex-fix-props.json: dino-tal-farn |
