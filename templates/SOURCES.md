@@ -162,3 +162,78 @@ Every picture added through `tools/art/make_art.py export`. Older pictures in th
 | `templates/find/sprites/stein-vogel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-vogel |
 | `templates/find/sprites/stein-auto.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-auto |
 | `templates/find/sprites/stein-giraffe.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-24 | find-sprites.json: stein-giraffe |
+| `templates/water/birnen-dino.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: birnen-dino |
+| `templates/water/pistenraupe.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: pistenraupe |
+| `templates/water/oktopus-muschel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: oktopus-muschel |
+| `templates/water/gelbe-tunnelmaschine.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: gelbe-tunnelmaschine |
+| `templates/water/roter-panda.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: roter-panda |
+| `templates/water/schneckenkran.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: schneckenkran |
+| `templates/water/wassermuehle.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: wassermuehle |
+| `templates/water/kolibri.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: kolibri |
+| `templates/water/edmontosaurus.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: edmontosaurus |
+| `templates/water/raddampfer.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: raddampfer |
+| `templates/water/murmeltiere.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: murmeltiere |
+| `templates/water/eis-rover.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: eis-rover |
+| `templates/water/lieferwagen.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: lieferwagen |
+| `templates/water/mottenkamera.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: mottenkamera |
+| `templates/water/mantarochen.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-water.json: mantarochen |
+| `templates/puzzle/seilbahn-kueste.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: seilbahn-kueste |
+| `templates/puzzle/flussmarkt.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: flussmarkt |
+| `templates/puzzle/kanalschleuse.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: kanalschleuse |
+| `templates/puzzle/drachenflieger.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: drachenflieger |
+| `templates/puzzle/kuerbishof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: kuerbishof |
+| `templates/puzzle/brunnenhof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: brunnenhof |
+| `templates/puzzle/baustein-werkstatt.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: baustein-werkstatt |
+| `templates/puzzle/gezeitenbecken.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: gezeitenbecken |
+| `templates/puzzle/bootswerft.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: bootswerft |
+| `templates/puzzle/fahrradwerkstatt.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: fahrradwerkstatt |
+| `templates/puzzle/steinbruch.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: steinbruch |
+| `templates/puzzle/baumschule.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: baumschule |
+| `templates/puzzle/wasserhalt-wueste.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: wasserhalt-wueste |
+| `templates/puzzle/ballonhalle.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: ballonhalle |
+| `templates/puzzle/sternwarte.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-puzzle.json: sternwarte |
+| `templates/coloring/sonnenblumenhaus.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: sonnenblumenhaus |
+| `templates/coloring/kamel-mit-sattel.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: kamel-mit-sattel |
+| `templates/coloring/kehrmaschine.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: kehrmaschine |
+| `templates/coloring/katamaran.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: katamaran |
+| `templates/coloring/motorrad-seitenwagen.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: motorrad-seitenwagen |
+| `templates/coloring/libelle-schilf.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: libelle-schilf |
+| `templates/coloring/drehorgel.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: drehorgel |
+| `templates/coloring/ameisenbaer.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: ameisenbaer |
+| `templates/coloring/handhebeldraisine.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: handhebeldraisine |
+| `templates/coloring/mandoline.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: mandoline |
+| `templates/coloring/hochrad.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: hochrad |
+| `templates/coloring/entenbild.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: entenbild |
+| `templates/coloring/taucherhelm.png` | Hand-drawn SVG rendered to PNG | 2026-11-30 | expansion-coloring.json: taucherhelm |
+| `templates/coloring/hausschnecke.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: hausschnecke |
+| `templates/coloring/brotbackofen.png` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-coloring.json: brotbackofen |
+| `templates/stages/wetterwiese.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: wetterwiese |
+| `templates/stages/faehrrampe.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: faehrrampe |
+| `templates/stages/muschelbucht.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: muschelbucht |
+| `templates/stages/drehscheibenhof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: drehscheibenhof |
+| `templates/stages/alpenpass.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: alpenpass |
+| `templates/stages/flugwiese.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: flugwiese |
+| `templates/stages/salzsee.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: salzsee |
+| `templates/stages/obstwiese.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: obstwiese |
+| `templates/stages/kuestenlandeplatz.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: kuestenlandeplatz |
+| `templates/stages/winterplatz.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stages.json: winterplatz |
+| `templates/stickers/felt-wollmammut.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stickers.json: felt-wollmammut |
+| `templates/stickers/ton-gabelstapler.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stickers.json: ton-gabelstapler |
+| `templates/stickers/bauklotz-wasserturm.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stickers.json: bauklotz-wasserturm |
+| `templates/stickers/filz-bergretter.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stickers.json: filz-bergretter |
+| `templates/stickers/knet-krebs.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-stickers.json: knet-krebs |
+| `templates/find/drachenwerkstatt.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: drachenwerkstatt |
+| `templates/find/fossilienhof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: fossilienhof |
+| `templates/find/lokschuppen.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: lokschuppen |
+| `templates/find/eiszeit-tal.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: eiszeit-tal |
+| `templates/find/kanal-baustelle.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: kanal-baustelle |
+| `templates/find/farnwald.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: farnwald |
+| `templates/find/baustein-bergwacht.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: baustein-bergwacht |
+| `templates/find/seebahnhof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: seebahnhof |
+| `templates/find/spielzeughof.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: spielzeughof |
+| `templates/find/sandsteinschlucht.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: sandsteinschlucht |
+| `templates/find/molenbau.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: molenbau |
+| `templates/find/baustein-markthalle.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: baustein-markthalle |
+| `templates/find/schluchtbruecke.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: schluchtbruecke |
+| `templates/find/tideninsel.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: tideninsel |
+| `templates/find/baustein-skulpturenpark.webp` | FLUX.2 klein 4B, local ComfyUI (Apache 2.0) | 2026-11-30 | expansion-find.json: baustein-skulpturenpark |

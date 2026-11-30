@@ -1,0 +1,110 @@
+{
+  "set": "expansion-stages",
+  "variants": 1,
+  "target": {
+    "section": "stages",
+    "dir": "templates/stages"
+  },
+  "jobs": [
+    {
+      "id": "wetterwiese",
+      "name": "Die Wetterwiese",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 15181,
+      "subject": "A premium handcrafted stop-motion miniature set depicting an Alpine play meadow. Wide level view, horizon at one third from top. The entire lower two thirds is one broad empty and nearly flat lime-green felt field for children to place toy figures, softly lit with subtle colour variation. Only at the very top, distant sculpted snowy lilac mountain peaks peek out behind a tiny golden timber weather hut with one bright orange windsock. Very small fir tree at each edge, behind the field, no objects in the middle or foreground. Chunky sculpted shapes, painted wood, hand-shaped polymer clay, velvet felt and gentle directional toy photography lighting.",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "faehrrampe",
+      "name": "Die leere Fähr-Rampe",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 46010,
+      "subject": "A beautifully crafted tiny working harbour photographed as a wide miniature toy stage, tall dollhouse timber ferry pavilion at the distant upper right, little dimpled teal clay sea and scalloped stone cove high along the back, two weathered wooden bollards at far left, well lit top edge and pastel olive hills in back. Across the lower two thirds is one continuous flat dark terra cotta ferry access surface with gentle suede texture extending beyond four sides of the image. No object in the lower half. Stop-motion felt, carved wooden miniatures, soft late afternoon shadows.",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "muschelbucht",
+      "name": "Die Muschelbucht",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 31374,
+      "subject": "A sweeping pale yellow sand flat in the foreground with soft shell-shaped relief only at the two far edges. Tiny clay windbreak, dune grass and painted azure ocean across the distant top third. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "drehscheibenhof",
+      "name": "Der Drehscheibenhof",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 46284,
+      "subject": "Wide model railway yard made with hand-shaped clay, moss and painted miniature timber. One turntable is visible on the extreme left by a very tiny ochre depot with plain walls in top left. One short length of train track at the upper edge only. Little pine trees and an unpainted wooden railway workshop on the far right, dim lilac mountains. Lower two thirds is uniformly clear fine light grey pebbled felt for placing toy trains, no objects across the foreground. Bright toy photography ambient light with soft modelling.",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "alpenpass",
+      "name": "Der Pass im Gebirge",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 31648,
+      "subject": "Soft grey roadway blanketed by morning light. Distant elevated clay stone arch and peaks, cream and purple rocks set along far upper left and upper right, little patches of felt grass near the horizon only. Broad empty flat warm grey surface at bottom. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "flugwiese",
+      "name": "Die Landebahn an der Küste",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 31785,
+      "subject": "An empty smooth runway of slate-blue felt stretches edge-to-edge near the camera. Backdrop of sculpted dunes and mint water with a small wooden hangar on the upper left and a red windsock to the upper right. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "salzsee",
+      "name": "Die große Salzfläche",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 31922,
+      "subject": "Expansive empty warm white salt flat like one broad sheet of white felt, mouth of a pink clay canyon and a couple of distant dusty lilac rocks at top, teal sky. Surface unobstructed with subtle lively material shading. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "obstwiese",
+      "name": "Die Obstwiese",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 32059,
+      "subject": "Handmade miniature orchard grounds, sculpted apples high in tiny trees along one far line, pale terracotta orchard shed at top left and a few small red baskets at top right. Broad empty cream-green grass felt in front. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "kuestenlandeplatz",
+      "name": "Der Hubschrauberplatz am Meer",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 32196,
+      "subject": "An empty flat orange side-on landing surface without lettering or markings in front of one teal sea cliff and wooden lookout rail, a miniature coastal shed on the back corner and pale sailboats far out at the top edge. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "winterplatz",
+      "name": "Der ruhige Winterplatz",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 32333,
+      "subject": "Warm little timber houses with bright tiled roofs far back at the edge of a miniature winter village. Lovely snow powder and felt hills with turquoise long ambient shadows. One broad empty blue-white field across most of the picture, with thin snowdrifts high at the edges. Photographed hand-built toy diorama. Chunky sculpted polymer clay shapes, painted wood, velvet felt and gentle directional toy photography lighting. All interesting scenery across the top third and along the far edges. The lower two thirds is one broad, flat and nearly empty surface on which children will place moveable toys. No object in the middle or foreground.",
+      "variants": 1,
+      "pick": 1
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "set": "expansion-water",
+  "variants": 1,
+  "target": {
+    "section": "water",
+    "dir": "templates/water"
+  },
+  "jobs": [
+    {
+      "id": "birnen-dino",
+      "name": "Der Dino und die Birne",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 1431,
+      "subject": "One cheerful orange Parasaurolophus with a single long swept-back crest, two hind legs and two short arms, framed full-body in a close view in the middle of the picture. It reaches toward a single ripe red pear on a low branch. A prehistoric pear orchard, layered blue hills and a few intimate foreground branches, bright golden greens and orange, small touches of soft gouache grain. One large immediately readable silhouette and a small visual story.",
+      "theme": "dinos",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "pistenraupe",
+      "name": "Die Pistenraupe im Neuschnee",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 8836,
+      "subject": "A real scarlet snow-grooming machine seen mostly from the side with a full-width rectangular metal blade in front and twin grey caterpillar treads. A tall wide blue tinted glass cabin, one continuous straight black vent grille below the cabin and one thin white LED strip centred above the blade. A warmly dressed smiling driver is visible through the window. Fresh snow, purple and blue firs, glowing apricot sky, a softly textured warm picture-book painting.",
+      "theme": "vehicles",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "oktopus-muschel",
+      "name": "Der Oktopus und die Muschel",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 4984,
+      "subject": "A little burnt-orange octopus with a gentle expression examines an open fan-shaped violet shell on an underwater rock. Sun caustics, a sweep of sea grass, shells and pale pink coral at the edges. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "animals",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "gelbe-tunnelmaschine",
+      "name": "Die gelbe Tunnelmaschine",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9110,
+      "subject": "One toy-like but technically recognizable tunnel boring machine. The almost vertical cylindrical motor body points a round grey steel cutter with raised concentric circles toward the dark round tunnel. View from the side at an angle; the cutter edge has a row of wedge teeth and an opaque steel centre spindle. Yellow housing, warm layered rock, and one construction worker in orange overalls watching the machine from the safe side. Bold painterly outlines and textured colour.",
+      "theme": "vehicles",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "roter-panda",
+      "name": "Der rote Panda auf dem Ast",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 5258,
+      "subject": "One red panda with rusty cheeks and a long striped tail crosses a mossy branch over a narrow blue forest stream. Show its entire body in profile, framed by chestnut leaves, tiny ripples and red mushrooms. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "animals",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "schneckenkran",
+      "name": "Der Schneckenkran",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9384,
+      "subject": "A preschool storybook illustration of a very small toy snail model constructed from simple rectangular interlocking construction blocks with round studs. Spiral terracotta stacked shell, lime green stacked brick base, small simple blue toy lifting crane arm on top holding one round white pebble just above the table. The construction is a single cheerful tidy block model with a plain rear spiral pattern. Low garden table against enormous dew-covered blades of grass and orange flowers, gentle gouache paper grain and clear dark brown contours.",
+      "theme": "bricks",
+      "variants": 4,
+      "pick": 4
+    },
+    {
+      "id": "wassermuehle",
+      "name": "Das große Mühlrad",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 5532,
+      "subject": "An old stone watermill with one beautiful large wooden wheel beside a clear shallow brook. The wheel turns with sparkling water, red pelargoniums on the stone wall, cream clouds and twisting willows above. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "nature",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "kolibri",
+      "name": "Der Kolibri und die Glockenblume",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 9658,
+      "subject": "One large emerald hummingbird hovering in full side profile and drinking from one big bell-shaped orange flower. A very long thin bill touches the flower. One wing raised and the other fanned behind, green body and magenta throat, deep lavender blue background flowers receding into soft focus. Soft textured gouache with paper grain, spacious gentle lighting.",
+      "theme": "animals",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "edmontosaurus",
+      "name": "Der Dino schüttelt sich",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 5806,
+      "subject": "One friendly yellow-green Edmontosaurus with a smooth duck-like bill and a long tail shakes a ring of droplets from its back on the bank of a shallow pond. Pebbled water, brilliant reeds, apricot morning light. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "dinos",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "raddampfer",
+      "name": "Der gelbe Raddampfer",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 5943,
+      "subject": "One yellow paddle steamer rounding a willow bend, seen from side with one big paddle-wheel cover, brass chimney, dark glass pilothouse and round plain portholes. Colourful riverside reeds and blue reflections light up the wake. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "vehicles",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "murmeltiere",
+      "name": "Murmeltierkinder am Bau",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 6080,
+      "subject": "Two round, tawny young marmots with gentle expressions nose a broad pale yellow flower at the mouth of a burrow. A big foreground stone, clover at the edges, layered summits behind. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "animals",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "eis-rover",
+      "name": "Der Rover und das Eisei",
+      "kind": "scene",
+      "style": "storybook-plain",
+      "seed": 11817,
+      "subject": "Three-quarter rear-side view of a real miniature orange scientific ice rover with six rugged grey wheels, a low flat rectangular equipment chassis, dark blue top-mounted solar panel, a thin radio antenna and one flexible silver sampling arm with a cylindrical camera. Deep violet moon landscape. One translucent blue angular boulder has broken off a large distant formation. The rover gently extends one sampling instrument toward the blue boulder. Hand-painted gouache, paper grain and clear dark brown outlines, lavender shadow and soft light.",
+      "theme": "vehicles",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "lieferwagen",
+      "name": "Der Milchwagen am Hügel",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 6354,
+      "subject": "A small butter-yellow vintage panel van carrying plain silver milk cans, stopped beside a low white stone wall on a cared-for hillside road. Plain grille and headlights, open side door, a smiling driver resting a hand on the door. Clover, blue distant fields. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "vehicles",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "mottenkamera",
+      "name": "Die Kamera im Mondgarten",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 6491,
+      "subject": "One big old-fashioned camera on a low tripod with a wide round lens points toward one moth perched on a pale moonflower. Midnight-blue foliage lit by a warm amber garden lamp, moth and camera immediately clear. A few simple night garden shapes behind. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "nature",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "mantarochen",
+      "name": "Der Rochen im Sonnenstrahl",
+      "kind": "scene",
+      "style": "storybook",
+      "seed": 6628,
+      "subject": "One broad blue manta ray glides through a shaft of sunlight in water above a luminous blue reef. Show its full sweeping wing-like shape, one thin tail, and pale underside, over little coloured coral at the lower edges. Hand-painted gouache picture book, layered painted perspective, easy-to-read clean dark brown contour, warm colour, visible subtle paper grain, small lovely background details, a coherent illustration for a four-year-old. One large recognizable subject, shown completely and framed with room; bold readable visual story.",
+      "theme": "animals",
+      "variants": 1,
+      "pick": 1
+    }
+  ]
+}

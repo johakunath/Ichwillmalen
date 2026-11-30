@@ -2,7 +2,8 @@
    figures hide behind things in a busy world, a strip shows all five, and the
    child finds them in any order. Pictures come from templates/manifest.json:
    "find" (worlds), "findSprites" (figures) and "findProps" (things to hide
-   behind); a figure or prop belongs to the world named in its "theme". */
+   behind). A world can share another world's set of figures and props by
+   naming that set in its "theme". Without a theme it uses its own file ID. */
 (async function () {
   const { actions } = Studio.mount("find");
   const board = document.getElementById("find-world"),
@@ -19,7 +20,10 @@
     const id = (file) => file.split("/").pop().replace(/\.\w+$/, "");
     worlds = (manifest.find || [])
       .filter((it) => !it.retired)
-      .map((it) => ({ ...it, id: id(it.file) }));
+      .map((it) => {
+        const worldId = id(it.file);
+        return { ...it, id: worldId, group: it.theme || worldId };
+      });
     for (const it of manifest.findSprites || []) {
       (sprites[it.theme] ||= []).push(it.file);
       names[it.file] = it.name;
@@ -27,7 +31,7 @@
     for (const it of manifest.findProps || [])
       (props[it.theme] ||= []).push(it.file);
     worlds = worlds.filter(
-      (w) => sprites[w.id]?.length >= HIDDEN && props[w.id]?.length,
+      (w) => sprites[w.group]?.length >= HIDDEN && props[w.group]?.length,
     );
   } catch (_) {}
   if (!worlds.length) {
@@ -77,13 +81,15 @@
     return made;
   }
   function newRound(world = state?.world || worlds[0].id) {
-    const figures = shuffle([...sprites[world]]).slice(0, HIDDEN);
+    const { group } = worlds.find((w) => w.id === world);
+    const figures = shuffle([...sprites[group]]).slice(0, HIDDEN);
+    const hidingProps = props[group];
     const spots = places(HIDDEN + DECOYS);
     state = {
       world,
       hides: spots.map((spot, i) => ({
         ...spot,
-        prop: props[world][Math.floor(Math.random() * props[world].length)],
+        prop: hidingProps[Math.floor(Math.random() * hidingProps.length)],
         figure: figures[i] || null,
         peek: ["up", "up", "left", "right"][Math.floor(Math.random() * 4)],
         flip: Math.random() < 0.5,
@@ -192,16 +198,16 @@
   new ResizeObserver(fit).observe(document.getElementById("find-stage"));
   try {
     const data = await StudioStore.getDraft("find");
+    const world = worlds.find((w) => w.id === data?.world);
     // A round saved by the earlier version (drawn figures) is not continued.
     if (
-      data &&
-      worlds.some((w) => w.id === data.world) &&
+      world &&
       Array.isArray(data.hides) &&
       Array.isArray(data.found) &&
       data.hides.every(
         (h) =>
-          props[data.world].includes(h.prop) &&
-          (!h.figure || sprites[data.world].includes(h.figure)),
+          props[world.group].includes(h.prop) &&
+          (!h.figure || sprites[world.group].includes(h.figure)),
       )
     )
       state = data;

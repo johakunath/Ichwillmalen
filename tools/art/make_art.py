@@ -62,6 +62,9 @@ STYLES = {
                "Plain flat solid white background, no white border around the object, no ground, no shadow, nothing "
                "else in the picture." + NO_TEXT,
 }
+# These frames leave expressions to the subject prompt spelling out who appears in the picture.
+STYLES["storybook-plain"] = STYLES["storybook"].replace("friendly faces with big round eyes and happy smiles, ", "")
+STYLES["lineart-plain"] = STYLES["lineart"].replace(" Friendly faces with big round eyes.", "")
 DEFAULT_STYLE = {"scene": "storybook", "lineart": "lineart", "sticker": "sticker"}
 DEFAULT_SIZE = {"scene": (1536, 1024), "lineart": (1536, 1024), "sticker": (1024, 1024)}
 
@@ -274,7 +277,11 @@ SOURCES = os.path.join(ROOT, "templates", "SOURCES.md")
 SOURCES_HEAD = ("# Picture sources\n\nEvery picture added through `tools/art/make_art.py export`. "
                 "Older pictures in these folders were made with ChatGPT image generation or drawn as SVG by hand.\n\n"
                 "| File | Made with | Date | Job |\n| --- | --- | --- | --- |\n")
-MADE_WITH = {"": "FLUX.2 klein 4B, local ComfyUI (Apache 2.0)", "c": "ChatGPT image generation via Codex"}
+MADE_WITH = {
+    "": "FLUX.2 klein 4B, local ComfyUI (Apache 2.0)",
+    "c": "ChatGPT image generation via Codex",
+    "v": "Hand-drawn SVG rendered to PNG",
+}
 
 
 def read_manifest():
@@ -342,7 +349,7 @@ def export(jobs_path):
             image.convert("1").save(os.path.join(ROOT, file), optimize=True)
         elif kind == "sticker":
             file = "%s/%s.webp" % (target["dir"], job["id"])
-            cutout(source, os.path.join(ROOT, file), holes=bool(job.get("holes")))
+            cutout(source, os.path.join(ROOT, file), white=job.get("white", 232), holes=bool(job.get("holes")))
         else:
             file = "%s/%s.webp" % (target["dir"], job["id"])
             image = Image.open(source).convert("RGB")
@@ -352,7 +359,7 @@ def export(jobs_path):
         entry = {"name": job.get("name", job["id"]), "file": file}
         entry.update({k: job[k] for k in ("level", "theme") if k in job})
         entries.append(entry)
-        note_source(file, MADE_WITH["c" if variant.startswith("c") else ""], "%s: %s" % (os.path.basename(jobs_path), job["id"]))
+        note_source(file, MADE_WITH.get(variant[:1], MADE_WITH[""]), "%s: %s" % (os.path.basename(jobs_path), job["id"]))
     files = {e["file"] for e in entries}
     manifest[target["section"]] = entries + [i for i in manifest.get(target["section"], []) if i["file"] not in files]
     write_manifest(manifest)

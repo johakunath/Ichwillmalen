@@ -15,7 +15,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 - Work in phases, **one PR per phase**. He reviews and merges on GitHub; never merge yourself.
 - Before every PR run `npm run check`. Bump `CACHE` in `sw.js` whenever shipped files change.
 - At the end of a phase update `HANDOVER.md` (current state) and `FEATURE-REQUESTS.md` (phase table, device findings). New ideas go into `docs/BACKLOG.md`, not into those two files.
-- Pictures are a matter of taste: make two variants, show a contact sheet, let him pick.
+- Show pictures on a contact sheet for the owner. Offer two variants for local image models and one checked picture for Codex ImageGen.
 - Codex reviews a PR automatically when it is opened. **Fix commits pushed afterwards need no new Codex review:** do not request one and do not wait for one.
 - Each phase ends with a short test plan for him on the tablet.
 

@@ -1,0 +1,175 @@
+{
+  "set": "expansion-find",
+  "variants": 1,
+  "target": {
+    "section": "find",
+    "dir": "templates/find"
+  },
+  "jobs": [
+    {
+      "id": "drachenwerkstatt",
+      "name": "Die Drachenwerkstatt",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 65287,
+      "subject": "Wide scene of a beautiful quiet hilltop kite workshop, with mauve mountains, scarlet and golden diamond paper kites along the roof and some floating at the top, shady cyan and gold awnings and rows of colourful stacked materials. The wide lower two fifths is empty pale ochre pavement, no objects or figures in foreground. The buildings are closed with neat plain wood shutters. Fully composed landscape gouache painting with dark outlines, layered depths and soft paper texture, absolutely no people.",
+      "theme": "bausteinstadt",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "fossilienhof",
+      "name": "Der Fossilienhof",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 50651,
+      "subject": "A palaeontology work yard next to a desert canyon. In the background, delicate sandstone arches, wooden sorting tables with broad shapes of fossil shells, pale awnings, brushes and hanging plant pots. The open lower area is ochre compacted sand. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "dino-tal",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "lokschuppen",
+      "name": "Hinter dem Lokschuppen",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 65561,
+      "subject": "A storybook view of a quiet rail depot from the courtyard. A low wooden three-door garage with turquoise doors and terracotta roof is in the upper left, separated from a single red electric locomotive by one very short driveway. The locomotive is only visible from the side in the back right; plain glass windows and wheel shapes. Purple shrubs and spring hills at the top edge, broad flat unmarked ochre forecourt filling the bottom forty-five percent. Delicate gouache and dark brown outline, daytime.",
+      "theme": "bahnhof",
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "eiszeit-tal",
+      "name": "Das Tal hinter dem Eis",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 50925,
+      "subject": "A gentle bright Jurassic valley where an ice-blue glacier is visible behind blue mountains. Smooth boulders, soft orange moss and green fan-shaped ferns around the middleground with a shallow reflective stream winding high behind the clear meadow. Open pale green ground below. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "dino-tal",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "kanal-baustelle",
+      "name": "Die Baustelle am Frühlingskanal",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51062,
+      "subject": "A low canal wall being built with piles of salmon bricks, two mint tool huts and plain blue cranes in the upper half. Flowering banks and a curved turquoise canal travel into the distance. Lower left to lower right is unobstructed yellow-beige sand for hiding objects. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "baustelle",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "farnwald",
+      "name": "Am Wasserloch im Farnwald",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51199,
+      "subject": "A deep sunny prehistoric fern forest in layered greens with a small bright pool far behind the broad bank, wide tree trunks, red stones, hanging fern fronds and orange berries occupying the side and upper edges. A broad flat low golden earth bank is left mostly empty. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "dino-tal",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "baustein-bergwacht",
+      "name": "Die Baustein-Bergwacht",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51336,
+      "subject": "A toy mountain rescue village made from unbranded rectangular bricks with round studs. Orange garage roof, chunky violet mountain and painted timber fence and toy rescue equipment all grouped above midway. An empty softly shaded lilac baseplate fills the lower two fifths. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "bausteinstadt",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "seebahnhof",
+      "name": "Die Seestation im Sommer",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51473,
+      "subject": "A wooden railway station at green lake shores, flat plum and ochre roof, bench, water directly behind and curved track distant along the middleground. Brilliant blue mountains, geranium planters and red luggage carts in the back. Lower ground is clean wide warm stone paving. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "bahnhof",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "spielzeughof",
+      "name": "Im Hof der Spielzeugmacher",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51610,
+      "subject": "A toy maker's sunny wood and brick courtyard with big colourful unbranded blocks on workbenches, rounded paper awnings, rows of plain round studs, purple and mustard workshop doors and dangling work aprons high along a wall. Wide smooth timber floor below. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "bausteinstadt",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "sandsteinschlucht",
+      "name": "Die weite Dino-Schlucht",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51747,
+      "subject": "An ochre dinosaur canyon with gentle strata in peach and red, isolated smooth columns, small ferns in the shaded nooks and a bright sky between rocks. Below a ledge above the middle of the picture, a broad flat pale sandy plain opens wide and untouched in the foreground. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "dino-tal",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "molenbau",
+      "name": "An der neuen Kaimauer",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 51884,
+      "subject": "A young seaside pier above the middle with friendly pilings, high stacks of timber, blue cranes on barges in the background, yellow site hut and planted shells at the sides. Warm aqua water beyond. The near working quay is broad smooth ochre ground from side to side. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "baustelle",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "baustein-markthalle",
+      "name": "Die bunte Baustein-Markthalle",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 52021,
+      "subject": "A wooden toy market hall with freestanding market carts far back and huge green, bright yellow, purple and orange brick-built archways, unbranded rectangular bricks with simple circular studs. Colourful plaid fabrics across the back walls, spacious plain wooden forecourt. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "bausteinstadt",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "schluchtbruecke",
+      "name": "Die Eisenbahn über der Schlucht",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 52158,
+      "subject": "A brown stone railway viaduct and elevated railway garden in afternoon light, a platform hut and a red water tower far back, distant mountains in aqua. Visible path running across broad empty grassy terrace on the bottom forty percent, wide and unobstructed. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "bahnhof",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "tideninsel",
+      "name": "Die Dino-Insel bei Ebbe",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 52295,
+      "subject": "A little prehistoric island with a red stone arch, clean turquoise sea, twisting palm-like cycads and prehistoric bushes. Tide pools, two round mossy rock shapes and delicate lilac ripples concentrated at far edges. Lower area is broad plain even rippled sand at low tide. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "dino-tal",
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "baustein-skulpturenpark",
+      "name": "Der Baustein-Skulpturenpark",
+      "kind": "scene",
+      "style": "scenery",
+      "seed": 52432,
+      "subject": "A bright public park of big abstract toy block sculptures with rectangular bodies and plain round studs. Orange and teal sculptures, winding short stone wall and red park pavilion are situated only along the far wall, with a large softly coloured grass clearing below. A painted gouache picture-book environment, layered scenery with tactile hand-painted detail, clean dark brown outlines, warm saturated colours and gentle highlights. A wide, slightly elevated view. All scenery and larger objects are in the back above the middle of the picture or at the far edges. The bottom forty percent is a broad, unobstructed flat and gently textured area where separate children and hiding objects will be placed. No letters, signs or labels.",
+      "theme": "bausteinstadt",
+      "variants": 2,
+      "pick": 2
+    }
+  ]
+}

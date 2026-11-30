@@ -1,0 +1,68 @@
+{
+  "set": "expansion-stickers",
+  "variants": 1,
+  "target": {
+    "section": "stickers",
+    "dir": "templates/stickers"
+  },
+  "jobs": [
+    {
+      "id": "felt-wollmammut",
+      "name": "Wollmammut aus Filz",
+      "kind": "sticker",
+      "style": "sticker",
+      "seed": 40016,
+      "subject": "A plush caramel felt woolly mammoth shown in full left-facing side profile. Distinct four broad feet, curved trunk and two little cream tusks, sewn dark button eye, layers of wool on its back. One solid isolated toy. One beautiful handmade photographed miniature toy figure, soft fabric or clay materials, on pure white seamless backdrop, no shadow on the white, full silhouette completely isolated, no background or other objects.",
+      "theme": "animals",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "ton-gabelstapler",
+      "name": "Gelber Spielzeug-Gabelstapler",
+      "kind": "sticker",
+      "style": "sticker",
+      "seed": 54926,
+      "subject": "One clay toy warehouse forklift, strict side profile facing left. At the left end: two visible orange lifting tines stick out horizontally from the foot of a vertical black lifting mast. Behind the mast a low rounded yellow chassis with two big black wheels, a small solid violet seating alcove and black canopy. The right end is a short plain rounded yellow counterweight. A clean silhouette in clean white space, one piece of sculpted clay, satin smooth highlights, nothing beside the forklift.",
+      "theme": "vehicles",
+      "holes": true,
+      "variants": 3,
+      "pick": 3
+    },
+    {
+      "id": "bauklotz-wasserturm",
+      "name": "Bunter Bauklotz-Wasserturm",
+      "kind": "sticker",
+      "style": "sticker",
+      "seed": 40290,
+      "subject": "Toy-scale wooden-block miniature water tower with a blue capped circular tank on a sturdy solid orange tower shaft. Broad plate base of interlocking unbranded brick blocks with circular studs, little red cylindrical counterweight. One beautiful handmade photographed miniature toy figure, soft fabric or clay materials, on pure white seamless backdrop, no shadow on the white, full silhouette completely isolated, no background or other objects.",
+      "theme": "bricks",
+      "holes": true,
+      "variants": 2,
+      "pick": 2
+    },
+    {
+      "id": "filz-bergretter",
+      "name": "Bergretterin aus Filz",
+      "kind": "sticker",
+      "style": "sticker",
+      "seed": 40427,
+      "subject": "A kind miniature felt alpine rescue worker in an orange hooded jacket, dark turquoise trousers and plain navy cap, carrying a small closed coil of rope. Three-quarter turned gently left, whole body and both little boots. One beautiful handmade photographed miniature toy figure, soft fabric or clay materials, on pure white seamless backdrop, no shadow on the white, full silhouette completely isolated, no background or other objects.",
+      "theme": "people",
+      "variants": 1,
+      "pick": 1
+    },
+    {
+      "id": "knet-krebs",
+      "name": "Roter Knetkrebs",
+      "kind": "sticker",
+      "style": "sticker",
+      "seed": 55337,
+      "subject": "One accurate miniature clay toy red tidepool crab with one flattened broad round lobster-red shell, TWO raised pincer claws at the front and EIGHT small individual rounded articulated walking legs, neatly fanned to both sides in four pairs. Close three quarter overhead view of a handmade figure with a tiny simple friendly expression and dark round bead eyes. The whole shell and every leg fit in the frame. One separate red clay figure on plain white seamless background, no cast shadow.",
+      "theme": "animals",
+      "white": 207,
+      "variants": 3,
+      "pick": 3
+    }
+  ]
+}
