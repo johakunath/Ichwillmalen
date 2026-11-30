@@ -1,0 +1,91 @@
+{
+  "set": "codex-fix",
+  "variants": 0,
+  "note": "Codex ImageGen replacements chosen by the owner on 2026-11-30. New ids; after export, retire each job's 'replaces' file.",
+  "target": {
+    "section": "coloring",
+    "dir": "templates/coloring"
+  },
+  "jobs": [
+    {
+      "id": "motorrad-beiwagen",
+      "name": "Das Motorrad mit Beiwagen",
+      "kind": "lineart",
+      "style": "lineart-plain",
+      "level": "medium",
+      "theme": "vehicles",
+      "replaces": "templates/coloring/motorrad-seitenwagen.png",
+      "subject": "An old-fashioned motorcycle with a sidecar, seen exactly from the side and driving to the right. The motorcycle has two big round wheels, a round headlamp, a fuel tank, a saddle and handlebars; a friendly rider with a round helmet and goggles pushed up sits on it. The sidecar is a separate rounded boat-shaped tub with its own third wheel, attached on the near side, with a small child waving from it. A straight ground line, two simple clouds. Big simple shapes; spokes are left out, wheels are plain rings with a hub. The vehicle has no face."
+    },
+    {
+      "id": "flugsaurier-gross",
+      "name": "Flugsaurier",
+      "kind": "lineart",
+      "style": "lineart",
+      "level": "easy",
+      "theme": "dinos",
+      "replaces": "templates/coloring/flugsaurier.png",
+      "subject": "One big friendly cartoon Pteranodon gliding to the right, seen from below and slightly from the side so that both wide wings are fully spread like a kite and clearly visible. Each wing is one big smooth area from the shoulder to the tip, with a small three-fingered hand at the front edge. A rounded body, two small feet tucked back, a long pointed beak with a closed smiling mouth, one big round eye, and a long bony crest pointing backwards from the back of the head. The pterosaur fills most of the page. One sun and two simple clouds. Very simple, only a few big shapes."
+    },
+    {
+      "id": "ankylosaurus-gross",
+      "name": "Ankylosaurus",
+      "kind": "lineart",
+      "style": "lineart",
+      "level": "medium",
+      "theme": "dinos",
+      "replaces": "templates/coloring/ankylosaurus.png",
+      "subject": "A friendly cartoon Ankylosaurus seen from the side and walking to the left: a long, low, wide body on four short sturdy legs, a small head with a beak-like mouth and a closed smile, a flat armoured back covered by rows of big rounded bony plates with a short row of blunt spikes along the side, and a long tail that ends in a big round club made of two balls. It must clearly be a dinosaur, not a turtle: no shell dome, the back is long and flat and the tail is long with the club. A ground line and two small plants. Big simple shapes."
+    },
+    {
+      "id": "muellauto-seite",
+      "name": "Müllauto",
+      "kind": "lineart",
+      "style": "lineart-plain",
+      "level": "medium",
+      "theme": "vehicles",
+      "replaces": "templates/coloring/muellauto.png",
+      "subject": "A refuse collection truck seen exactly from the side, driving to the left. At the front a tall square driver's cab with a big side window and a friendly driver inside. Behind it a long, tall, box-shaped body with straight flat sides and a rounded top edge (not a round drum: it must not look like a cement mixer). At the very back a rear loader with a lifting arm that tips a wheelie bin with a lid into the back. Three big round wheels. A worker in overalls and a cap stands on the step at the back and holds the handle. A straight ground line. Big simple shapes. The vehicle has no face."
+    },
+    {
+      "id": "traktor-anhaenger",
+      "name": "Traktor mit Anhänger",
+      "kind": "lineart",
+      "style": "lineart-plain",
+      "level": "medium",
+      "theme": "vehicles",
+      "replaces": "templates/coloring/traktor.png",
+      "subject": "A farm tractor seen exactly from the side, driving to the left, pulling a small open trailer. The tractor has a short engine bonnet with a radiator grille at the front, a small front wheel, a huge back wheel with a few big tread blocks, a cab with a roof and a big window and a friendly farmer inside, and an exhaust pipe on the bonnet. A short straight drawbar connects it to a separate flat trailer with low side boards, two wheels, and three big round hay bales lying on it, clearly separate shapes. A gap shows between tractor and trailer. A straight ground line and one sun. Big simple shapes. The vehicle has no face."
+    },
+    {
+      "id": "baustein-turm-gross",
+      "name": "Baustein-Turm",
+      "kind": "lineart",
+      "style": "lineart-plain",
+      "level": "easy",
+      "theme": "bricks",
+      "replaces": "templates/coloring/baustein-turm.png",
+      "subject": "A tall straight tower of six big toy building bricks stacked exactly on top of each other, seen straight from the front, standing in the middle of the page on a ground line. Each brick is a plain rectangle with two round studs on top, drawn as two flat ovals on the top brick only, so the lower bricks are simple rectangles. The bricks alternate between long and short so the tower looks playful but stays upright. A small sun and one cloud beside it. No child, no furniture. Very simple, only a few big shapes."
+    },
+    {
+      "id": "baustein-auto-gross",
+      "name": "Baustein-Auto",
+      "kind": "lineart",
+      "style": "lineart-plain",
+      "level": "easy",
+      "theme": "bricks",
+      "replaces": "templates/coloring/baustein-auto.png",
+      "subject": "A toy car clearly built from big toy building bricks, seen exactly from the side: a long flat base brick, on top of it a short brick for the bonnet at the front and a tall brick for the cabin with one square window, and a short brick at the back. Every brick is a plain rectangle with round studs showing on its top edge as small bumps, and the brick joins are visible as straight lines. Two big round wheels with a round hub. A straight ground line. Very simple, only a few big shapes. The car has no face."
+    },
+    {
+      "id": "triceratops-feuerwehr-2",
+      "name": "Triceratops bei der Feuerwehr",
+      "kind": "lineart",
+      "style": "lineart",
+      "level": "hard",
+      "theme": "dinos",
+      "replaces": "templates/coloring/triceratops-feuerwehr.png",
+      "subject": "A friendly cartoon Triceratops standing on all four legs on the left, seen from the side, with a big round bony neck shield, two long horns above the eyes and a small nose horn, wearing a firefighter helmet. It holds a fire hose in its mouth and sprays a gentle arc of water drops onto a small campfire on the right. Behind it stands a fire engine seen from the side: cab with a firefighter inside, a ladder on the roof drawn as two rails with a few rungs, a hose reel, a blue light, and four big wheels. Dinosaur and fire engine do not touch. A ground line. The fire engine has no face."
+    }
+  ]
+}

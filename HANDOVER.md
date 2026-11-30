@@ -2,6 +2,12 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Picture clean-up on 2026-11-30 (branch `picture-cleanup`, in progress)
+
+- The owner reviewed all 288 shipped pictures on numbered sheets (made by a scratch script into `art-work/review/`, `liste.txt` maps numbers to files).
+- Done: 11 weak pictures retired (2 Zauberwasser, 9 Bunte Bilder). The Zauberwasser submarine `sunflower.webp` was labelled "Sunflower" and is now "Das gelbe U-Boot". Cache `studio-v13`.
+- Waiting for Codex ImageGen: 17 replacements in `tools/art/jobs/codex-fix-*.json` (set `codex-fix`, results go to `art-work/codex-fix/<id>_c1.png`). Then show the owner the sheet, `pick <jobs> <id>=c1`, `export` each jobs file, and retire the `replaces` file of every colouring and stage job (find, sprite and prop jobs keep their ids and overwrite in place). The Suchspaß card uses `bau-maulwurf`, so rerun `tools/art/make_cards.py` after export. Then `npm run check` and open the PR.
+
 ## Picture expansion on 2026-11-30
 
 - The phase 0d selection is wired into the picture pickers. Export recipes are in `tools/art/jobs/expansion-*.json` and provenance is in `templates/SOURCES.md`.

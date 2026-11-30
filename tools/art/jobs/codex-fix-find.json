@@ -1,0 +1,19 @@
+{
+  "set": "codex-fix",
+  "variants": 0,
+  "note": "Codex ImageGen replacement chosen by the owner on 2026-11-30. Same id: export overwrites the old file in place.",
+  "target": {
+    "section": "find",
+    "dir": "templates/find"
+  },
+  "jobs": [
+    {
+      "id": "baustein-bergwacht",
+      "name": "Die Baustein-Bergwacht",
+      "kind": "scene",
+      "style": "scenery",
+      "theme": "bausteinstadt",
+      "subject": "A toy mountain rescue village built from generic toy building bricks with plain round studs, nothing printed on them. In the back, above the middle of the picture: a chunky violet brick mountain, a rescue station with an orange roof and a big garage door, a wooden fence and a small brick lookout tower. In the front, the lower two fifths is a sunny meadow of green grass with a few scattered flowers and small stones and a winding light path, softly textured and detailed like the rest of the picture, but without big objects, so that hiding places and figures can be placed there later. The whole picture is one continuous painted scene from top to bottom with no flat colour block, no empty band and no frame. A wide, slightly elevated view."
+    }
+  ]
+}

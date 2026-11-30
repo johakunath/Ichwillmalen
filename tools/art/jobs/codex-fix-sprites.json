@@ -1,0 +1,40 @@
+{
+  "set": "codex-fix",
+  "variants": 0,
+  "note": "Codex ImageGen replacements chosen by the owner on 2026-11-30. Same ids: export overwrites the old files in place.",
+  "target": {
+    "section": "findSprites",
+    "dir": "templates/find/sprites"
+  },
+  "jobs": [
+    {
+      "id": "bau-katze",
+      "name": "Katze mit Helm",
+      "theme": "baustelle",
+      "kind": "sticker",
+      "subject": "A little orange tabby cat wearing a small blue construction helmet, sitting upright and seen from the side. It must read clearly as a cat: two pointed triangular ears poking out under the helmet, long whiskers, a small pink triangle nose, slim body, darker orange stripes on the back and a long thin striped tail curled upwards. A small cute character, whole figure, friendly."
+    },
+    {
+      "id": "bau-maulwurf",
+      "name": "Maulwurf mit Helm",
+      "theme": "baustelle",
+      "kind": "sticker",
+      "subject": "A little mole wearing a small yellow construction helmet, peeking out of a brown mound of earth up to its tummy. It must read clearly as a mole: soft dark grey velvet fur, a long pointed pink nose, tiny eyes, no visible ears, and two big pink shovel-shaped front paws resting on the earth. A small cute character, whole figure, friendly."
+    },
+    {
+      "id": "bau-kind",
+      "name": "Kind mit Spielzeugbagger",
+      "theme": "baustelle",
+      "kind": "sticker",
+      "white": 225,
+      "subject": "A small child in a yellow helmet, orange safety vest and blue trousers, standing and seen from the side, holding a small yellow toy excavator in both hands in front of the chest. The toy excavator is small, about the size of the child's head and body together, with its own tracks, cab and short digging arm, and clearly separate from the child: the child's arms and hands are visible holding it from below. A small cute character, whole figure, friendly."
+    },
+    {
+      "id": "stein-auto",
+      "name": "Baustein-Auto",
+      "theme": "bausteinstadt",
+      "kind": "sticker",
+      "subject": "A small toy car built entirely from big chunky yellow and red toy building bricks: a flat base brick, a bonnet brick at the front and a taller cabin brick with one square window, with round studs clearly visible on the top of every brick and straight lines where the bricks join. Four round black wheels with grey hubs. Seen from the side. Generic bricks, nothing printed on them. The car has no face."
+    }
+  ]
+}

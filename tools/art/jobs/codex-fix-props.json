@@ -1,0 +1,25 @@
+{
+  "set": "codex-fix",
+  "variants": 0,
+  "note": "Codex ImageGen replacements chosen by the owner on 2026-11-30. Same ids: export overwrites the old files in place.",
+  "target": {
+    "section": "findProps",
+    "dir": "templates/find/props"
+  },
+  "jobs": [
+    {
+      "id": "dino-tal-busch",
+      "name": "busch",
+      "theme": "dino-tal",
+      "kind": "sticker",
+      "subject": "A big, wide, low leafy bush, wider than it is tall, made of several overlapping round clumps of green leaves in two shades of green, sitting directly on the ground with no trunk and no stem visible. A single plain object."
+    },
+    {
+      "id": "dino-tal-farn",
+      "name": "farn",
+      "theme": "dino-tal",
+      "kind": "sticker",
+      "subject": "A big prehistoric fern plant growing from the ground: about nine long curved fronds arching outwards from one low centre like a fountain, each frond a long feather shape with many small leaflets along both sides, and two young fronds rolled up into spirals at the centre. Fresh green. A single plain object."
+    }
+  ]
+}
