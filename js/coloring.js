@@ -31,8 +31,9 @@
     "save",
     "Bild in Meine Bilder speichern",
     async () => {
+      const at = draft.revision;
       const data = { file, image: canvas.toDataURL() };
-      if (await Studio.save(canvas, "coloring", data)) draft.saved();
+      if (await Studio.save(canvas, "coloring", data)) draft.saved(at);
     },
   );
   save.dataset.save = "";

@@ -146,6 +146,7 @@
     let chain = Promise.resolve(),
       warned = false,
       unsaved = false,
+      revision = 0,
       last = null,
       rescue = !!keep && new URLSearchParams(location.search).has("art");
     function store(data) {
@@ -170,7 +171,10 @@
     return {
       // `changed` is false when the page only stores what it has just loaded.
       write(data, changed = true) {
-        if (changed) unsaved = true;
+        if (changed) {
+          unsaved = true;
+          revision++;
+        }
         last = data;
         store({ ...data, unsaved });
       },
@@ -183,8 +187,10 @@
       reset() {
         unsaved = false;
       },
-      // The picture now hangs in the album.
-      saved() {
+      // The picture now hangs in the album. `at` is `revision` from before the
+      // save began: a change made while it ran is not in the album.
+      saved(at) {
+        if (at !== revision) return;
         unsaved = false;
         if (last) store({ ...last, unsaved });
       },
@@ -193,6 +199,9 @@
       adopt(state) {
         unsaved = !!state?.unsaved;
         rescue = !!keep && !!state?.rescue;
+      },
+      get revision() {
+        return revision;
       },
       get done() {
         return chain;

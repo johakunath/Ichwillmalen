@@ -352,8 +352,9 @@
   async function saveWorld() {
     save.disabled = true;
     try {
+      const at = draft.revision;
       if (await Studio.save(await paint(state), "stickers", copy()))
-        draft.saved();
+        draft.saved(at);
     } catch (_) {
       Studio.toast("Das Bild konnte gerade nicht gespeichert werden.");
     } finally {

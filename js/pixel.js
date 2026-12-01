@@ -39,7 +39,9 @@
   });
   undo.disabled = true;
   const save = Studio.button("save", "Kästchenbild speichern", async () => {
-    if (await Studio.save(cv, "pixel", { file, state: clone() })) draft.saved();
+    const at = draft.revision;
+    if (await Studio.save(cv, "pixel", { file, state: clone() }))
+      draft.saved(at);
   });
   save.dataset.save = "";
   actions.append(
