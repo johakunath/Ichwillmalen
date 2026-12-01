@@ -2,71 +2,28 @@
   document
     .querySelectorAll("[data-icon]")
     .forEach((el) => (el.innerHTML = Icons(el.dataset.icon)));
-  document.getElementById("brandMark").innerHTML = Art.svg("rainbow");
+  // The picture shows what happens inside; the name is a small line for parents.
   const cards = [
-    {
-      key: "free",
-      name: "Malatelier",
-      sub: "Kritzeln, pinseln, staunen",
-      bg: "#F0E5CB",
-      ink: "#9E875B",
-    },
-    {
-      key: "water",
-      name: "Zauberwasser",
-      sub: "Wisch die Farben wach",
-      bg: "#DDEBE9",
-      ink: "#6F9D9C",
-    },
-    {
-      key: "coloring",
-      name: "Bunte Bilder",
-      sub: "Ein Fingertipp, ganz viel Farbe",
-      bg: "#E5E9D6",
-      ink: "#879A6C",
-    },
-    {
-      key: "stickers",
-      name: "Klebewelten",
-      sub: "Erfinde deine eigene kleine Welt",
-      bg: "#EBE4DA",
-      ink: "#AD9275",
-      badge: "Zum Erfinden",
-    },
-    {
-      key: "puzzle",
-      name: "Bilderpuzzle",
-      sub: "Teil für Teil ein kleines Wunder",
-      bg: "#E4E5ED",
-      ink: "#9494B0",
-    },
-    {
-      key: "find",
-      name: "Suchspaß",
-      sub: "Wer hat sich hier versteckt?",
-      bg: "#EDE5CF",
-      ink: "#A29869",
-    },
+    { key: "free", name: "Malatelier", band: "paintCards" },
+    { key: "water", name: "Zauberwasser", band: "paintCards" },
+    { key: "coloring", name: "Bunte Bilder", band: "paintCards" },
+    { key: "stickers", name: "Klebewelten", band: "playCards" },
+    { key: "puzzle", name: "Bilderpuzzle", band: "playCards" },
+    { key: "find", name: "Suchspaß", band: "playCards" },
   ];
   cards.forEach((card) => {
     const a = document.createElement("a");
     a.href = card.key + ".html";
     a.className = "play-card";
-    a.style.setProperty("--card-bg", card.bg);
-    a.style.setProperty("--card-ink", card.ink);
-    a.setAttribute("aria-label", card.name + " – " + card.sub);
+    a.setAttribute("aria-label", card.name);
     a.innerHTML =
-      (card.badge ? '<span class="card-badge">' + card.badge + "</span>" : "") +
-      '<div class="card-art"><img class="floaty" src="templates/cards/' +
+      '<span class="card-art"><img src="templates/cards/' +
       card.key +
-      '.webp" alt="" draggable="false" /></div><div class="card-caption"><div><h3>' +
+      '.webp" alt="" draggable="false" /></span><span class="card-name">' +
       card.name +
-      "</h3><p>" +
-      card.sub +
-      '</p></div><span class="card-arrow">' +
-      Icons("arrow") +
-      "</span></div>";
-    document.getElementById("activities").append(a);
+      "</span>";
+    const band = document.getElementById(card.band);
+    band.insertBefore(a, band.querySelector(".side-tile"));
   });
   document.getElementById("parents").addEventListener("click", Studio.settings);
   // Ideas are shown as sticker pictures (templates/stickers/<name>.webp); the
@@ -90,6 +47,20 @@
     document.getElementById("ideaPicture").href =
       "free.html?idea=" + ideas[idea][0];
     document.getElementById("ideaText").textContent = ideas[idea][1];
+  }
+  // The album tile shows the newest picture in a frame, or an empty frame.
+  async function showAlbumCover() {
+    const cover = document.getElementById("albumCover");
+    try {
+      const [newest] = await StudioStore.list();
+      cover.replaceChildren();
+      if (!newest || !newest.preview) return;
+      const img = new Image();
+      img.src = newest.preview;
+      img.alt = "";
+      img.draggable = false;
+      cover.append(img);
+    } catch (_) {}
   }
   document.getElementById("newIdea").addEventListener("click", () => {
     idea = (idea + 1) % ideas.length;
@@ -124,8 +95,7 @@
       if (renderId !== albumRender) return;
       if (!items.length) {
         grid.innerHTML =
-          '<div class="album-empty">' +
-          Art.svg("rainbow") +
+          '<div class="album-empty"><img src="icon.svg" alt="" />' +
           '<h2>Hier ist Platz für deine Ideen.</h2><p>Tippe beim Malen auf das Lesezeichen.<br>Dann hängt dein Bild hier.</p><a href="free.html" class="studio-button wide primary">' +
           Icons("brush") +
           " Losmalen</a></div>";
@@ -192,15 +162,11 @@
     const isAlbum = location.hash === "#bilder";
     document.getElementById("playroom").hidden = isAlbum;
     document.getElementById("album").hidden = !isAlbum;
-    document.getElementById("roomLink").classList.toggle("active", !isAlbum);
-    document.getElementById("albumLink").classList.toggle("active", isAlbum);
-    document
-      .getElementById("roomLink")
-      .setAttribute("aria-current", isAlbum ? "false" : "page");
-    document
-      .getElementById("albumLink")
-      .setAttribute("aria-current", isAlbum ? "page" : "false");
+    document.body.classList.toggle("in-album", isAlbum);
+    // On the playroom the brand already leads home; the house button is for the album.
+    document.getElementById("roomLink").hidden = !isAlbum;
     if (isAlbum) renderAlbum();
+    else showAlbumCover();
   }
   addEventListener("hashchange", route);
   route();

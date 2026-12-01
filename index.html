@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#F6F3E9" />
+    <meta name="theme-color" content="#FFF4E2" />
     <meta
       name="description"
       content="Ein kleines Atelier für große Ideen. Malen, kleben, zaubern und spielen – ohne Werbung, auch offline."
@@ -19,33 +19,28 @@
     <title>Ich will malen · Ein kleines Atelier</title>
   </head>
   <body class="studio-home">
-    <div class="studio-wrap">
+    <div class="home">
       <header class="studio-top">
         <a
           class="brand"
           href="index.html"
           aria-label="Ich will malen – Spielzimmer"
-          ><span class="brand-mark" id="brandMark"></span
-          ><span>ich will malen<span style="color: #c79660">.</span></span></a
+          ><img
+            class="brand-mark"
+            src="icon.svg"
+            alt=""
+            draggable="false"
+          /><span>ich will malen</span></a
         >
-        <nav class="room-tabs" aria-label="Atelier">
-          <a
-            href="index.html"
-            class="room-tab active"
-            id="roomLink"
-            aria-label="Spielzimmer"
-            aria-current="page"
-            ><span class="nav-icon" data-icon="home"></span
-            ><span>Spielzimmer</span></a
-          ><a
-            href="#bilder"
-            class="room-tab"
-            id="albumLink"
-            aria-label="Meine Bilder"
-            ><span class="nav-icon" data-icon="gallery"></span
-            ><span>Meine Bilder</span></a
-          >
-        </nav>
+        <a
+          href="index.html"
+          class="room-tab"
+          id="roomLink"
+          aria-label="Spielzimmer"
+          hidden
+          ><span class="nav-icon" data-icon="home"></span
+          ><span>Spielzimmer</span></a
+        >
         <button
           class="parents-button"
           id="parents"
@@ -54,156 +49,49 @@
           data-icon="settings"
         ></button>
       </header>
-      <main id="playroom">
-        <section class="welcome" aria-labelledby="welcomeTitle">
-          <div class="welcome-copy">
-            <div class="eyebrow">Dein kleines Atelier</div>
-            <h1 id="welcomeTitle">
-              Eine kleine Welt.<br />Voller <em>Fantasie.</em>
-            </h1>
-            <p>Was möchtest du heute machen?</p>
+      <!-- Phase 1 layout A (owner's choice, 2026-12-01): one band per group,
+           pictures first, names only as a small line for parents. A third band,
+           Entdecken, comes with the pen activities of phase 3. -->
+      <main id="playroom" class="bands">
+        <section class="band band-paint" aria-label="Malen">
+          <div class="band-label">
+            <span class="band-icon" data-icon="brush"></span><span>Malen</span>
           </div>
-          <svg class="welcome-art" viewBox="0 0 370 220" aria-hidden="true">
-            <ellipse
-              cx="199"
-              cy="199"
-              rx="110"
-              ry="9"
-              fill="#DCE2CB"
-              opacity=".6"
-            />
-            <path
-              d="M145 172c-53-26-44-112 3-132 29-17 51-9 64 8 60-12 89 35 69 77 21 52-26 91-65 64-37 26-64 18-71-17"
-              fill="#EAC688"
-            />
-            <path
-              d="M157 75q13-19 31-11"
-              stroke="#F4DCA9"
-              stroke-width="6"
-              stroke-linecap="round"
-              fill="none"
-            />
-            <ellipse cx="181" cy="104" rx="4" ry="5" fill="#485744" />
-            <ellipse cx="216" cy="103" rx="4" ry="5" fill="#485744" />
-            <path
-              d="M188 119q11 12 20-1"
-              stroke="#485744"
-              stroke-width="3"
-              fill="none"
-              stroke-linecap="round"
-            />
-            <ellipse cx="165" cy="119" rx="10" ry="6" fill="#DCA78A" />
-            <ellipse cx="231" cy="117" rx="10" ry="6" fill="#DCA78A" />
-            <path
-              d="M152 174q-19 1-21 14m97-10q20-1 20 10"
-              fill="none"
-              stroke="#CBA86C"
-              stroke-width="8"
-              stroke-linecap="round"
-            />
-            <g transform="rotate(22 269 105)">
-              <rect
-                x="257"
-                y="47"
-                width="23"
-                height="124"
-                rx="5"
-                fill="#789B78"
-              />
-              <path d="m257 48 11-26 12 26" fill="#E7D6A9" />
-              <path d="m265 29 3-7 4 8" fill="#4C765B" />
-              <rect
-                x="257"
-                y="68"
-                width="23"
-                height="60"
-                rx="2"
-                fill="#AFBE91"
-              />
-              <path d="M263 78v39m12-39v39" stroke="#93AB81" stroke-width="2" />
-            </g>
-            <path
-              d="M241 140q17 15 29-2"
-              stroke="#EAC688"
-              stroke-width="15"
-              stroke-linecap="round"
-              fill="none"
-            />
-            <path
-              d="m92 67 4-10m-13 20-11-2M311 151l9 3m-11 8 4 5"
-              stroke="#B6C1A1"
-              stroke-width="3"
-              stroke-linecap="round"
-            />
-            <path
-              d="m69 134 4 9 10 2-8 7 2 10-9-5-9 5 2-10-7-7 10-2Z"
-              fill="#D6BCA0"
-            />
-            <path
-              d="m304 38 3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1Z"
-              fill="#A7B894"
-            />
-            <path
-              d="M23 192q14-17 28-7t25-7"
-              stroke="#C7D0B4"
-              stroke-width="3"
-              fill="none"
-              stroke-linecap="round"
-            />
-            <text
-              x="289"
-              y="105"
-              transform="rotate(-9 289 105)"
-              class="tiny-note"
-            >
-              hallo!
-            </text>
-          </svg>
+          <div class="band-cards" id="paintCards">
+            <div class="side-tile idea-tile">
+              <a
+                class="card-art idea-picture"
+                href="free.html"
+                id="ideaPicture"
+                aria-label="Diese Idee malen"
+              ></a>
+              <button
+                class="idea-next"
+                id="newIdea"
+                aria-label="Eine andere Malidee"
+                data-icon="rotate"
+              ></button>
+              <p class="card-name" id="ideaText"></p>
+            </div>
+          </div>
         </section>
-        <div class="section-line">
-          <h2>Worauf hast du Lust?</h2>
-          <span>Einfach antippen &amp; losspielen</span>
-        </div>
-        <section
-          class="activities"
-          id="activities"
-          aria-label="Spiele"
-        ></section>
-        <div class="studio-bottom">
-          <div class="idea-strip">
-            <a
-              class="idea-picture"
-              href="free.html"
-              id="ideaPicture"
-              aria-label="Diese Idee malen"
-            ></a>
-            <div class="idea-text">
-              <small>Eine Idee für dich</small>
-              <p id="ideaText"></p>
-            </div>
-            <button
-              id="newIdea"
-              aria-label="Eine andere Malidee"
-              data-icon="rotate"
-            ></button>
+        <section class="band band-play" aria-label="Spielen">
+          <div class="band-label">
+            <span class="band-icon" data-icon="puzzle"></span
+            ><span>Spielen</span>
           </div>
-          <!-- Hidden on the owner's decision (2026-11-25) until these three have
-               new pictures. The pages stay, so saved Kästchenkunst pictures still
-               open from the album. Remove `hidden` to show them again. -->
-          <details class="more-toys" hidden>
-            <summary>
-              <span data-icon="grid"></span>Noch mehr entdecken<span>＋</span>
-            </summary>
-            <div class="more-links">
-              <a href="trace.html"><span data-icon="path"></span>Zauberspuren</a
-              ><a href="pixel.html"
-                ><span data-icon="grid"></span>Kästchenkunst</a
-              ><a href="pbn.html"
-                ><span data-icon="rainbow"></span>Farbenfreunde</a
-              >
-            </div>
-          </details>
-        </div>
+          <div class="band-cards" id="playCards">
+            <a
+              href="#bilder"
+              class="side-tile album-tile"
+              id="albumLink"
+              aria-label="Meine Bilder"
+              ><span class="card-art album-frame" id="albumCover"></span
+              ><span class="album-badge" data-icon="gallery"></span
+              ><span class="card-name">Meine Bilder</span></a
+            >
+          </div>
+        </section>
       </main>
       <main id="album" hidden>
         <div class="album-intro">
@@ -213,9 +101,6 @@
         </div>
         <div class="album-grid" id="albumGrid"></div>
       </main>
-      <footer class="studio-footer">
-        <span data-icon="heart"></span>Platz für kleine Hände und große Ideen.
-      </footer>
     </div>
     <noscript
       ><p>
@@ -223,7 +108,6 @@
       </p></noscript
     >
     <script src="js/icons.js"></script>
-    <script src="js/art.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/tablet.js"></script>
     <script src="js/studio.js"></script>

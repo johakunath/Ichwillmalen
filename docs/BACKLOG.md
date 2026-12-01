@@ -8,8 +8,8 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 
 | Item | Status | Note |
 | --- | --- | --- |
-| Soft, optional effect sounds (pen scratch, splash) behind a parent toggle | ask in phase 1 | The app is silent by decision. Do not decide alone. |
-| Mascot or another visual thread across the app | ask in the phase 1 mockup | |
+| Soft, optional effect sounds (pen scratch, splash) behind a parent toggle | ask | Asked on 2026-12-01, not answered yet. The app is silent by decision. Do not decide alone. |
+| Mascot or another visual thread across the app (a small green dino on the home screen and at activity endings) | ask | Asked with the phase 1 mockups on 2026-12-01; the owner chose layout A and has not answered this yet. |
 | Where the ten human-body pictures live (`tools/art/jobs/body.json`): Zauberwasser and Bilderpuzzle, or a small "Mein Körper" picture book with a parent-read sentence per page | ask, mockup first | Owner asked for them on 2026-11-24 ("explaining how it works, but for kids"). Explaining needs words a parent reads aloud; pictures carry no text. |
 | Brighter colours in Bunte Bilder (real red, real yellow) instead of the soft pastels | ask | From [UI-REVIEW-CHILD-2026-11.md](UI-REVIEW-CHILD-2026-11.md), point 13. |
 | Farbenfreunde, Kästchenkunst and Zauberspuren still show the old simple drawn pictures (behind "Noch mehr entdecken"). Hide them until they have new content, or redo them first? | decided 2026-11-25: hidden on the home screen until redone | Owner asked on 2026-11-24 to get rid of simple old SVG pictures; home cards, idea box, Klebewelten and Suchspaß are done. Farbenfreunde needs vector pictures with regions, not FLUX rasters. |
@@ -43,8 +43,7 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 
 | Item | Status | Note |
 | --- | --- | --- |
-| App-wide colour palette and activity headers without small text | planned, phase 1 | Set together with the home screen. |
-| Gentle page transitions | planned, phase 1 | |
+| Activity headers without small text, in the band colours (`--paint-*`, `--play-*`, `--explore-*` in `studio.css`) | planned, phase 1b | Points 4 and 5 of the child UI review: bigger stage, fewer and clearer buttons. Mockup first. |
 | Canvas and control balance in the other painting activities (UI-01) | idea | Apply what the accepted Malatelier layout taught. |
 
 ## Data
@@ -69,4 +68,4 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 | Album thumbnails in their own IndexedDB store | idea | The album reads every full-size picture to show thumbnails. Fine for dozens, slow after a few hundred saves. Needs a database upgrade, so test old albums carefully. |
 | Encode drafts off the main thread (`toBlob`) in Malatelier and Zauberwasser | idea | Only if the tablet drops the start of a quick stroke after the previous one. |
 | German picture names in `templates/manifest.json` instead of the English-to-German map in `gallery.js` | idea | One source for names. |
-| Load `js/art.js` only where old drawn figures are still needed | idea | Old Klebewelten worlds, two picker chips, the home brand mark. |
+| Load `js/art.js` only where old drawn figures are still needed | idea | Old Klebewelten worlds and two picker chips. The home screen no longer loads it (phase 1a). |
