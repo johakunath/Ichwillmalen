@@ -26,6 +26,14 @@
     band.insertBefore(a, band.querySelector(".side-tile"));
   });
   document.getElementById("parents").addEventListener("click", Studio.settings);
+  // A tap makes the mascot hop once; it restarts if tapped again mid-hop.
+  const mascot = document.getElementById("mascot");
+  mascot.addEventListener("click", () => {
+    mascot.classList.remove("hop");
+    void mascot.offsetWidth;
+    mascot.classList.add("hop");
+  });
+  mascot.addEventListener("animationend", () => mascot.classList.remove("hop"));
   // Ideas are shown as sticker pictures (templates/stickers/<name>.webp); the
   // sentence is for a parent to read aloud.
   const ideas = [

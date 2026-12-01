@@ -79,6 +79,11 @@ async function main() {
       assert.equal(await page.locator(".band").count(), 2);
       assert.ok(await page.locator("#ideaPicture img").isVisible());
       assert.ok(await page.locator("#albumLink").isVisible());
+      await page.getByRole("button", { name: "Dino", exact: true }).click();
+      assert.ok(
+        await page.locator("#mascot.hop").count(),
+        "A tap makes the mascot hop",
+      );
       // Portrait tablet: both bands, two by two, still one screen without scrolling.
       await page.setViewportSize({ width: 800, height: 1280 });
       const album = await page.locator("#albumLink").boundingBox();

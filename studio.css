@@ -930,7 +930,6 @@ body.studio-home {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-right: auto;
   color: #6b5236;
   text-decoration: none;
   font-weight: 800;
@@ -940,6 +939,43 @@ body.studio-home {
 .brand-mark {
   width: 36px;
   height: 36px;
+}
+/* The mascot stands with its feet on the top edge of the Malen band. */
+.mascot {
+  align-self: flex-end;
+  width: 84px;
+  height: 76px;
+  margin: 0 auto -16px;
+  padding: 0;
+  background: none;
+  border: 0;
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+}
+.mascot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  -webkit-user-drag: none;
+}
+.mascot.hop {
+  animation: mascot-hop 0.7s ease-out;
+}
+@keyframes mascot-hop {
+  15% {
+    transform: scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-26px) scale(0.95, 1.06) rotate(-4deg);
+  }
+  75% {
+    transform: scale(1.06, 0.94);
+  }
+}
+body.in-album .mascot {
+  visibility: hidden;
 }
 .room-tab,
 .parents-button {
@@ -1182,6 +1218,11 @@ body.studio-home:not(.in-album) .home {
   .card-art {
     flex: none;
     height: 130px;
+  }
+  .mascot {
+    width: 64px;
+    height: 58px;
+    margin-bottom: -10px;
   }
   .room-tab > span:not(.nav-icon) {
     display: none;

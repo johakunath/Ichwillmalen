@@ -7,8 +7,9 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - The owner chose **layout A** from three mockups (big cards, toy shelf, landscape). The home screen is now one screen of two coloured bands: **Malen** (Malatelier, Zauberwasser, Bunte Bilder, idea card) and **Spielen** (Klebewelten, Bilderpuzzle, Suchspaß, album card). The welcome text, subtitles, arrows, idea sentence box and footer are gone; card names are a small parent line.
 - Card pictures are 5 : 4 now (`tools/art/make_cards.py`, boxes as fractions of the card). The album card shows the newest saved picture in a frame. The home page no longer loads `js/art.js` (the brand mark is `icon.svg`).
 - Group colours are CSS variables in `studio.css` (`--paint-*`, `--play-*`, `--explore-*` for the phase 3 band). Every screen fades in over 0.22 s. Cross-document view transitions were tried and dropped: Chromium threw unhandled errors on navigations it did not animate.
-- Cache `studio-v15`. `npm run check`: 55 checks pass (the home check now covers portrait). Device check HOME-01 is open.
-- Mascot and optional sounds were asked with the mockups and are not answered (docs/BACKLOG.md).
+- Cache `studio-v16`. `npm run check`: 55 checks pass (the home check now covers portrait). Device check HOME-01 is open.
+- **Mascot:** the owner said yes. The green dino with a hat (`templates/find/sprites/dino-hut.webp`) stands on the Malen band in the top bar and hops once when tapped (`.mascot` in `studio.css`); no idle motion. It is meant to appear at activity endings later (phases 1b and 3).
+- Optional sounds were asked and are not answered (docs/BACKLOG.md).
 
 ## Code audit and stabilisation on 2026-12-01
 
@@ -43,7 +44,7 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 1. Phase 1b: activity screens (child UI review points 4 and 5: bigger stage, fewer and clearer header buttons, band colours). Mockup first.
 2. Then phase 2 (magic pens) and phase 3 (pen activities).
-3. Open questions for the owner are in docs/BACKLOG.md (mascot, sounds, place for the body pictures, brighter colours in Bunte Bilder).
+3. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
 
 ## Things that are easy to get wrong
 
