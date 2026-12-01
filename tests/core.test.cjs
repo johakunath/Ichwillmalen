@@ -164,3 +164,10 @@ test("Every sticker and world is available without remote assets", () => {
     assert.ok(!svg.includes('href="http'));
   }
 });
+test("Picture hashes for the offline update are up to date", () => {
+  const { text, target } = require("../tools/versions.cjs");
+  assert.ok(
+    fs.readFileSync(target, "utf8") === text(),
+    "templates/versions.json is out of date: run `npm run versions`",
+  );
+});

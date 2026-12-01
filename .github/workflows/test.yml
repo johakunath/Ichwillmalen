@@ -1,6 +1,8 @@
 name: Test the studio
+# Pull requests are checked once; a push is checked only on main.
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read

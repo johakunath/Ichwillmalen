@@ -26,13 +26,7 @@
     Studio.button("grid", "Anzahl der Puzzleteile", chooseSize),
     Studio.button("arrow", "Nächstes Puzzle", next),
   );
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
+  const shuffle = Studio.shuffle;
   function persist() {
     if (ready)
       StudioStore.draft("puzzle", { file, columns, rows, placed }).catch(
@@ -302,11 +296,9 @@
   }
   new ResizeObserver(layout).observe(document.querySelector(".puzzle-play"));
   try {
-    const response = await fetch("templates/manifest.json");
-    if (!response.ok) throw Error("manifest");
     // Bilderpuzzle has its own pictures. A puzzle begun on an older picture
     // (from the Zauberwasser list or a retired one) can still be finished.
-    const manifest = await response.json(),
+    const manifest = await Studio.library(),
       known = [...(manifest.puzzle || []), ...manifest.water];
     list = (manifest.puzzle?.length ? manifest.puzzle : manifest.water).filter(
       (it) => !it.retired,

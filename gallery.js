@@ -245,9 +245,7 @@
       }
     });
     try {
-      const response = await fetch("templates/manifest.json");
-      if (!response.ok) throw new Error("library");
-      const manifest = await response.json();
+      const manifest = await Studio.library();
       // Retired pictures leave the picker, but a saved draft may still point to one.
       const all = manifest[opts.key] || [];
       list = all.filter((it) => !it.retired);

@@ -13,7 +13,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 - He is not a programmer. Do all code, git, installs and builds yourself. Give him steps only for the GitHub website or the tablet.
 - **Mockup first.** Before building a new visual, layout or activity whose form is not settled, show an SVG mockup with example content in the chat and let him choose.
 - Work in phases, **one PR per phase**. He reviews and merges on GitHub; never merge yourself.
-- Before every PR run `npm run check`. Bump `CACHE` in `sw.js` whenever shipped files change.
+- Before every PR run `npm run check`. Bump `CACHE` in `sw.js` whenever shipped files change, and run `npm run versions` whenever pictures change (it writes the hashes the offline update uses).
 - At the end of a phase update `HANDOVER.md` (current state) and `FEATURE-REQUESTS.md` (phase table, device findings). New ideas go into `docs/BACKLOG.md`, not into those two files.
 - Show pictures on a contact sheet for the owner. Offer two variants for local image models and one checked picture for Codex ImageGen.
 - Codex reviews a PR automatically when it is opened. **Fix commits pushed afterwards need no new Codex review:** do not request one and do not wait for one.
@@ -51,10 +51,10 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 | `stickers.html`, `puzzle.html`, `find.html` with `js/<name>.js`, `js/drag.js`, `play.css` | Klebewelten, Bilderpuzzle, Suchspaß | |
 | `trace.html` (27 KB, engine inline), `js/legacy-chrome.js`, `discovery.css` | Zauberspuren | Search in it; do not read it whole |
 | `js/studio.js`, `js/icons.js`, `studio.css` (26 KB), `styles.css` | Shared buttons, dialogs, icons and styling | Search for the selector you need |
-| `js/storage.js` | IndexedDB drafts and album | |
+| `js/storage.js` | IndexedDB drafts and album (`Studio.drafts` in `js/studio.js` writes drafts) | |
 | `js/art.js` | Hand-coded SVG figures and backgrounds (being replaced) | |
 | `gallery.js`, `templates/manifest.json`, `templates/` | Picture picker and picture library | |
-| `sw.js`, `manifest.webmanifest`, `icons/` | Offline cache and installation | Shipping files |
+| `sw.js`, `manifest.webmanifest`, `icons/`, `templates/versions.json`, `tools/versions.cjs` | Offline cache, picture hashes for updates, installation | Shipping files |
 | `tests/`, `tools/check.cjs`, `tools/serve.cjs`, `tools/audit-screens.cjs` | Checks, local server, screenshot contact sheets | |
 | `tools/art/` | Picture generation (`make_art.py`) and jobs files | Picture work |
 
@@ -64,6 +64,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 npm run check          # everything: core tests, starts the server, three browser suites; prints one summary line each
 npm start              # local server on http://127.0.0.1:8000
 npm test               # core tests only (no browser)
+npm run versions       # rewrite templates/versions.json after pictures changed
 node tools/audit-screens.cjs   # contact sheets of all screens into test-results/audit/ (server must run)
 ```
 

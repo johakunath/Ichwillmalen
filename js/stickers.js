@@ -28,8 +28,7 @@
     stages = [],
     names = {};
   try {
-    const response = await fetch("templates/manifest.json");
-    const manifest = await response.json();
+    const manifest = await Studio.library();
     stickers = (manifest.stickers || []).filter((it) => !it.retired);
     stages = (manifest.stages || []).filter((it) => !it.retired);
     for (const it of manifest.stickers || []) names[it.file] = it.name;
@@ -45,14 +44,22 @@
     selected = null,
     category = Object.keys(groupNames).find((key) => groups[key]) || "dinos",
     history = [],
-    ready = false,
-    saveChain = Promise.resolve(),
-    warned = false;
+    ready = false;
+  const draft = Studio.drafts("stickers", {
+    warn: "Der Entwurf kann hier nicht gespeichert werden.",
+    // A world with stickers goes to the album before an album picture replaces it.
+    keep: async (old) =>
+      valid(old) && old.items.length
+        ? Studio.save(await paint(old), "stickers", old, true)
+        : null,
+  });
   const copy = () => JSON.parse(JSON.stringify(state));
   const isStage = (scene) =>
-    typeof scene === "string" && /^templates\/stages\/[\w-]+\.webp$/.test(scene);
+    typeof scene === "string" &&
+    /^templates\/stages\/[\w-]+\.webp$/.test(scene);
   const isSticker = (file) =>
-    typeof file === "string" && /^templates\/stickers\/[\w-]+\.webp$/.test(file);
+    typeof file === "string" &&
+    /^templates\/stickers\/[\w-]+\.webp$/.test(file);
   const itemName = (item) =>
     item.file ? names[item.file] || "Sticker" : Art.names[item.key];
   const itemMarkup = (item) =>
@@ -88,22 +95,13 @@
   }
   function persist() {
     if (!ready) return;
-    const data = copy();
-    saveChain = saveChain
-      .catch(() => {})
-      .then(() => StudioStore.draft("stickers", data))
-      .catch(() => {
-        if (!warned) {
-          Studio.toast("Der Entwurf kann hier nicht gespeichert werden.");
-          warned = true;
-        }
-      });
+    draft.write(copy());
   }
   document
     .querySelector(".home-button")
     .addEventListener("click", async (e) => {
       e.preventDefault();
-      await saveChain;
+      await draft.done;
       Tablet.go("index.html");
     });
   function chooseScene() {
@@ -354,64 +352,75 @@
   async function saveWorld() {
     save.disabled = true;
     try {
-      const c = document.createElement("canvas");
-      c.width = 1200;
-      c.height = 800;
-      const ctx = c.getContext("2d");
-      ctx.drawImage(
-        isStage(state.scene)
-          ? await picture(state.scene)
-          : await svgPicture(
-              Art.backgrounds[state.scene],
-              "0 0 1200 800",
-              1200,
-              800,
-            ),
-        0,
-        0,
-        1200,
-        800,
-      );
-      for (const item of state.items) {
-        const box = item.size * 12;
-        const image = item.file
-          ? await picture(item.file)
-          : await svgPicture(Art.place(item.key, 0, 0, 100), "0 0 100 100", box, box);
-        const scale = Math.min(box / image.width, box / image.height);
-        ctx.save();
-        ctx.translate(item.x * 12, item.y * 8);
-        ctx.rotate((item.angle * Math.PI) / 180);
-        ctx.scale(item.flip ? -1 : 1, 1);
-        ctx.drawImage(
-          image,
-          (-image.width * scale) / 2,
-          (-image.height * scale) / 2,
-          image.width * scale,
-          image.height * scale,
-        );
-        ctx.restore();
-      }
-      await Studio.save(c, "stickers", copy());
+      if (await Studio.save(await paint(state), "stickers", copy()))
+        draft.saved();
     } catch (_) {
       Studio.toast("Das Bild konnte gerade nicht gespeichert werden.");
     } finally {
       save.disabled = false;
     }
   }
+  const valid = (data) =>
+    !!data &&
+    (oldScenes[data.scene] || isStage(data.scene)) &&
+    Array.isArray(data.items) &&
+    data.items.every((i) =>
+      i.file ? isSticker(i.file) : typeof Art.names[i.key] === "string",
+    );
+  async function paint(state) {
+    const c = document.createElement("canvas");
+    c.width = 1200;
+    c.height = 800;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(
+      isStage(state.scene)
+        ? await picture(state.scene)
+        : await svgPicture(
+            Art.backgrounds[state.scene],
+            "0 0 1200 800",
+            1200,
+            800,
+          ),
+      0,
+      0,
+      1200,
+      800,
+    );
+    for (const item of state.items) {
+      const box = item.size * 12;
+      const image = item.file
+        ? await picture(item.file)
+        : await svgPicture(
+            Art.place(item.key, 0, 0, 100),
+            "0 0 100 100",
+            box,
+            box,
+          );
+      const scale = Math.min(box / image.width, box / image.height);
+      ctx.save();
+      ctx.translate(item.x * 12, item.y * 8);
+      ctx.rotate((item.angle * Math.PI) / 180);
+      ctx.scale(item.flip ? -1 : 1, 1);
+      ctx.drawImage(
+        image,
+        (-image.width * scale) / 2,
+        (-image.height * scale) / 2,
+        image.width * scale,
+        image.height * scale,
+      );
+      ctx.restore();
+    }
+    return c;
+  }
   try {
     const id = new URLSearchParams(location.search).get("art");
     const data = id
       ? (await StudioStore.get(id))?.data
       : await StudioStore.getDraft("stickers");
-    if (
-      data &&
-      (oldScenes[data.scene] || isStage(data.scene)) &&
-      Array.isArray(data.items) &&
-      data.items.every((i) =>
-        i.file ? isSticker(i.file) : typeof i.key === "string",
-      )
-    )
-      state = data;
+    if (valid(data)) {
+      state = { scene: data.scene, items: data.items };
+      if (!id) draft.restore(data);
+    }
   } catch (_) {}
   ready = true;
   render();

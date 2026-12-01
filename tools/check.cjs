@@ -33,7 +33,8 @@ function run(label, args, env = {}) {
     maxBuffer: 256 * 1024 * 1024,
   });
   const lines = ((result.stdout || "") + (result.stderr || "")).split(/\r?\n/);
-  const passed = lines.filter((l) => /^(PASS |✔ )/.test(l)).length;
+  // Node prints "✔ name" on a terminal and TAP ("ok 1 - name") elsewhere.
+  const passed = lines.filter((l) => /^(PASS |✔ |ok \d+ )/.test(l)).length;
   const ok = result.status === 0;
   console.log(
     `${label.padEnd(8)} ${ok ? "ok    " : "FAILED"} ${passed} passed`,
@@ -41,7 +42,7 @@ function run(label, args, env = {}) {
   if (!ok)
     console.log(
       lines
-        .filter((l) => l.trim() && !/^(PASS |✔ |ℹ |> )/.test(l))
+        .filter((l) => l.trim() && !/^(PASS |✔ |ok \d+ |ℹ |# |> )/.test(l))
         .slice(-25)
         .map((l) => "    " + (l.length > 240 ? l.slice(0, 240) + " …" : l))
         .join("\n"),
