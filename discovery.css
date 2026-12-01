@@ -19,57 +19,6 @@ body {
     0 0 0 1px #d4ddca,
     0 10px 24px #3e54350c;
 }
-#find-world > svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.find-friend {
-  position: absolute;
-  width: 16%;
-  min-width: 52px;
-  aspect-ratio: 1;
-  background: transparent;
-  padding: 0;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  transition: opacity 0.3s;
-  isolation: isolate;
-}
-.find-friend > svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  filter: drop-shadow(0 3px 0 #2a483313);
-}
-.find-friend:active {
-  transform: translate(-50%, -50%) scale(0.94);
-}
-.find-friend.found {
-  opacity: 0.48;
-}
-.found-check {
-  position: absolute;
-  width: 32%;
-  aspect-ratio: 1;
-  min-width: 26px;
-  bottom: 0;
-  right: 0;
-  display: grid;
-  place-items: center;
-  background: #fcfdef;
-  border: 2px solid #7b9c71;
-  border-radius: 50%;
-  color: #6f9265;
-}
-.found-check > .icon {
-  width: 80%;
-  height: 80%;
-}
-.find-hint {
-  outline: 4px dashed #5f8462;
-  outline-offset: 5px;
-}
 .soft-wobble {
   animation: softWobble 0.38s ease-in-out;
 }
@@ -81,55 +30,9 @@ body {
     translate: 5px 0;
   }
 }
-#find-target {
-  position: fixed;
-  left: 50%;
-  top: 14px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 6px 14px 6px 20px;
-  background: #fffef8;
-  border: 1px solid #dfe4d5;
-  border-radius: 24px;
-  z-index: 32;
-}
-#find-target {
-  height: 80px;
-}
-#find-target > svg {
-  width: 67px;
-  height: 67px;
-}
-#find-target > span {
-  font-size: 13px;
-  color: #7c8c70;
-}
 #find-progress {
   display: flex;
   gap: 10px;
-}
-.find-dot {
-  width: 45px;
-  height: 45px;
-  display: grid;
-  place-items: center;
-  background: #eef0e2;
-  border-radius: 50%;
-}
-.find-dot > svg {
-  width: 33px;
-  height: 33px;
-}
-.find-dot > i {
-  width: 9px;
-  height: 9px;
-  background: #c6d1b8;
-  border-radius: 50%;
-}
-.find-dot.complete {
-  background: #e3ecd8;
 }
 #find-finished {
   position: fixed;
@@ -223,18 +126,6 @@ body {
   z-index: 35;
 }
 @media (max-width: 900px) {
-  #find-target > span {
-    display: none;
-  }
-  #find-target {
-    height: 72px;
-    padding: 4px 12px;
-    border-radius: 20px;
-  }
-  #find-target > svg {
-    width: 60px;
-    height: 60px;
-  }
   body[data-mode="find"] .activity-title {
     max-width: 100px;
   }
@@ -243,30 +134,8 @@ body {
   #find-stage {
     inset: 109px 18px 154px;
   }
-  #find-target {
-    left: 48%;
-    top: 14px;
-    padding: 3px 9px;
-  }
-  #find-target {
-  }
-  #find-target {
-    height: 60px;
-  }
-  #find-target > svg {
-    width: 51px;
-    height: 51px;
-  }
   body[data-mode="find"] .activity-title {
     display: none;
-  }
-  .find-dot {
-    width: 36px;
-    height: 36px;
-  }
-  .find-dot > svg {
-    width: 26px;
-    height: 26px;
   }
   #find-progress {
     gap: 7px;
@@ -308,32 +177,10 @@ body {
     top: 94px;
     bottom: 110px;
   }
-  #find-target {
-    height: 64px;
-    top: 7px;
-  }
-  #find-target > svg {
-  }
-  #find-target > svg {
-    width: 54px;
-    height: 54px;
-  }
-}
-#find-world > svg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.find-friend {
-  z-index: 1;
-}
-#find-world .find-friend:active:not(:disabled) {
-  transform: translate(-50%, -50%) scale(0.96);
 }
 
 /* Suchspaß as a hidden-picture game (phase 0c). Figures stand behind props on
-   a world picture; a strip below shows all five. Rules above for the earlier
-   version (.find-friend, #find-target) are no longer used. */
+   a world picture; a strip below shows all five. */
 .seek-scene {
   position: absolute;
   inset: 0;

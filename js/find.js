@@ -16,8 +16,12 @@
     props = {},
     names = {};
   try {
-    const manifest = await (await fetch("templates/manifest.json")).json();
-    const id = (file) => file.split("/").pop().replace(/\.\w+$/, "");
+    const manifest = await Studio.library();
+    const id = (file) =>
+      file
+        .split("/")
+        .pop()
+        .replace(/\.\w+$/, "");
     worlds = (manifest.find || [])
       .filter((it) => !it.retired)
       .map((it) => {
@@ -42,7 +46,9 @@
   }
   let state = null;
   const hint = Studio.button("search", "Zeig mir einen kleinen Hinweis", () => {
-    const hide = board.querySelector(".seek-hide:has(.seek-friend:not(.found))");
+    const hide = board.querySelector(
+      ".seek-hide:has(.seek-friend:not(.found))",
+    );
     if (!hide) return;
     hide.classList.remove("seek-hint");
     void hide.offsetWidth;
@@ -53,13 +59,7 @@
     Studio.button("rotate", "Eine neue Suchrunde", () => newRound()),
     Studio.button("gallery", "Eine andere Welt", chooseWorld),
   );
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
+  const shuffle = Studio.shuffle;
   function persist() {
     StudioStore.draft("find", state).catch(() => {});
   }
@@ -116,7 +116,10 @@
           const b = document.createElement("button");
           b.className = "seek-friend peek-" + hide.peek;
           b.dataset.friend = hide.figure;
-          b.setAttribute("aria-label", names[hide.figure] || "Versteckte Figur");
+          b.setAttribute(
+            "aria-label",
+            names[hide.figure] || "Versteckte Figur",
+          );
           b.innerHTML = `<img src="${hide.figure}" alt="" draggable="false" />`;
           b.addEventListener("click", () => tap(hide.figure));
           box.append(b);

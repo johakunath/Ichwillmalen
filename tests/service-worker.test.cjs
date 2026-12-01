@@ -218,3 +218,124 @@ test("Unrelated origins, sibling apps and non-GET requests remain untouched", ()
   }
   assert.deepEqual(calls, { network: 0, open: 0 });
 });
+
+// A fuller stand-in for installs and updates: named caches and a network that
+// can lose pictures.
+function installer({ stored = {}, offline = () => false, version = {} } = {}) {
+  const handlers = {};
+  const fetched = [];
+  const key = (request) =>
+    new URL(typeof request === "string" ? request : request.url, scope)
+      .pathname;
+  const stores = new Map(
+    Object.entries(stored).map(([name, files]) => [
+      name,
+      new Map(Object.entries(files).map(([file, body]) => [key(file), body])),
+    ]),
+  );
+  const site = {
+    "templates/manifest.json": JSON.stringify({
+      water: [{ file: "templates/a.webp" }, { file: "templates/b.webp" }],
+    }),
+    "templates/versions.json": JSON.stringify(version),
+    "templates/a.webp": "new a",
+    "templates/b.webp": "new b",
+  };
+  const network = async (request) => {
+    const path = key(request).replace("/Ichwillmalen/", "");
+    fetched.push(path);
+    if (offline(path)) throw new Error("offline");
+    return new Response(site[path] ?? "shell");
+  };
+  const open = async (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const files = stores.get(name);
+    const put = async (request, response) => {
+      files.set(key(request), await response.text());
+    };
+    const add = async (request) => put(request, await network(request));
+    return {
+      match: async (request) =>
+        files.has(key(request))
+          ? new Response(files.get(key(request)))
+          : undefined,
+      put,
+      add,
+      addAll: (requests) => Promise.all(requests.map(add)),
+    };
+  };
+  class FakeRequest {
+    constructor(url, options) {
+      this.url = new URL(url, scope).href;
+      this.cache = options?.cache;
+    }
+  }
+  vm.runInNewContext(source, {
+    self: {
+      registration: { scope },
+      addEventListener: (name, fn) => {
+        handlers[name] = fn;
+      },
+    },
+    URL,
+    Response,
+    Request: FakeRequest,
+    caches: { open, keys: async () => [...stores.keys()] },
+    fetch: network,
+  });
+  const install = () => {
+    let done;
+    handlers.install({ waitUntil: (promise) => (done = promise) });
+    return done;
+  };
+  return { install, stores, fetched, key };
+}
+const prefix = "ichwillmalen:" + scope + ":";
+const current = () => prefix + /studio-v\d+/.exec(source)[0];
+
+test("A first install succeeds even when a picture is missing, and says so", async () => {
+  const app = installer({ offline: (file) => file === "templates/b.webp" });
+  await app.install();
+  const cache = app.stores.get(current());
+  assert.equal(cache.get(app.key("templates/a.webp")), "new a");
+  assert.equal(cache.get(app.key("offline-ready")), "no");
+});
+
+test("An update with missing pictures fails and keeps the earlier version", async () => {
+  const old = prefix + "studio-v1";
+  const app = installer({
+    stored: { [old]: { "templates/a.webp": "old a" } },
+    offline: (file) => file === "templates/b.webp",
+  });
+  await assert.rejects(app.install(), /incomplete/);
+  assert.equal(app.stores.get(old).get(app.key("templates/a.webp")), "old a");
+  // The next try continues from the pictures that did arrive.
+  assert.equal(
+    app.stores.get(current()).get(app.key("templates/a.webp")),
+    "new a",
+  );
+});
+
+test("An update copies unchanged pictures and downloads changed ones", async () => {
+  const old = prefix + "studio-v1";
+  const app = installer({
+    version: { "templates/a.webp": "same", "templates/b.webp": "changed" },
+    stored: {
+      [old]: {
+        "templates/versions.json": JSON.stringify({
+          "templates/a.webp": "same",
+          "templates/b.webp": "before",
+        }),
+        "templates/a.webp": "old a",
+        "templates/b.webp": "old b",
+      },
+    },
+  });
+  await app.install();
+  const cache = app.stores.get(current());
+  assert.equal(cache.get(app.key("templates/a.webp")), "old a");
+  assert.equal(cache.get(app.key("templates/b.webp")), "new b");
+  assert.equal(cache.get(app.key("offline-ready")), "yes");
+  assert.ok(!app.fetched.includes("templates/a.webp"));
+  assert.ok(app.fetched.includes("templates/b.webp"));
+});

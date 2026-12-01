@@ -15,9 +15,10 @@
     ready = false,
     restored = null,
     history = [],
-    changed = false,
-    saveChain = Promise.resolve(),
-    warned = false;
+    changed = false;
+  const draft = Studio.drafts("water", {
+    warn: "Der Entwurf kann hier nicht gespeichert werden.",
+  });
   const undo = Studio.button("undo", "Letzten Wischer zurücknehmen", () => {
     if (!history.length) return;
     ctx.putImageData(history.pop(), 0, 0);
@@ -203,23 +204,14 @@
   }
   function persist() {
     if (!ready) return;
-    const data = { file, mask: cover.toDataURL() };
-    saveChain = saveChain
-      .catch(() => {})
-      .then(() => StudioStore.draft("water", data))
-      .catch(() => {
-        if (!warned) {
-          Studio.toast("Der Entwurf kann hier nicht gespeichert werden.");
-          warned = true;
-        }
-      });
+    draft.write({ file, mask: cover.toDataURL() });
   }
   document
     .querySelector(".home-button")
     .addEventListener("click", async (e) => {
       e.preventDefault();
       if (active !== null) update();
-      await saveChain;
+      await draft.done;
       Tablet.go("index.html");
     });
   new ResizeObserver(fit).observe(document.getElementById("water-stage"));

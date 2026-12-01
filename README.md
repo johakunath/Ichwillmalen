@@ -53,7 +53,7 @@ The drawing paper uses a fixed 1600×1100 bitmap, independent of viewport size. 
 
 Open the app once over HTTPS or localhost. The service worker atomically caches the application shell, then downloads the complete template manifest with four concurrent workers. **Für die Großen** shows whether the full picture library is ready offline. Failed picture downloads are retried on a later visit. The PWA manifest includes 192px and 512px raster icons for home-screen installation.
 
-Cache names include the service-worker scope, so sibling projects on the same origin are not deleted. An updated service worker waits until existing sessions close; it never reloads a child's drawing mid-session. **Bump the version in `sw.js` when changing shipped assets.** During development, unregister the service worker in browser devtools or use browser tests, which block it except in the dedicated offline check.
+An update copies unchanged pictures from the earlier cache (hashes in `templates/versions.json`, written by `npm run versions`) and downloads the rest. If a picture cannot be fetched, the update fails and the earlier version stays; the browser tries again later. Cache names include the service-worker scope, so sibling projects on the same origin are not deleted. An updated service worker waits until existing sessions close; it never reloads a child's drawing mid-session. **Bump the version in `sw.js` when changing shipped assets.** During development, unregister the service worker in browser devtools or use browser tests, which block it except in the dedicated offline check.
 
 ## Android tablet: fullscreen and staying in the app
 

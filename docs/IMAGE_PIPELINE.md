@@ -108,7 +108,7 @@ A hand-drawn variant uses a `v` suffix. Its job records `source_svg` with the ed
 
 `retire` sets `"retired": true` on manifest entries. The pickers skip retired pictures, but the files stay in the repository and in the offline cache, and a saved draft that points to one still opens.
 
-After a batch: bump the cache version in `sw.js` and run `npm run check`.
+After a batch: bump the cache version in `sw.js`, run `npm run versions` (picture hashes for the offline update) and run `npm run check`.
 
 ## Codex hand-off
 

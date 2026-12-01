@@ -13,8 +13,21 @@
     file = "",
     restored = null,
     history = [],
-    version = 0,
-    saveChain = Promise.resolve();
+    version = 0;
+  const draft = Studio.drafts("pixel", {
+    // A grid with painted cells goes to the album before an album picture
+    // replaces it.
+    async keep(old) {
+      if (!old.state?.some?.((row) => row.some?.((n) => n))) return;
+      const t = await (await fetch(old.file)).json();
+      const c = document.createElement("canvas"),
+        size = 40;
+      c.width = t.cols * size;
+      c.height = t.rows * size;
+      paintGrid(c.getContext("2d"), t, old.state, size);
+      await Studio.save(c, "pixel", { file: old.file, state: old.state }, true);
+    },
+  });
   const clone = () => state.map((row) => row.slice());
   const undo = Studio.button("undo", "Letzte Kästchen zurücknehmen", () => {
     if (history.length) {
@@ -25,9 +38,11 @@
     undo.disabled = !history.length;
   });
   undo.disabled = true;
-  const save = Studio.button("save", "Kästchenbild speichern", () =>
-    Studio.save(cv, "pixel", { file, state: clone() }),
-  );
+  const save = Studio.button("save", "Kästchenbild speichern", async () => {
+    const at = draft.revision;
+    if (await Studio.save(cv, "pixel", { file, state: clone() }))
+      draft.saved(at);
+  });
   save.dataset.save = "";
   actions.append(
     undo,
@@ -58,20 +73,16 @@
     if (history.length > 20) history.shift();
     undo.disabled = false;
   }
-  function persist() {
+  function persist(changed = true) {
     if (!template) return;
-    const data = { file, state: clone() };
-    saveChain = saveChain
-      .catch(() => {})
-      .then(() => StudioStore.draft("pixel", data))
-      .catch(() => {});
+    draft.write({ file, state: clone() }, changed);
   }
   document
     .querySelector(".home-button")
     .addEventListener("click", async (e) => {
       e.preventDefault();
       if (active !== null) persist();
-      await saveChain;
+      await draft.done;
       Tablet.go("index.html");
     });
   function layout() {
@@ -89,13 +100,15 @@
     draw();
   }
   function draw() {
-    if (!template) return;
+    if (template) paintGrid(ctx, template, state, cell);
+  }
+  function paintGrid(ctx, template, state, cell) {
     ctx.fillStyle = "#E7EADC";
     ctx.fillRect(0, 0, template.cols * cell, template.rows * cell);
     for (let y = 0; y < template.rows; y++)
       for (let x = 0; x < template.cols; x++) {
-        const color = state[y][x];
-        ctx.fillStyle = color ? template.palette[color] : "#FFFEF9";
+        const color = state[y]?.[x];
+        ctx.fillStyle = (color && template.palette[color]) || "#FFFEF9";
         ctx.beginPath();
         ctx.roundRect(
           x * cell + 2,
@@ -209,14 +222,16 @@
                 Number.isInteger(n) && n >= 0 && n < template.palette.length,
             ),
         )
-      )
+      ) {
         state = restored.state;
+        if (!fromAlbum) draft.restore(restored);
+      } else draft.reset();
       restored = null;
       history = [];
       undo.disabled = true;
       buildPalette();
       layout();
-      persist();
+      persist(false);
     } catch (_) {
       Studio.toast("Dieses Kästchenbild konnte nicht geladen werden.");
     }
@@ -247,8 +262,10 @@
       .catch(() => {});
   }
   new ResizeObserver(layout).observe(stage);
+  let fromAlbum = false;
   try {
     const id = new URLSearchParams(location.search).get("art");
+    fromAlbum = !!id;
     restored = id
       ? (await StudioStore.get(id))?.data
       : await StudioStore.getDraft("pixel");

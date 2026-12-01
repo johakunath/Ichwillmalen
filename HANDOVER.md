@@ -2,18 +2,23 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
-## Picture clean-up on 2026-11-30 (phase 0e)
+## Code audit and stabilisation on 2026-12-01
 
-- The owner reviewed all 288 shipped pictures on numbered sheets (`art-work/review/`, `liste.txt` maps numbers to files; not in git).
-- 11 weak pictures retired (2 Zauberwasser, 9 Bunte Bilder). The Zauberwasser submarine `sunflower.webp` was labelled "Sunflower" and is now "Das gelbe U-Boot".
-- 17 replacements made with Codex ImageGen, recipes in `tools/art/jobs/codex-fix-*.json`. Colouring pages and stages got new ids and their old files are retired; the Bergwacht world, four Suchspaß figures and two hiding things were overwritten in place. The Suchspaß home card was rebuilt (it uses the mole). Cache `studio-v13`. `npm run check` passed all 50 checks.
-- Ready for PR review and tablet check ART-02 in [FEATURE-REQUESTS.md](FEATURE-REQUESTS.md).
+A full code audit led to fixes that do not change how the app looks or plays:
 
-## Picture expansion on 2026-11-30
+- **Updates keep offline play.** An update that cannot fetch every picture fails and the earlier version keeps serving; the browser tries again later. Unchanged pictures are copied from the earlier cache by content hash (`templates/versions.json`, written by `npm run versions`; `npm run check` fails when it is out of date). The shell is fetched past the HTTP cache. Cache `studio-v14`; this first update still downloads everything once.
+- **No unsaved draft is replaced.** Drafts carry `unsaved`. When "Weitermachen" on an album picture would replace an unsaved draft (Malatelier, Bunte Bilder, Klebewelten, Kästchenkunst), that draft is hung in the album first, without a message. `Studio.drafts` in `js/studio.js` owns draft writing for these activities and Zauberwasser.
+- The app asks the browser for persistent storage; the parent panel shows the answer.
+- Malatelier: undoing back to an empty sheet shows the drawing hint again.
+- Shared helpers `Studio.library` (manifest, fetched once per page) and `Studio.shuffle`; unused Suchspaß rules removed from `discovery.css` (screens compared pixel by pixel).
+- CI checks a pull request once (pushes only on `main`). `npm run check` passed all 55 checks on Linux Chromium.
+- Not seen on the tablet yet: check SAFE-01 in [FEATURE-REQUESTS.md](FEATURE-REQUESTS.md).
 
-- The phase 0d selection is wired into the picture pickers. Export recipes are in `tools/art/jobs/expansion-*.json` and provenance is in `templates/SOURCES.md`.
-- Suchspaß worlds can share existing figures and props by theme. Cache `studio-v12` contains the expanded library. `npm run check` passed all 50 checks in Chrome. A separate offline browser check opened the new artwork in every active picture mode and verified colouring, puzzle and sticker placement, and Suchspaß draft restoration.
-- The phase is ready for PR review and tablet check ART-01 in [FEATURE-REQUESTS.md](FEATURE-REQUESTS.md).
+## Pictures on 2026-11-30 (phases 0d and 0e)
+
+- 0d: 75 new pictures wired into the pickers; recipes in `tools/art/jobs/expansion-*.json`, provenance in `templates/SOURCES.md`. Suchspaß worlds can share figures and props by theme.
+- 0e: the owner reviewed all 288 pictures. 11 retired, 17 replaced with Codex ImageGen (`tools/art/jobs/codex-fix-*.json`); the Bergwacht world, four Suchspaß figures and two hiding things were overwritten in place. The Suchspaß home card was rebuilt.
+- Tablet checks ART-01 and ART-02 are open.
 
 ## State on 2026-11-24
 
@@ -38,9 +43,9 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - **Brush rendering:** add all coalesced pointer samples with `Brushes.render`, then call `Brushes.finish` once before compositing. Soft-brush tinting must not repeat for every stylus sample.
 - **Fullscreen:** a persistent same-origin frame keeps fullscreen alive across activities. Entering it from Malatelier transfers artwork, camera, tools and undo history; keep that transfer intact.
 - **The sheet** is a fixed 1600×1100 bitmap; filling the screen is a camera choice.
-- **Service worker updates** wait until open app windows are closed; never reload a child's session.
+- **Service worker updates** wait until open app windows are closed; never reload a child's session. After changing pictures run `npm run versions`.
 - **GPU:** other sessions use the same ComfyUI for 3D models. `make_art.py` waits for an idle queue; do not start a second GPU job beside it.
 
 ## Last validation
 
-See the phase 0d validation above. GitHub CI runs the project checks on Linux Chromium.
+2026-12-01: `npm run check`, 55 checks, Linux Chromium. GitHub CI runs the same checks.

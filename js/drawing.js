@@ -33,14 +33,19 @@
     ready = false;
   let penDown = false,
     hasArt = false,
-    lastSave = Promise.resolve(),
-    storageWarned = false;
+    hasArtAt = new WeakMap();
   const pointers = new Map();
   const undo = Studio.button("undo", "Letzten Strich zurücknehmen", () =>
     restoreHistory(undoStack, redoStack),
   );
-  const save = Studio.button("save", "Bild in Meine Bilder speichern", () =>
-    Studio.save(canvas, "free", { image: canvas.toDataURL() }),
+  const save = Studio.button(
+    "save",
+    "Bild in Meine Bilder speichern",
+    async () => {
+      const at = draft.revision;
+      if (await Studio.save(canvas, "free", { image: canvas.toDataURL() }))
+        draft.saved(at);
+    },
   );
   save.dataset.save = "";
   const newPage = Studio.button("new", "Neues Blatt", () =>
@@ -126,11 +131,20 @@
   ink.width = WIDTH;
   ink.height = HEIGHT;
   const inkCtx = ink.getContext("2d");
+  const draft = Studio.drafts("free", {
+    warn: "Der Entwurf kann hier nicht gespeichert werden. Nutze „Herunterladen“.",
+    keep: (old) =>
+      old.image && old.hasArt !== false
+        ? Studio.keepImage("free", old.image, { image: old.image })
+        : null,
+  });
+  // Each history step remembers whether its sheet had a drawing on it.
   function snapshot() {
     const c = document.createElement("canvas");
     c.width = WIDTH;
     c.height = HEIGHT;
     c.getContext("2d").drawImage(canvas, 0, 0);
+    hasArtAt.set(c, hasArt);
     return c;
   }
   function remember() {
@@ -153,8 +167,8 @@
     to.push(snapshot());
     const c = from.pop();
     ctx.drawImage(c, 0, 0);
+    hasArt = hasArtAt.get(c) ?? true;
     release(c);
-    hasArt = true;
     changed();
     updateUndo();
   }
@@ -164,25 +178,14 @@
   }
   function persist() {
     if (!ready) return;
-    const image = canvas.toDataURL("image/png");
-    lastSave = lastSave
-      .catch(() => {})
-      .then(() => StudioStore.draft("free", { image, hasArt }))
-      .catch(() => {
-        if (!storageWarned) {
-          Studio.toast(
-            "Der Entwurf kann hier nicht gespeichert werden. Nutze „Herunterladen“.",
-          );
-          storageWarned = true;
-        }
-      });
+    draft.write({ image: canvas.toDataURL("image/png"), hasArt });
   }
   document
     .querySelector(".home-button")
     .addEventListener("click", async (e) => {
       e.preventDefault();
       if (active !== null) endStroke();
-      await lastSave;
+      await draft.done;
       location.href = "index.html";
     });
   function layout() {
@@ -473,9 +476,12 @@
       (id
         ? (await StudioStore.get(id))?.data
         : await StudioStore.getDraft("free"));
+    if (transfer) draft.adopt(transfer.draft);
+    else if (!id) draft.restore(saved);
     if (transfer) {
       undoStack = transfer.undoStack;
       redoStack = transfer.redoStack;
+      hasArtAt = transfer.hasArtAt || hasArtAt;
       chooseColor(transfer.color);
       chooseBrush(transfer.brush);
       size = transfer.size;
@@ -516,7 +522,9 @@
         pan: { ...pan },
         undoStack,
         redoStack,
-        pending: lastSave,
+        hasArtAt,
+        draft: draft.handOver(),
+        pending: draft.done,
       };
       ready = false;
       window.DrawingTransfer = null;

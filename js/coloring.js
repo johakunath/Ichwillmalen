@@ -9,9 +9,17 @@
     file = "",
     version = 0,
     restored = null,
-    ready = false,
-    saveChain = Promise.resolve(),
-    warned = false;
+    ready = false;
+  const draft = Studio.drafts("coloring", {
+    warn: "Der Entwurf kann hier nicht gespeichert werden.",
+    keep: (old) =>
+      old.image
+        ? Studio.keepImage("coloring", old.image, {
+            file: old.file,
+            image: old.image,
+          })
+        : null,
+  });
   const undo = Studio.button("undo", "Letzte Farbe zurücknehmen", () => {
     if (!history.length) return;
     ctx.putImageData(history.pop(), 0, 0);
@@ -19,8 +27,14 @@
     persist();
   });
   undo.disabled = true;
-  const save = Studio.button("save", "Bild in Meine Bilder speichern", () =>
-    Studio.save(canvas, "coloring", { file, image: canvas.toDataURL() }),
+  const save = Studio.button(
+    "save",
+    "Bild in Meine Bilder speichern",
+    async () => {
+      const at = draft.revision;
+      const data = { file, image: canvas.toDataURL() };
+      if (await Studio.save(canvas, "coloring", data)) draft.saved(at);
+    },
   );
   save.dataset.save = "";
   actions.append(
@@ -44,24 +58,15 @@
     if (history.length > 6) history.shift();
     undo.disabled = false;
   }
-  function persist() {
+  function persist(changed = true) {
     if (!ready) return;
-    const data = { file, image: canvas.toDataURL() };
-    saveChain = saveChain
-      .catch(() => {})
-      .then(() => StudioStore.draft("coloring", data))
-      .catch(() => {
-        if (!warned) {
-          Studio.toast("Der Entwurf kann hier nicht gespeichert werden.");
-          warned = true;
-        }
-      });
+    draft.write({ file, image: canvas.toDataURL() }, changed);
   }
   document
     .querySelector(".home-button")
     .addEventListener("click", async (e) => {
       e.preventDefault();
-      await saveChain;
+      await draft.done;
       Tablet.go("index.html");
     });
   function fit() {
@@ -96,11 +101,13 @@
         await drawing.decode();
         if (token !== version) return;
         ctx.drawImage(drawing, 0, 0, canvas.width, canvas.height);
-      }
+        // A picture from the album is already safe there.
+        if (!fromAlbum) draft.restore(restored);
+      } else draft.reset();
       restored = null;
       ready = true;
       fit();
-      persist();
+      persist(false);
     } catch (_) {
       Studio.toast(
         "Dieses Bild konnte nicht geladen werden. Wähle ein anderes.",
@@ -130,8 +137,10 @@
     e.preventDefault();
   });
   new ResizeObserver(fit).observe(document.getElementById("color-stage"));
+  let fromAlbum = false;
   try {
     const id = new URLSearchParams(location.search).get("art");
+    fromAlbum = !!id;
     restored = id
       ? (await StudioStore.get(id))?.data
       : await StudioStore.getDraft("coloring");

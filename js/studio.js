@@ -99,7 +99,8 @@
     content.append(row);
     const dialog = modal("Platz für eine neue Idee", content);
   }
-  async function save(canvas, kind, data) {
+  // `quiet` is for pictures the app hangs in the album by itself (see drafts).
+  async function save(canvas, kind, data, quiet = false) {
     try {
       const preview = document.createElement("canvas");
       const ratio = Math.min(1, 900 / Math.max(canvas.width, canvas.height));
@@ -119,6 +120,7 @@
         preview: preview.toDataURL("image/webp", 0.85),
         data,
       });
+      if (quiet) return true;
       toast("Dein Bild ist in „Meine Bilder“");
       const b = document.querySelector("[data-save]");
       if (b) {
@@ -127,11 +129,114 @@
       }
       return true;
     } catch (_) {
-      toast(
-        "Speichern ist gerade nicht möglich. Bitte ein Bild herunterladen.",
-      );
+      if (!quiet)
+        toast(
+          "Speichern ist gerade nicht möglich. Bitte ein Bild herunterladen.",
+        );
       return false;
     }
+  }
+  // The draft of one activity. Writes run one after another; `done` resolves
+  // when the last one is stored (wait for it before leaving the page).
+  // Each draft carries `unsaved`: the child changed it since it was last hung
+  // in the album. A picture opened from the album ("?art=") takes over the
+  // draft; before its first write, `keep` gets an unsaved draft that was there
+  // and hangs it in the album, so no unsaved picture is replaced.
+  function drafts(key, { warn, keep } = {}) {
+    let chain = Promise.resolve(),
+      warned = false,
+      unsaved = false,
+      revision = 0,
+      last = null,
+      rescue = !!keep && new URLSearchParams(location.search).has("art");
+    function store(data) {
+      const first = rescue;
+      rescue = false;
+      chain = chain
+        .catch(() => {})
+        .then(async () => {
+          if (first)
+            try {
+              const old = await StudioStore.getDraft(key);
+              // Drafts from before this mark count as unsaved.
+              if (old && old.unsaved !== false) await keep(old);
+            } catch (_) {}
+          return StudioStore.draft(key, data);
+        })
+        .catch(() => {
+          if (warn && !warned) toast(warn);
+          warned = true;
+        });
+    }
+    return {
+      // `changed` is false when the page only stores what it has just loaded.
+      write(data, changed = true) {
+        if (changed) {
+          unsaved = true;
+          revision++;
+        }
+        last = data;
+        store({ ...data, unsaved });
+      },
+      // The stored draft was loaded and is being continued.
+      restore(data) {
+        unsaved = !!data && data.unsaved !== false;
+        rescue = false;
+      },
+      // A new, untouched picture.
+      reset() {
+        unsaved = false;
+      },
+      // The picture now hangs in the album. `at` is `revision` from before the
+      // save began: a change made while it ran is not in the album.
+      saved(at) {
+        if (at !== revision) return;
+        unsaved = false;
+        if (last) store({ ...last, unsaved });
+      },
+      // Fullscreen moves a running drawing into another window.
+      handOver: () => ({ unsaved, rescue }),
+      adopt(state) {
+        unsaved = !!state?.unsaved;
+        rescue = !!keep && !!state?.rescue;
+      },
+      get revision() {
+        return revision;
+      },
+      get done() {
+        return chain;
+      },
+    };
+  }
+  // Hang a stored picture (data URL) in the album without telling the child.
+  async function keepImage(kind, image, data) {
+    const picture = new Image();
+    picture.src = image;
+    await picture.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = picture.naturalWidth;
+    canvas.height = picture.naturalHeight;
+    canvas.getContext("2d").drawImage(picture, 0, 0);
+    return save(canvas, kind, data, true);
+  }
+  // The picture library, fetched once per page.
+  let manifest;
+  function library() {
+    manifest ||= fetch("templates/manifest.json").then((response) => {
+      if (!response.ok) throw new Error("library");
+      return response.json();
+    });
+    manifest.catch(() => {
+      manifest = null;
+    });
+    return manifest;
+  }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
   }
   function download(canvas) {
     const a = document.createElement("a");
@@ -196,6 +301,17 @@
     } else
       status.textContent =
         "Offline-Installation benötigt HTTPS oder localhost.";
+    const kept = document.createElement("p");
+    kept.className = "offline-status";
+    content.append(kept);
+    navigator.storage
+      ?.persisted?.()
+      .then((persisted) => {
+        kept.textContent = persisted
+          ? "Gemalte Bilder sind auf diesem Gerät dauerhaft gesichert."
+          : "Gemalte Bilder liegen im Browserspeicher. Als installierte App bleiben sie am sichersten erhalten.";
+      })
+      .catch(() => {});
     const dialog = modal("Für die Großen", content);
     dialog.addEventListener("close", () => {
       tablet.dispose();
@@ -251,6 +367,10 @@
     modal,
     confirmNew,
     save,
+    drafts,
+    keepImage,
+    library,
+    shuffle,
     download,
     select,
     colors,
@@ -258,6 +378,11 @@
     mount,
     titles,
   };
+  // Ask the browser not to clear drafts and the album when storage runs low.
+  // Chrome decides without a prompt (installed apps are granted it).
+  try {
+    navigator.storage?.persist?.().catch(() => {});
+  } catch (_) {}
   if ("serviceWorker" in navigator && location.protocol !== "file:")
     addEventListener("load", () =>
       navigator.serviceWorker

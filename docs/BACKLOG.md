@@ -24,7 +24,7 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 | Shrink the 24 MB of colouring PNGs to 1-bit images | idea | About 50 KB each. Check that tap-fill behaves the same. |
 | Raise the 1100 px working canvas in Zauberwasser and Bunte Bilder | idea | The Tab S9 has 2560×1600 pixels; pictures are upscaled about two times today. |
 | Fresh content for Zauberspuren, Kästchenkunst and Farbenfreunde | idea | After the main six. Kästchenkunst should open with a picture to copy. |
-| Unused files: `templates/find/*.svg` (retired, still downloaded), `templates/coloring/firetruck.svg` (listed nowhere), the old `.find-*` rules in `discovery.css` | idea | Check, then remove. |
+| Unused files: `templates/find/*.svg` (retired, still downloaded), `templates/coloring/firetruck.svg` (listed nowhere) | idea | Check, then remove. |
 | Suchspaß: hand-placed hiding spots per world (behind the cave, the excavator, the wagon) instead of random places on the open ground | idea | Would use the world picture itself as cover. Needs spot lists per world. |
 
 ## Activities
@@ -61,3 +61,12 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 | Move the inline tracing engine out of `trace.html` into `js/` | idea | The largest file in the repo (27 KB). |
 | Merge the older `styles.css` into `studio.css` during the palette work | idea | Two base stylesheets are loaded by every page. Check what is still used first. |
 | Run `npm run check` in GitHub CI | idea | CI still runs the separate commands. |
+
+## Code (from the audit of 2026-12-01)
+
+| Item | Status | Note |
+| --- | --- | --- |
+| Album thumbnails in their own IndexedDB store | idea | The album reads every full-size picture to show thumbnails. Fine for dozens, slow after a few hundred saves. Needs a database upgrade, so test old albums carefully. |
+| Encode drafts off the main thread (`toBlob`) in Malatelier and Zauberwasser | idea | Only if the tablet drops the start of a quick stroke after the previous one. |
+| German picture names in `templates/manifest.json` instead of the English-to-German map in `gallery.js` | idea | One source for names. |
+| Load `js/art.js` only where old drawn figures are still needed | idea | Old Klebewelten worlds, two picker chips, the home brand mark. |

@@ -1,6 +1,6 @@
 /* An atomic app shell and a complete local picture library, isolated by scope. */
 const PREFIX = "ichwillmalen:" + self.registration.scope + ":";
-const CACHE = PREFIX + "studio-v13";
+const CACHE = PREFIX + "studio-v14";
 const SHELL = [
   "./",
   "index.html",
@@ -43,15 +43,31 @@ const SHELL = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "templates/manifest.json",
+  "templates/versions.json",
   "manifest.webmanifest",
 ];
+// Skip the browser's HTTP cache: a new version must not store older files.
+const fresh = (file) => new Request(file, { cache: "reload" });
+const readJson = async (cache, key) => {
+  try {
+    return await (await cache.match(key)).json();
+  } catch (_) {
+    return null;
+  }
+};
+// Caches of earlier versions of this app (the one still serving open windows).
+async function earlier() {
+  const keys = (await caches.keys()).filter(
+    (key) => key.startsWith(PREFIX) && key !== CACHE,
+  );
+  return Promise.all(keys.map((key) => caches.open(key)));
+}
 let caching;
 function cacheLibrary() {
   if (caching) return caching;
   caching = (async () => {
     const cache = await caches.open(CACHE);
-    const response = await cache.match("templates/manifest.json");
-    const manifest = await response.json();
+    const manifest = await readJson(cache, "templates/manifest.json");
     const files = [
       ...new Set(
         Object.values(manifest)
@@ -59,6 +75,23 @@ function cacheLibrary() {
           .map((item) => item.file),
       ),
     ];
+    // templates/versions.json holds a short hash per picture. A picture whose
+    // hash is the same in an earlier cache is copied instead of downloaded.
+    const versions = (await readJson(cache, "templates/versions.json")) || {};
+    const old = [];
+    for (const earlierCache of await earlier()) {
+      const known = await readJson(earlierCache, "templates/versions.json");
+      if (known) old.push([earlierCache, known]);
+    }
+    async function store(file) {
+      if (await cache.match(file)) return;
+      for (const [earlierCache, known] of old) {
+        if (!versions[file] || known[file] !== versions[file]) continue;
+        const copy = await earlierCache.match(file);
+        if (copy) return cache.put(file, copy);
+      }
+      await cache.add(fresh(file));
+    }
     let cursor = 0,
       complete = true;
     // Four workers avoid flooding a tablet's radio or decoding queue.
@@ -67,7 +100,7 @@ function cacheLibrary() {
         while (cursor < files.length) {
           const file = files[cursor++];
           try {
-            if (!(await cache.match(file))) await cache.add(file);
+            await store(file);
           } catch (_) {
             complete = false;
           }
@@ -85,10 +118,15 @@ function cacheLibrary() {
 }
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .then(cacheLibrary),
+    (async () => {
+      const cache = await caches.open(CACHE);
+      await cache.addAll(SHELL.map(fresh));
+      // An update that could not fetch every picture must not replace a
+      // version that has them all: fail, and the browser tries again later.
+      // Pictures already stored stay in this cache for the next try.
+      if (!(await cacheLibrary()) && (await earlier()).length)
+        throw new Error("Picture library incomplete");
+    })(),
   );
   // Existing open sessions keep their version until they close; no mid-drawing reload.
 });

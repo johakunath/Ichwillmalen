@@ -94,6 +94,10 @@ async function main() {
         })
         .click();
       assert.equal(await data("#paper"), original);
+      assert.ok(
+        !(await page.locator("#drawing-hint.hidden").count()),
+        "An empty sheet shows the drawing hint again",
+      );
       await stroke("#paper");
       drawn = await data("#paper");
       await page
@@ -193,6 +197,55 @@ async function main() {
       },
     );
     await check(
+      "An unsaved draft goes to the album before an album picture replaces it",
+      async () => {
+        const album = async () => {
+          await page
+            .getByRole("link", { name: "Zum Spielzimmer", exact: true })
+            .click();
+          await page.locator("#albumLink").click();
+          await page.waitForSelector(".album-picture");
+          return page.locator(".album-picture");
+        };
+        const pictures = await album();
+        assert.equal(await pictures.count(), 1);
+        // The oldest picture is last; the draft holds one more stroke than it.
+        await pictures.last().click();
+        await page.getByRole("link", { name: "Weitermachen" }).click();
+        await page.waitForFunction(
+          () => document.getElementById("paper").dataset.ready === "true",
+        );
+        await stroke("#paper");
+        assert.equal(await (await album()).count(), 2);
+        // Once the draft hangs in the album, continuing another picture adds no copy.
+        await page.locator(".album-picture").last().click();
+        await page.getByRole("link", { name: "Weitermachen" }).click();
+        await page.waitForFunction(
+          () => document.getElementById("paper").dataset.ready === "true",
+        );
+        await stroke("#paper");
+        await page
+          .getByRole("button", {
+            name: "Bild in Meine Bilder speichern",
+            exact: true,
+          })
+          .click();
+        await page.waitForFunction(() =>
+          document
+            .querySelector("#studio-toast")
+            ?.textContent.includes("Meine Bilder"),
+        );
+        assert.equal(await (await album()).count(), 4);
+        await page.locator(".album-picture").last().click();
+        await page.getByRole("link", { name: "Weitermachen" }).click();
+        await page.waitForFunction(
+          () => document.getElementById("paper").dataset.ready === "true",
+        );
+        await stroke("#paper");
+        assert.equal(await (await album()).count(), 4);
+      },
+    );
+    await check(
       "Sticker tap, drag, transform, undo and saved composition",
       async () => {
         await go("stickers");
@@ -269,7 +322,10 @@ async function main() {
           .getByRole("button", { name: "Auf dem Mond", exact: true })
           .click();
         const piece = await page
-            .getByRole("button", { name: "Triceratops hinzufügen", exact: true })
+            .getByRole("button", {
+              name: "Triceratops hinzufügen",
+              exact: true,
+            })
             .boundingBox(),
           world = await page.locator("#sticker-world").boundingBox();
         await page.mouse.move(
@@ -514,10 +570,14 @@ async function main() {
         );
         const figures = await page
           .locator(".seek-friend")
-          .evaluateAll((buttons) => buttons.map((button) => button.dataset.friend));
+          .evaluateAll((buttons) =>
+            buttons.map((button) => button.dataset.friend),
+          );
         assert.equal(figures.length, 5);
         assert.ok(
-          figures.every((file) => file.startsWith("templates/find/sprites/dino-")),
+          figures.every((file) =>
+            file.startsWith("templates/find/sprites/dino-"),
+          ),
         );
       },
     );
