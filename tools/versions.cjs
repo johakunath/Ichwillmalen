@@ -8,6 +8,14 @@ const crypto = require("node:crypto"),
   path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const target = path.join(root, "templates/versions.json");
+// Text pictures (SVG, JSON) are hashed with LF line endings, as git stores and
+// GitHub Pages serves them, so a Windows checkout with CRLF gets the same hash.
+function bytes(file) {
+  const data = fs.readFileSync(path.join(root, file));
+  return /\.(svg|json)$/i.test(file)
+    ? Buffer.from(data.toString("utf8").replace(/\r\n/g, "\n"))
+    : data;
+}
 function versions() {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(root, "templates/manifest.json")),
@@ -24,7 +32,7 @@ function versions() {
       file,
       crypto
         .createHash("sha256")
-        .update(fs.readFileSync(path.join(root, file)))
+        .update(bytes(file))
         .digest("hex")
         .slice(0, 12),
     ]),

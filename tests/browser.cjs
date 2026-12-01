@@ -76,6 +76,27 @@ async function main() {
         last.y + last.height <= 768,
         "The six main activities should fit a landscape tablet",
       );
+      assert.equal(await page.locator(".band").count(), 2);
+      assert.ok(await page.locator("#ideaPicture img").isVisible());
+      assert.ok(await page.locator("#albumLink").isVisible());
+      await page.getByRole("button", { name: "Dino", exact: true }).click();
+      assert.ok(
+        await page.locator("#mascot.hop").count(),
+        "A tap makes the mascot hop",
+      );
+      // Portrait tablet: both bands, two by two, still one screen without scrolling.
+      await page.setViewportSize({ width: 800, height: 1280 });
+      const album = await page.locator("#albumLink").boundingBox();
+      assert.ok(
+        album.y + album.height <= 1280,
+        "Portrait home fits the screen",
+      );
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollHeight <= innerHeight,
+        ),
+      );
+      await page.setViewportSize({ width: 1024, height: 768 });
     });
     let original, drawn;
     await check("Drawing, exact undo and a new-page recovery", async () => {

@@ -24,7 +24,7 @@ Open **http://127.0.0.1:8000**. Installing packages is only necessary for the op
 
 ## The studio
 
-Six main choices are shown as illustrations:
+The home screen fills one tablet screen in two coloured bands: **Malen** (orange: Malatelier, Zauberwasser, Bunte Bilder and a drawing idea) and **Spielen** (blue: Klebewelten, Bilderpuzzle, Suchspaß and the album). Each card is a picture of what happens inside (`templates/cards/`, built by `tools/art/make_cards.py`); the name below is a small line for parents. The idea card shows a sticker and opens Malatelier with it; its round arrow shows another idea. The album card shows the newest saved picture in a frame. Landscape shows four cards per band, portrait two by two; phones scroll. The mascot, a green dino with a hat, stands on the Malen band in the top bar and hops once when tapped; it never moves by itself. Every screen fades in gently. The six activities:
 
 - **Malatelier:** colored pencil, fine liner, wax crayon, felt marker, brush, watercolor, spray and stars, plus an eraser. All nine tools, twelve colors, five widths (1, 3, 6, 12 and 24 paper pixels), rainbow and mirror painting stay visible. A slim header provides undo/redo, save, download, a new sheet, fullscreen and zoom controls. The canvas occupies about 81–85% of typical tablet viewports.
 - **Zauberwasser:** wipe a soft cover away to discover a picture. Three big brush sizes, undo, restart, visual progress, and a next-picture button. Rotation preserves the reveal mask.
@@ -33,7 +33,7 @@ Six main choices are shown as illustrations:
 - **Bilderpuzzle:** all 32 water-library pictures become 4-, 6- or 9-piece puzzles. Pieces snap into place; tap a piece and then its place is an alternative to dragging. Completed puzzles remain visible until the child chooses what comes next.
 - **Suchspaß:** a hidden-picture game. Four world pictures (Dino-Tal, Baustelle, Bahnhof, Bausteinstadt); each round five of the world's eight figures hide behind things (trees, crates, barrels) at fresh random places, with two more things hiding nobody. A strip shows all five; the child taps them in any order. Found figures step out in front and stay; when all are found they hop, and nothing starts by itself. A hint button wiggles one hiding place. Pictures are listed in `templates/manifest.json` (`find`, `findSprites`, `findProps`; `theme` names the world).
 
-Hidden on the home screen since 2026-11-25, until they have new pictures (the pages still work; remove `hidden` from `.more-toys` in `index.html` to show them):
+Hidden on the home screen since 2026-11-25, until they have new pictures (the pages still work and saved pictures open from the album; they can return as cards in a third band, Entdecken, with the phase 3 activities):
 
 - **Zauberspuren:** generated dotted lines, curves and shapes; letters are optional. The original tracing engine is retained, with a larger completion tolerance and a corrected U-shaped path.
 - **Kästchenkunst:** chunky 8×8 free drawing and the existing pattern library. Color guides replace numeric instructions. Includes undo and saved drafts.
@@ -116,7 +116,7 @@ The automated checks use a Chromium browser. Physical Samsung S Pen pressure, pa
 
 | Location                                                        | Responsibility                                                                    |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `index.html`, `js/home.js`                                      | Studio home, inspiration cards and artwork album                                  |
+| `index.html`, `js/home.js`                                      | Studio home (two bands of picture cards, idea and album cards) and artwork album  |
 | `studio.css`, `js/studio.js`, `js/icons.js`                     | Shared navigation, controls, dialogs, feedback and styling                        |
 | `js/tablet.js`                                                  | Fullscreen session, installation, parent hold gate and Android setup instructions |
 | `js/art.js`                                                     | Original vector characters and four backgrounds                                   |

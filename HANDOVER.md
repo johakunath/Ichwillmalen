@@ -2,6 +2,15 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Phase 1a: home screen on 2026-12-01
+
+- The owner chose **layout A** from three mockups (big cards, toy shelf, landscape). The home screen is now one screen of two coloured bands: **Malen** (Malatelier, Zauberwasser, Bunte Bilder, idea card) and **Spielen** (Klebewelten, Bilderpuzzle, Suchspaß, album card). The welcome text, subtitles, arrows, idea sentence box and footer are gone; card names are a small parent line.
+- Card pictures are 5 : 4 now (`tools/art/make_cards.py`, boxes as fractions of the card). The album card shows the newest saved picture in a frame. The home page no longer loads `js/art.js` (the brand mark is `icon.svg`).
+- Group colours are CSS variables in `studio.css` (`--paint-*`, `--play-*`, `--explore-*` for the phase 3 band). Every screen fades in over 0.22 s. Cross-document view transitions were tried and dropped: Chromium threw unhandled errors on navigations it did not animate.
+- Cache `studio-v16`. `npm run check`: 55 checks pass (the home check now covers portrait). Device check HOME-01 is open.
+- **Mascot:** the owner said yes. The green dino with a hat (`templates/find/sprites/dino-hut.webp`) stands on the Malen band in the top bar and hops once when tapped (`.mascot` in `studio.css`); no idle motion. It is meant to appear at activity endings later (phases 1b and 3).
+- Optional sounds were asked and are not answered (docs/BACKLOG.md).
+
 ## Code audit and stabilisation on 2026-12-01
 
 A full code audit led to fixes that do not change how the app looks or plays:
@@ -27,16 +36,15 @@ A full code audit led to fixes that do not change how the app looks or plays:
 - Every screen has a fullscreen button (`js/tablet.js`, `addFullscreenButton`); it hides while fullscreen is on, so leaving stays with the parents. Malatelier keeps its own button. Hidden on phone widths.
 - **Klebewelten uses pictures** (phase 0c, first half): 40 cut-out stickers and 10 stages from the manifest, tray as a left column on landscape tablets (owner chose layout B). `js/stickers.js` keeps drawing the old `js/art.js` figures and scenes for worlds saved earlier; items have either `file` (picture) or `key` (old figure).
 - **Suchspaß is a hidden-picture game** (phase 0c, second half): `js/find.js` reads worlds, figures and hiding things from the manifest and places them at random on the open ground of the world picture (lower 40%). Phase 0c is complete.
-- **Home screen pictures:** the six activity cards show pictures built from shipped artwork (`tools/art/make_cards.py` writes `templates/cards/`; rerun it after swapping a picture it uses), and the idea box shows a sticker. Layout and text are unchanged; that is phase 1.
 - Zauberspuren, Kästchenkunst and Farbenfreunde are **hidden on the home screen** (owner decision 2026-11-25) until they have new pictures; the pages and saved pictures still work.
 - The style is approved; samples in `docs/art-samples/`.
 - Device checks TAB-01 to TAB-04 and PLAY-01 in [FEATURE-REQUESTS.md](FEATURE-REQUESTS.md) are still open, plus the new pictures on the tablet.
 
 ## Next
 
-1. Phase 1: home screen and app feel. Mockup first; start from docs/UI-REVIEW-CHILD-2026-11.md (points 1 to 5) and ask about sounds.
+1. Phase 1b: activity screens (child UI review points 4 and 5: bigger stage, fewer and clearer header buttons, band colours). Mockup first.
 2. Then phase 2 (magic pens) and phase 3 (pen activities).
-3. Open questions for the owner are in docs/BACKLOG.md (place for the body pictures, brighter colours in Bunte Bilder, sounds).
+3. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
 
 ## Things that are easy to get wrong
 
@@ -48,4 +56,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-01: `npm run check`, 55 checks, Linux Chromium. GitHub CI runs the same checks.
+2026-12-01 (phase 1a): `npm run check`, 55 checks, Edge on Windows. GitHub CI runs the same checks.

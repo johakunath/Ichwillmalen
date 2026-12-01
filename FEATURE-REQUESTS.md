@@ -32,7 +32,8 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | 0d | 15 new pictures for each of the five active picture modes | Implemented and browser-tested. Klebewelten has ten stages and five figures in the chosen Spielzeugwelt style. The other four modes use Bilderbuch. Needs device validation. |
 | 0e | Picture clean-up after the owner's review of all 288 pictures | 11 weak pictures retired, the submarine relabelled, 17 replaced with Codex ImageGen (8 colouring pages, 2 stages, the Bergwacht world, 4 Suchspaß figures, 2 hiding things). Browser-tested; needs device validation. |
 | audit | Code audit: safe offline updates, unsaved drafts kept, persistent storage, shared draft code | Implemented and browser-tested 2026-12-01. Needs device check SAFE-01. |
-| 1 | Home screen and app feel: illustrated cards, grouping (Malen, Spielen, Entdecken), transitions, palette; ask about optional sounds | Not started; mockup first |
+| 1a | Home screen, layout A chosen by the owner on 2026-12-01: two coloured bands (Malen, Spielen) of big picture cards, idea and album as picture cards, no welcome text, group palette, fade-in on every screen, the dino mascot (owner's yes) on the Malen band | Implemented and browser-tested 2026-12-01. Needs device check HOME-01. Sounds asked, not answered. |
+| 1b | Activity screens: bigger stage, fewer and clearer header buttons, band colours (child UI review points 4 and 5) | Not started; mockup first |
 | 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Not started |
 | 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Not started; mockup and a natural ending for each |
 | 4 | Device test after every phase | Ongoing |
@@ -48,6 +49,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | PLAY-01 | Independent use and return visits | What he chooses, what he returns to, where he needs help, what frustrates him, whether he stops without trouble at an ending. |
 | ART-01 | Try the new pictures on the Tab S9 | Load the app once online and reopen it offline. Reveal the pear dinosaur, fill a sunflower-house window, place a piece in the lantern courtyard, put the forklift on a miniature stage, and find a dinosaur on the tide island. |
 | ART-02 | Try the replaced pictures on the Tab S9 | Colour the new garbage truck and Ankylosaurus with tap fill (no leaks), put a sticker on the new helipad and brick-plate stages, and play the Baustein-Bergwacht and a building-site round in Suchspaß (cat, mole, child with digger). |
+| HOME-01 | The new home screen on the Tab S9 (phase 1a) | Landscape and portrait: do all eight cards fit without scrolling? Does he find each activity by its picture without help? Does he try the idea card and its round arrow, and does he find his own pictures through the framed album card? Does the fade between screens feel calm or slow? Does he tap the dino in the top bar, and does the hop please him or distract him from choosing? |
 | SAFE-01 | Update and album safety on the Tab S9 (code audit 2026-12-01) | Open the installed app online and leave it open for a few minutes, close it, open it again, then switch to flight mode: every activity still shows its pictures. Draw in Malatelier without saving, open an older picture under „Meine Bilder“ with „Weitermachen“ and draw a line: the unsaved drawing now hangs in the album. In the parent panel, note the sentence about saved pictures. |
 
 ## Device findings
