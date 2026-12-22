@@ -402,7 +402,11 @@ async function main() {
           await page.locator(`[data-slot="${id}"]`).click();
         }
         assert.equal(await page.locator(".puzzle-piece.placed").count(), 4);
-        assert.ok(await page.locator(".puzzle-finished").isVisible());
+        assert.ok(
+          await page
+            .getByRole("button", { name: "Dieses Puzzle nochmal", exact: true })
+            .isVisible(),
+        );
       },
     );
     await check("Puzzle difficulty and replay stay playable", async () => {

@@ -377,6 +377,11 @@ body[data-mode="puzzle"] {
 .piece-space {
   visibility: hidden;
 }
+.puzzle-board.complete {
+  transition:
+    width 0.5s ease-out,
+    height 0.5s ease-out;
+}
 .puzzle-board.complete .placed {
   border-color: transparent;
 }
@@ -398,58 +403,17 @@ body[data-mode="puzzle"] {
     background-position: -20% 0;
   }
 }
-/* The end: two pictures in the empty tray. In pieces: once more. Whole: the
-   next puzzle. */
-.puzzle-finished {
-  display: grid;
-  gap: 26px;
-  justify-items: center;
-}
-.puzzle-finished small {
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: 12px;
-}
-.upright .puzzle-finished {
-  grid-template-columns: auto auto;
-  gap: 10px 26px;
-}
-.puzzle-finished > button,
-.puzzle-finished > .studio-button {
-  position: relative;
-  width: clamp(116px, 14vw, 190px);
-  height: auto;
-  aspect-ratio: 1.5;
-  padding: 6px;
-  border: 0;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 5px 0 var(--rail-edge);
-}
-.puzzle-finished > .studio-button > img {
-  width: 100%;
-  height: 100%;
-  border-radius: 16px;
-}
-.puzzle-finished > .studio-button > .icon {
-  position: absolute;
-  right: -10px;
-  bottom: -10px;
-  width: 46px;
-  height: 46px;
-  padding: 9px;
-  border-radius: 50%;
-  background: var(--rail-ink);
-  color: #fff;
-  stroke-width: 3;
-}
-.puzzle-again {
+/* The end, in the rail: the picture in pieces, to do it once more. */
+.studio-button.puzzle-again:not([hidden]) {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 9px;
+  gap: 4px;
+  padding: 7px;
 }
 .puzzle-again i {
-  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
   background-size: 200% 200%;
 }
 .puzzle-again i:nth-child(2) {

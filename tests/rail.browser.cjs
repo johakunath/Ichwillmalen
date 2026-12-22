@@ -120,7 +120,27 @@ async function main() {
       assert.equal(opacity, "1");
       assert.equal(outline, "none");
     }
-    // The two pictures in the empty tray: the same pieces again, or the next.
+    // The ending leaves nothing to press outside the rail, on any screen.
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(700);
+      const end = await page.evaluate(() => {
+        const rail = document.querySelector(".rail"),
+          shown = (n) => n.getClientRects().length && !n.disabled;
+        return {
+          outside: [...document.querySelectorAll("button, a")]
+            .filter((n) => shown(n) && !rail.contains(n))
+            .map((n) => n.getAttribute("aria-label")),
+          tooLong: rail.scrollHeight - rail.clientHeight,
+          again: document.querySelector(".puzzle-again").getBoundingClientRect()
+            .right,
+          rail: rail.getBoundingClientRect().right,
+        };
+      });
+      assert.deepEqual(end.outside, [], `${width}x${height}`);
+      assert.ok(end.tooLong <= 0, `${width}x${height}: the rail scrolls`);
+      assert.ok(end.again <= end.rail + 1, `${width}x${height}: cut off`);
+    }
     await button(page, "Dieses Puzzle nochmal").click();
     await page.waitForTimeout(300);
     assert.equal(await page.locator(".puzzle-tray .puzzle-piece").count(), 4);

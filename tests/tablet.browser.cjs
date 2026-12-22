@@ -343,10 +343,10 @@ async function main() {
         // The activity is not reloaded, so work kept only in memory survives.
         assert.equal(await fresh.evaluate(() => window.unsavedWork), "kept");
         assert.equal(await fresh.locator("iframe").count(), 0);
-        assert.equal(
-          await fresh.locator(".fullscreen-button").isVisible(),
-          false,
-        );
+        // The event that hides it comes one frame after `fullscreenElement`.
+        await fresh
+          .locator(".fullscreen-button")
+          .waitFor({ state: "hidden", timeout: 5000 });
         // Following a link keeps fullscreen: the next screen opens in the frame.
         await fresh.locator(".home-button").click();
         await fresh

@@ -31,7 +31,16 @@
     "Anzahl der Puzzleteile",
     chooseSize,
   );
-  tools.append(sizeButton);
+  const againButton = Studio.button("grid", "Dieses Puzzle nochmal", () =>
+    load(),
+  );
+  againButton.classList.add("puzzle-again");
+  againButton.hidden = true;
+  // Only for screen readers: the ending itself needs no words.
+  const spoken = document.createElement("p");
+  spoken.className = "unseen";
+  spoken.setAttribute("role", "status");
+  tools.append(sizeButton, againButton, spoken);
   const miniGrid = (c, r) =>
     `<span class="mini-grid" style="grid-template-columns:repeat(${c},1fr)">${"<i></i>".repeat(c * r)}</span>`;
   const following = () =>
@@ -71,6 +80,8 @@
     board.innerHTML = "";
     tray.innerHTML = "";
     board.classList.remove("complete");
+    againButton.hidden = true;
+    spoken.textContent = "";
     sizeButton.innerHTML = miniGrid(columns, rows);
     Studio.showNext(nextButton, following()?.file);
     const guide = new Image();
@@ -203,28 +214,18 @@
       .querySelectorAll(".puzzle-slot")
       .forEach((s) => s.classList.toggle("hint", Number(s.dataset.slot) === i));
   }
-  // The ending: the seams close and light runs over the whole picture. The
-  // empty tray then offers two pictures: these pieces again, or the next one.
+  // The ending: the seams close, light runs over the picture and it grows into
+  // the room of the empty tray. The rail then offers the same pieces again.
   function finish() {
     board.classList.add("complete");
-    const message = document.createElement("div");
-    message.className = "puzzle-finished";
-    message.setAttribute("role", "status");
-    const text = document.createElement("small");
-    text.textContent = "Dein Bild ist fertig.";
-    const again = document.createElement("button");
-    again.className = "puzzle-again";
-    again.setAttribute("aria-label", "Dieses Puzzle nochmal");
-    again.innerHTML = Array.from(
+    againButton.innerHTML = Array.from(
       { length: 4 },
       (_, i) =>
         `<i style="background-image:url('${file}');background-position:${(i % 2) * 100}% ${i > 1 ? 100 : 0}%"></i>`,
     ).join("");
-    again.addEventListener("click", () => load());
-    const nextCard = Studio.button("arrow", "Weiter zum nächsten Puzzle", next);
-    Studio.showNext(nextCard, following()?.file);
-    message.append(again, nextCard, text);
-    tray.append(message);
+    againButton.hidden = false;
+    layout();
+    spoken.textContent = "Dein Bild ist fertig.";
   }
   function next() {
     if (!list.length) return;
@@ -280,11 +281,16 @@
       ratio = image.naturalWidth / image.naturalHeight,
       gap = parseFloat(getComputedStyle(tray).gap) || 0,
       between = parseFloat(getComputedStyle(play).gap) || 0,
-      upright = r.height > r.width;
+      upright = r.height > r.width,
+      done = board.classList.contains("complete");
     // On an upright tablet pieces lie above the picture, never below it.
     play.classList.toggle("upright", upright);
+    tray.hidden = done;
     let w, h, trayW, trayH;
-    if (upright) {
+    if (done) {
+      w = Math.min(r.width, r.height * ratio);
+      h = w / ratio;
+    } else if (upright) {
       trayW = r.width;
       trayH = r.height * (phone ? 0.36 : 0.3);
       w = r.width;
@@ -299,6 +305,7 @@
     w = h * ratio;
     board.style.width = Math.floor(w) + "px";
     board.style.height = Math.floor(h) + "px";
+    if (done) return;
     tray.style.width = Math.floor(trayW) + "px";
     tray.style.height = upright ? Math.floor(trayH) + "px" : "";
     const count = columns * rows,
