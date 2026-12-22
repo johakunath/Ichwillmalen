@@ -12,6 +12,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="rail.css" />
     <link rel="stylesheet" href="painting.css" />
     <title>Zauberwasser · Ich will malen</title>
   </head>
@@ -23,11 +24,12 @@
         <div id="water-hint" class="stage-hint"></div>
       </div>
     </main>
-    <nav class="tool-dock" aria-label="Wasserwerkzeuge">
-      <div class="dock-group" id="water-tools"></div>
-      <div class="dock-divider"></div>
-      <div class="puzzle-progress" id="water-progress"></div>
-    </nav>
+    <nav
+      data-rail
+      class="rail-tools"
+      id="water-tools"
+      aria-label="Schwämme"
+    ></nav>
     <div id="msg" role="alert"></div>
     <div id="pick">
       <div id="pickTop">

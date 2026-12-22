@@ -1,5 +1,5 @@
 (async function () {
-  const { actions } = Studio.mount("coloring");
+  const { nav, actions } = Studio.mount("coloring");
   const canvas = document.getElementById("art"),
     ctx = canvas.getContext("2d", { willReadFrequently: true });
   let source = null,
@@ -28,7 +28,7 @@
   });
   undo.disabled = true;
   const save = Studio.button(
-    "save",
+    "album",
     "Bild in Meine Bilder speichern",
     async () => {
       const at = draft.revision;
@@ -37,22 +37,36 @@
     },
   );
   save.dataset.save = "";
-  actions.append(
-    undo,
-    save,
-    Studio.button("new", "Bild neu ausmalen", () =>
-      Studio.confirmNew(() => {
+  // A coloured picture that is about to be replaced is hung in the album.
+  async function keepUnsaved() {
+    if (!ready || !draft.unsaved || !isColored()) return;
+    const at = draft.revision;
+    const data = { file, image: canvas.toDataURL() };
+    if (await Studio.save(canvas, "coloring", data, true)) draft.saved(at);
+  }
+  const fresh = Studio.button("sheet", "Bild neu ausmalen", () =>
+    Studio.confirmNew(
+      async () => {
+        await keepUnsaved();
         remember();
         ctx.putImageData(source, 0, 0);
         persist();
-      }),
+      },
+      { now: canvas.toDataURL(), fresh: file },
     ),
   );
+  actions.append(undo, save, fresh);
+  // A page without any colour needs no fresh start.
+  function isColored() {
+    const now = new Uint32Array(
+        ctx.getImageData(0, 0, canvas.width, canvas.height).data.buffer,
+      ),
+      blank = new Uint32Array(source.data.buffer);
+    return now.some((pixel, i) => pixel !== blank[i]);
+  }
   const colors = document.getElementById("color-paints");
   Studio.colors(colors, (c) => (color = c), color);
-  document
-    .getElementById("color-pictures")
-    .append(Studio.button("gallery", "Ein anderes Bild", () => Gallery.open()));
+  nav.append(Studio.button("photos", "Ein anderes Bild", () => Gallery.open()));
   function remember() {
     history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
     if (history.length > 6) history.shift();
@@ -60,6 +74,7 @@
   }
   function persist(changed = true) {
     if (!ready) return;
+    fresh.disabled = !isColored();
     draft.write({ file, image: canvas.toDataURL() }, changed);
   }
   document
@@ -77,7 +92,11 @@
     canvas.style.height = canvas.height * scale + "px";
   }
   async function load(item) {
+    // Choosing the picture he is working on simply goes back to it.
+    if (ready && item.file === file) return;
     const token = ++version;
+    await keepUnsaved();
+    if (token !== version) return;
     ready = false;
     file = item.file;
     const image = new Image();
@@ -115,7 +134,7 @@
     }
   }
   canvas.addEventListener("pointerdown", (e) => {
-    if (!ready || e.button > 0) return;
+    if (!ready || e.button > 0 || Studio.stray(e)) return;
     const r = canvas.getBoundingClientRect(),
       x = ((e.clientX - r.left) / r.width) * canvas.width,
       y = ((e.clientY - r.top) / r.height) * canvas.height;

@@ -1,44 +1,22 @@
-/* A full-bleed desk with a slim header and permanently visible tablet palette. */
+/* Malatelier: all pens, colours and sheet controls stay in view in the rail,
+   the paper fills the rest (at least 80% of a tablet screen). */
 body[data-mode="free"] {
-  height: 100dvh;
-  overflow: hidden;
-  overscroll-behavior: none;
-  --rail: 112px;
-  --top: 54px;
+  --rail-w: clamp(150px, 19.4vw, 212px);
+  --in-row: 3;
+  /* 14 rows of buttons share the height. */
+  --row: clamp(34px, calc((100dvh - 118px) / 12.9), 68px);
+  --gap: 4px;
 }
-body[data-mode="free"] .activity-header {
-  height: var(--top);
-  padding: 4px 8px;
-  gap: 8px;
-  background: var(--desk);
-}
-body[data-mode="free"] .activity-title {
-  display: none;
-}
-body[data-mode="free"] .activity-header .studio-button {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  box-shadow: none;
-}
-body[data-mode="free"] .header-actions {
-  margin-left: auto;
-  gap: 4px;
-}
-.drawing-view-controls {
-  display: flex;
-  gap: 4px;
-}
-#drawing-stage {
-  position: fixed;
-  inset: var(--top) var(--rail) 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+body[data-mode="free"] > main {
+  margin: 0;
   overflow: hidden;
   touch-action: none;
   background: var(--paper);
+}
+body[data-mode="free"] .rail {
+  width: var(--rail-w);
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: 8px;
 }
 #paper {
   display: block;
@@ -53,163 +31,166 @@ body[data-mode="free"] .header-actions {
 #drawing-stage.hand-mode:active {
   cursor: grabbing;
 }
-#drawing-hint {
-  pointer-events: none;
-}
 #drawing-hint > svg {
-  width: 70px;
-  height: 70px;
-  opacity: 0.12;
+  width: 90px;
+  height: 90px;
+  opacity: 0.22;
 }
 .drawing-tools {
-  position: fixed;
-  inset: var(--top) 0 0 auto;
-  width: var(--rail);
-  padding: 6px;
-  background: var(--desk);
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  overflow: auto;
-  border-left: 1px solid var(--line);
+  justify-content: space-between;
 }
-.drawing-tools > div {
+.drawing-tools > div,
+body[data-mode="free"] .rail-nav,
+body[data-mode="free"] .header-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px;
+  grid-template-columns: repeat(var(--in-row), minmax(0, 1fr));
+  gap: var(--gap);
 }
-.drawing-tools > div + div {
-  border-top: 1px solid #dfe3d6;
-  padding-top: 8px;
-}
-.drawing-tools .studio-button {
-  min-width: 0;
+body[data-mode="free"] .rail .studio-button {
   width: 100%;
-  height: 42px;
-  padding: 0;
-  border-radius: 11px;
-  box-shadow: none;
-  background: transparent;
-  border: 1px solid transparent;
+  height: var(--row);
+  border-radius: 14px;
 }
-.drawing-tools .studio-button.on {
-  background: #fffefa;
-  border-color: #8aa47b;
-  box-shadow: 0 1px 3px #354b4514;
+body[data-mode="free"] .rail .studio-button > .icon.picture {
+  width: auto;
+  max-width: 88%;
+  height: 82%;
+}
+/* Pens lie on the rail; the one in use comes forward on white. */
+.drawing-tools > #draw-brushes .studio-button:not(.on),
+.drawing-tools > #draw-colors .studio-button:not(.on),
+.drawing-tools > #draw-sizes .studio-button:not(.on) {
+  background: transparent;
+  box-shadow: none;
+}
+.drawing-tools {
+  color: var(--ink-color);
+}
+#draw-brushes .studio-button,
+#draw-sizes .studio-button {
+  color: inherit;
 }
 .pen-picture {
-  width: 30px;
-  height: 40px;
+  height: 92%;
+  /* Keeps white and yellow pens visible on the rail. */
+  filter: drop-shadow(0 0 1px #3d4a4499) drop-shadow(0 1px 1px #3d4a4440);
+  transition: transform 0.15s;
 }
-#draw-brushes {
-  color: #7a9673;
-}
-#draw-brushes [data-brush="ink"] {
-  color: #425a50;
-}
-#draw-brushes [data-brush="crayon"] {
-  color: #d28c6c;
-}
-#draw-brushes [data-brush="marker"] {
-  color: #ad85b6;
-}
-#draw-brushes [data-brush="water"] {
-  color: #679faf;
-}
-#draw-brushes [data-brush="pencil"] {
-  color: #c69653;
-}
-#draw-colors .studio-button {
-  height: 36px;
+.on > .pen-picture {
+  transform: scale(1.12);
 }
 #draw-colors .paint-pot span {
-  width: 27px;
-  height: 27px;
+  width: auto;
+  height: min(84%, 44px);
+  max-width: 90%;
+  aspect-ratio: 1;
   transform: none;
-  box-shadow: inset 0 -2px 0 #00000012;
+  border: 2px solid #3d4a4426;
+  border-radius: 50%;
+  outline: none;
 }
 #draw-colors .paint-pot.on::after {
   display: none;
 }
-#draw-colors .paint-pot.on span {
-  outline: none;
-}
-#draw-sizes .studio-button {
-  height: 32px;
+#draw-sizes {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
 }
 #draw-sizes .brush-dot {
-  background: #536f5b;
+  width: var(--dot);
+  height: var(--dot);
+  max-width: 82%;
+  background: currentColor;
+  box-shadow: 0 0 0 1.5px #3d4a4440;
 }
-@media (max-height: 700px) and (min-width: 651px) {
+.rainbow-ink .pen-picture [fill="currentColor"] {
+  fill: url(#rainbow-ink);
+}
+.rainbow-ink #draw-sizes .brush-dot {
+  background: linear-gradient(#e0573f, #f6c453, #7fb868, #6487c2);
+}
+.rainbow-ink #draw-colors .paint-pot.on {
+  background: transparent;
+  box-shadow: none;
+}
+/* Rarely needed and for parents: quiet and low. */
+body[data-mode="free"] .header-actions .studio-button {
+  height: calc(var(--row) * 0.72);
+  background: #ffffff80;
+  color: #6b5236;
+  box-shadow: none;
+}
+body[data-mode="free"] .header-actions .studio-button > .icon {
+  width: auto;
+  height: 74%;
+}
+/* Upright tablet: a narrow rail with room to spare below. */
+@media (orientation: portrait) and (min-width: 651px) {
   body[data-mode="free"] {
-    --rail: 152px;
+    --row: clamp(40px, calc((100dvh - 130px) / 14), 58px);
+    --gap: 6px;
   }
-  .drawing-tools > div {
+  #draw-sizes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+}
+/* Short window (browser bars): more buttons in a row, fewer rows. */
+@media (max-height: 640px) and (min-width: 651px) {
+  body[data-mode="free"] {
+    --rail-w: clamp(210px, 22vw, 280px);
+    --in-row: 5;
+    --row: clamp(32px, calc((100dvh - 110px) / 10), 52px);
+  }
+  #draw-colors,
+  body[data-mode="free"] .rail-nav {
+    --in-row: 6;
   }
 }
 @media (max-width: 650px) {
   body[data-mode="free"] {
-    --top: 96px;
+    --rail-w: 100%;
+    --row: 40px;
+    --in-row: 6;
   }
-  body[data-mode="free"] .activity-header {
-    flex-wrap: wrap;
-    align-content: center;
-    gap: 3px;
+  body[data-mode="free"] .rail {
+    gap: 4px;
+    padding: 6px 8px;
   }
-  body[data-mode="free"] .activity-header .studio-button {
-    width: 38px;
-    min-width: 38px;
-    height: 42px;
+  body[data-mode="free"] .rail-nav {
+    flex: 1;
   }
   body[data-mode="free"] .header-actions {
-    margin-left: auto;
-    gap: 2px;
-  }
-  .drawing-view-controls {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-  }
-  #drawing-stage {
-    inset: var(--top) 0 226px;
+    display: flex;
+    align-items: center;
   }
   .drawing-tools {
-    inset: auto 0 0;
-    width: 100%;
-    height: 226px;
+    order: 5;
+    flex: 1 0 100%;
     display: grid;
-    grid-template-columns: 1fr 90px;
-    gap: 4px 8px;
-    padding: 4px 8px;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .drawing-tools > div {
-    border: 0 !important;
-    padding: 0 !important;
+    grid-template-columns: 5fr 2fr 3fr;
+    gap: 4px;
   }
   #draw-brushes {
-    grid-column: 1/-1;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    --in-row: 9;
+    grid-column: 1 / -1;
   }
   #draw-colors {
-    grid-column: 1;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    --in-row: 6;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
-  #draw-sizes {
-    grid-column: 1;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .drawing-tools > #draw-magic {
+    --in-row: 2;
   }
-  #draw-magic {
-    grid-column: 2;
-    grid-row: 2/4;
-    grid-template-columns: 1fr;
+  .drawing-tools > #draw-view {
+    --in-row: 3;
   }
-  .drawing-tools .studio-button {
-    height: 40px;
-  }
-  #draw-sizes .studio-button {
-    height: 36px;
+  body[data-mode="free"] .header-actions .studio-button {
+    width: 30px;
+    min-width: 0;
   }
 }

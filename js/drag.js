@@ -6,7 +6,8 @@
       moving = false,
       id = null;
     const down = (e) => {
-      if (owner || e.button > 0 || handlers.disabled?.()) return;
+      if (owner || e.button > 0 || Studio.stray(e) || handlers.disabled?.())
+        return;
       owner = element;
       id = e.pointerId;
       start = { x: e.clientX, y: e.clientY };

@@ -2,6 +2,18 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Phase 1b: one tool rail on the left on 2026-12-22
+
+- The owner saw three mockups and decided differently: **every control sits in one fixed rail on the left**, because the drawing hand rests at the bottom and on the right. No function may be lost. This holds for all six visible activities, Malatelier included, and for the picture picker.
+- `Studio.mount` builds the rail (`.rail`): house and picture choice on top, the activity's tools in the middle (elements with `data-rail` in the page), undo, album, fresh start and fullscreen below. Styles are in the new `rail.css`; the picture beside it fills the rest. On phones the rail lies below the picture. Pixel, pbn and trace (hidden) keep the old top bar.
+- Buttons are coloured pictures (`pictures` in `js/icons.js`). "Next" shows the next picture, the sticker buttons show the chosen sticker smaller, bigger, turned, mirrored or doubled, pens and size dots carry the current colour (or the rainbow), the puzzle button shows the number of pieces. Titles are only for screen readers.
+- New: a second copy of a sticker, an empty world, the sticker moved last lies on top, a saved picture flies into the album button. The question before a fresh start is two pictures (`Studio.confirmNew`).
+- **Nothing coloured is lost:** a fresh sheet or world and another colouring page hang unsaved work in the album first.
+- **Resting hand:** `Studio.stray` ignores very wide touches (over 80 px) and touches within 0.7 s of the pen in Zauberwasser, Bunte Bilder, Klebewelten and Bilderpuzzle. The two numbers are guesses until RAIL-01 is done. Malatelier keeps its own pen and finger rules.
+- Fixed on the way: placed puzzle pieces were shown at 35% opacity (disabled buttons), so a finished puzzle never appeared in full colour.
+- The grey progress dots in Zauberwasser and Bilderpuzzle are gone (they looked like a score).
+- Cache `studio-v17`. New suite `tests/rail.browser.cjs`.
+
 ## Phase 1a: home screen on 2026-12-01
 
 - The owner chose **layout A** from three mockups (big cards, toy shelf, landscape). The home screen is now one screen of two coloured bands: **Malen** (Malatelier, Zauberwasser, Bunte Bilder, idea card) and **Spielen** (Klebewelten, Bilderpuzzle, Suchspaß, album card). The welcome text, subtitles, arrows, idea sentence box and footer are gone; card names are a small parent line.
@@ -33,7 +45,7 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 - **Phases 0 and 0b are merged.** 53 new FLUX pictures ship: 25 colouring pages (with the new Space Shuttle), 16 Zauberwasser scenes, 12 Bilderpuzzle scenes (its own list now). 37 weak old pictures are retired: hidden from the pickers, files still cached so old drafts open. Sources in `templates/SOURCES.md`.
 - Ten human-body pictures are made and picked (`tools/art/jobs/body.json`, files in `art-work/body/`) but not exported: where they live is a question for the owner (see docs/BACKLOG.md).
-- Every screen has a fullscreen button (`js/tablet.js`, `addFullscreenButton`); it hides while fullscreen is on, so leaving stays with the parents. Malatelier keeps its own button. Hidden on phone widths.
+- Every screen has a fullscreen button (`js/tablet.js`, `addFullscreenButton`); it hides while fullscreen is on, so leaving stays with the parents. Malatelier keeps its own button.
 - **Klebewelten uses pictures** (phase 0c, first half): 40 cut-out stickers and 10 stages from the manifest, tray as a left column on landscape tablets (owner chose layout B). `js/stickers.js` keeps drawing the old `js/art.js` figures and scenes for worlds saved earlier; items have either `file` (picture) or `key` (old figure).
 - **Suchspaß is a hidden-picture game** (phase 0c, second half): `js/find.js` reads worlds, figures and hiding things from the manifest and places them at random on the open ground of the world picture (lower 40%). Phase 0c is complete.
 - Zauberspuren, Kästchenkunst and Farbenfreunde are **hidden on the home screen** (owner decision 2026-11-25) until they have new pictures; the pages and saved pictures still work.
@@ -42,8 +54,8 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Next
 
-1. Phase 1b: activity screens (child UI review points 4 and 5: bigger stage, fewer and clearer header buttons, band colours). Mockup first.
-2. Then phase 2 (magic pens) and phase 3 (pen activities).
+1. Device check RAIL-01 and the pen feel (TAB-03) on the tablet, before new pens are added.
+2. Phase 2 (magic pens): the rail has a free place beside rainbow and mirror. Then phase 3 (pen activities), mockups first.
 3. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
 
 ## Things that are easy to get wrong
@@ -56,4 +68,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-01 (phase 1a): `npm run check`, 55 checks, Edge on Windows. GitHub CI runs the same checks.
+2026-12-22 (phase 1b): `npm run check`, 61 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.

@@ -3,25 +3,29 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
 }
-#sticker-stage {
-  position: fixed;
-  inset: 110px 44px 218px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ---------- Klebewelten ----------
+   Rail from top to bottom: house, world, fresh start; themes and stickers; what
+   the chosen sticker can do; undo and album. A vertical swipe scrolls the
+   stickers, pulling one to the right takes it out. */
+body[data-mode="stickers"] {
+  --b: clamp(42px, 8dvh, 66px);
+  --rail-w: clamp(170px, 19.5vw, 252px);
+}
+body[data-mode="stickers"] .rail {
+  width: var(--rail-w);
+}
+body[data-mode="stickers"] .rail-nav,
+body[data-mode="stickers"] .header-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+body[data-mode="stickers"] .rail .studio-button {
+  width: 100%;
 }
 #sticker-world {
-  width: 100%;
-  height: 100%;
-  max-width: 1050px;
-  max-height: 700px;
-  aspect-ratio: 1.5;
   position: relative;
   overflow: hidden;
   border-radius: 24px;
-  box-shadow:
-    0 0 0 1px #dde1d2,
-    0 8px 25px #4557350a;
+  box-shadow: 0 4px 0 var(--rail-edge);
   touch-action: none;
 }
 #world-background,
@@ -29,16 +33,14 @@ body {
   position: absolute;
   inset: 0;
 }
-#world-background > svg {
+#world-background > svg,
+#world-background > img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: cover;
 }
-#sticker-world {
-  width: auto;
-  height: 100%;
-}
-#sticker-world #world-background > svg {
+#world-background > svg {
   object-fit: contain;
 }
 .world-sticker {
@@ -61,7 +63,9 @@ body {
   display: block;
 }
 .world-sticker.selected {
-  border: 2px dashed #567c63a8;
+  border: 3px dashed #fff;
+  outline: 3px dashed var(--rail-ink);
+  outline-offset: -1px;
   z-index: 1;
 }
 .world-sticker.dragging {
@@ -89,64 +93,69 @@ body {
   width: 35px;
   height: 35px;
 }
-.sticker-tray {
-  position: fixed;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1000px, calc(100vw - 40px));
-  border-radius: 25px;
-  background: #fffdf7;
-  border: 1px solid #e0e3d6;
-  padding: 10px 18px 14px;
-  box-shadow: var(--sh-2);
+.world-sticker > img,
+.sticker-piece > img,
+.sticker-category > img,
+.sticker-ghost > img,
+.edit-view > img,
+.world-hint > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
 }
-.sticker-categories {
+.world-hint > img {
+  width: 110px;
+  height: 110px;
+}
+.sticker-tray {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  gap: 9px;
-  justify-content: center;
-  border-bottom: 1px solid #e7e9df;
-  padding-bottom: 8px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  gap: var(--gap);
+}
+/* Themes are the tabs of a sticker book: the open one joins its page. */
+.sticker-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: calc(var(--gap) * -1);
 }
 .sticker-category {
-  height: 48px;
-  padding: 4px 15px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border-radius: 14px;
-  background: transparent;
-  font-size: 12px;
-  font-weight: 700;
-  color: #7e8d74;
-}
-.sticker-category > svg {
-  width: 34px;
-  height: 34px;
+  height: calc(var(--b) * 0.92);
+  padding: 4px 3px 6px;
+  border-radius: 15px 15px 0 0;
+  background: #ffffff73;
 }
 .sticker-category.on {
-  background: #ecf0e2;
-  color: #526d4a;
+  background: #fff;
 }
 .sticker-pieces {
-  display: flex;
-  gap: 12px;
-  overflow: auto;
-  padding: 3px 2px 5px;
-  scrollbar-width: thin;
-  scrollbar-color: #ccd6bd transparent;
-  touch-action: pan-x;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(64px, 12.4dvh, 104px);
+  align-content: start;
+  gap: 4px;
+  padding: 7px;
+  border-radius: 0 0 18px 18px;
+  background: #fff;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 .sticker-piece {
-  width: 72px;
-  min-width: 72px;
-  height: 78px;
-  background: #f5f3e9;
-  border: 1px solid #e8e6da;
-  border-radius: 18px;
-  padding: 8px;
-  touch-action: none;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 16px;
+  background: #eef5ff;
+  touch-action: pan-y;
 }
 .sticker-piece > svg {
   width: 100%;
@@ -158,8 +167,8 @@ body {
   left: 0;
   top: 0;
   transform: translate(-50%, -55%);
-  width: 110px;
-  height: 110px;
+  width: 150px;
+  height: 150px;
   z-index: 100;
   pointer-events: none;
   filter: drop-shadow(0 9px 4px #36442f20);
@@ -169,72 +178,122 @@ body {
   height: 100%;
 }
 #sticker-edit {
-  position: fixed;
-  bottom: 213px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  padding: 8px;
-  background: #fffef7e8;
-  border: 1px solid #dce4d3;
-  border-radius: 21px;
-  z-index: 20;
-  box-shadow: var(--sh-2);
-  backdrop-filter: blur(8px);
-}
-#sticker-edit[hidden] {
-  display: none;
-}
-#sticker-edit .studio-button {
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #f0f2e7;
-}
-.world-choices {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
 }
-.world-choice {
-  width: 220px;
-  max-width: 34vw;
-  background: #f3f1e7;
-  padding: 7px 7px 13px;
-  border-radius: 18px;
-  border: 2px solid transparent;
-  font-weight: 700;
-  font-size: 13px;
+.rail #sticker-edit .studio-button {
+  height: calc(var(--b) * 0.86);
 }
-.world-choice > svg {
+/* Nothing chosen: the buttons keep their place but step back. */
+#sticker-edit.idle {
+  opacity: 0.75;
+  filter: grayscale(1);
+}
+.edit-view {
+  position: relative;
+  width: 78%;
+  height: 80%;
+  display: grid;
+  place-items: center;
+}
+.edit-view > * {
+  grid-area: 1 / 1;
   width: 100%;
-  display: block;
-  border-radius: 12px;
-  margin-bottom: 9px;
+  height: 100%;
+  pointer-events: none;
 }
-.world-choice[aria-pressed="true"] {
-  border-color: #8b9f7c;
+.edit-small .edit-view > *,
+.edit-big .edit-view > * {
+  width: 46%;
+  height: 46%;
+}
+.edit-big .edit-view > * {
+  width: 100%;
+  height: 100%;
+}
+/* The sign on the corner says what happens: smaller, bigger, turned. */
+.edit-small::after,
+.edit-big::after {
+  content: "−";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--rail-ink);
+  color: #fff;
+  font: 800 19px/21px var(--font);
+  text-align: center;
+}
+.edit-big::after {
+  content: "+";
+}
+.edit-turn .edit-view > * {
+  rotate: 24deg;
+}
+.edit-turn .edit-view::before {
+  content: "";
+  grid-area: 1 / 1;
+  height: 108%;
+  aspect-ratio: 1;
+  border: 4px solid var(--rail-ink);
+  border-left-color: transparent;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+.edit-turn .edit-view::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -145% 38%;
+  rotate: -8deg;
+  border: 8px solid transparent;
+  border-right-color: var(--rail-ink);
+}
+.edit-turn .edit-view > * {
+  width: 74%;
+  height: 74%;
+}
+.edit-flip .edit-view > * {
+  scale: -1 1;
+  width: 74%;
+  height: 74%;
+}
+.edit-flip .edit-view::before {
+  content: "";
+  position: absolute;
+  inset: -4% 48%;
+  border-left: 4px dotted var(--rail-ink);
+}
+.edit-copy .edit-view > * {
+  width: 70%;
+  height: 70%;
+  translate: -22% -14%;
+}
+.edit-copy .edit-view > :last-child {
+  translate: 22% 14%;
+}
+/* ---------- Bilderpuzzle ----------
+   js/puzzle.js sizes tray, pieces and board: the tray lies between the rail and
+   the board, so a piece always travels to the right. */
+body[data-mode="puzzle"] {
+  --b: clamp(46px, 9.4dvh, 80px);
 }
 .puzzle-play {
-  position: fixed;
-  display: flex;
-  gap: 45px;
-  align-items: center;
-  justify-content: center;
+  gap: 26px;
 }
-.puzzle-play {
-  inset: 116px 48px 95px;
+.puzzle-play.upright {
+  flex-direction: column;
 }
 .puzzle-board {
   position: relative;
   flex-shrink: 0;
   border-radius: 20px;
-  background: #e2e3d5;
-  box-shadow:
-    0 0 0 10px #e2e3d5,
-    0 10px 30px #3a492c13;
+  background: #fff;
+  box-shadow: 0 0 0 8px #fff;
   overflow: hidden;
   touch-action: none;
 }
@@ -270,13 +329,11 @@ body {
   opacity: 0.5;
 }
 .puzzle-tray {
+  flex-shrink: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  align-content: center;
-  max-height: 100%;
-  overflow-y: auto;
-  padding: 15px;
+  gap: 14px;
+  place-content: center;
+  place-items: center;
 }
 .puzzle-piece {
   padding: 0;
@@ -293,7 +350,7 @@ body {
   transition: box-shadow 0.15s;
 }
 .puzzle-piece.chosen {
-  outline: 4px solid #809972;
+  outline: 5px solid var(--rail-ink);
   outline-offset: 3px;
 }
 .puzzle-piece.moving {
@@ -306,7 +363,9 @@ body {
   transition: none;
   rotate: 3deg;
 }
+/* `opacity`: placed pieces are disabled buttons, but never look faded. */
 .puzzle-piece.placed {
+  opacity: 1;
   position: absolute;
   border: 1px solid #fffdf955;
   border-radius: 1px;
@@ -318,365 +377,191 @@ body {
 .piece-space {
   visibility: hidden;
 }
-.puzzle-footer {
-  position: fixed;
-  bottom: 29px;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
+.puzzle-board.complete .placed {
+  border-color: transparent;
 }
-.puzzle-progress {
-  display: flex;
-  gap: 11px;
+.puzzle-board.complete::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #fff0 38%, #fffc 50%, #fff0 62%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 110% 0;
+  animation: puzzle-shine 1.3s 0.15s ease-out;
+  pointer-events: none;
 }
-.puzzle-progress span {
-  width: 11px;
-  height: 11px;
-  background: #d7ddca;
-  border-radius: 50%;
-  transition:
-    background 0.3s,
-    transform 0.3s;
+@keyframes puzzle-shine {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
 }
-.puzzle-progress span.complete {
-  background: #83a176;
-  transform: scale(1.15);
-}
+/* The end: two pictures in the empty tray. In pieces: once more. Whole: the
+   next puzzle. */
 .puzzle-finished {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  background: #e8efdd;
-  padding: 9px 9px 9px 20px;
-  border-radius: 20px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #6b845b;
+  display: grid;
+  gap: 26px;
+  justify-items: center;
 }
-.puzzle-finished > .icon {
-  width: 23px;
-  height: 23px;
+.puzzle-finished small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 12px;
+}
+.upright .puzzle-finished {
+  grid-template-columns: auto auto;
+  gap: 10px 26px;
+}
+.puzzle-finished > button,
+.puzzle-finished > .studio-button {
+  position: relative;
+  width: clamp(116px, 14vw, 190px);
+  height: auto;
+  aspect-ratio: 1.5;
+  padding: 6px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 5px 0 var(--rail-edge);
+}
+.puzzle-finished > .studio-button > img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+}
+.puzzle-finished > .studio-button > .icon {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 46px;
+  height: 46px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--rail-ink);
+  color: #fff;
+  stroke-width: 3;
+}
+.puzzle-again {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.puzzle-again i {
+  border-radius: 8px;
+  background-size: 200% 200%;
+}
+.puzzle-again i:nth-child(2) {
+  rotate: 5deg;
+}
+.puzzle-again i:nth-child(3) {
+  rotate: -4deg;
+}
+.mini-grid {
+  display: grid;
+  gap: 3px;
+  width: 64%;
+  pointer-events: none;
+}
+.mini-grid i {
+  aspect-ratio: 1.15;
+  border-radius: 4px;
+  background: var(--rail-ink);
 }
 .puzzle-options {
   display: flex;
   gap: 16px;
 }
 .puzzle-options button {
-  width: 110px;
-  height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 12px;
-  background: #eef0e3;
-  border: 2px solid transparent;
+  width: min(210px, 27vw);
+  padding: 8px 8px 6px;
   border-radius: 20px;
-  font-weight: 700;
+  background: #eef5ff;
 }
 .puzzle-options button[aria-pressed="true"] {
-  border-color: #819875;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--rail-ink);
 }
-.mini-grid {
+.cut-picture {
   display: grid;
-  gap: 4px;
+  aspect-ratio: 1.5;
+  border-radius: 13px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
 }
-.mini-grid i {
-  display: block;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  background: #8ba67c;
+.cut-picture i {
+  border: 2.5px solid #fff;
 }
-.puzzle-pictures {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.puzzle-pictures button {
-  background: #f5f1e4;
-  border-radius: 15px;
-  padding: 6px;
-}
-.puzzle-pictures img {
-  width: 135px;
-  max-width: 22vw;
-  aspect-ratio: 1.3;
-  object-fit: contain;
-  display: block;
-  border-radius: 10px;
-}
-@media (max-width: 900px) {
-  #sticker-stage {
-    inset: 108px 30px 216px;
+/* Upright tablet: a narrower rail leaves the world its width. */
+@media (orientation: portrait) and (min-width: 651px) {
+  body[data-mode="stickers"] {
+    --rail-w: 178px;
+    --b: 54px;
   }
-  .puzzle-play {
-    gap: 28px;
-    inset: 111px 28px 95px;
+  .sticker-pieces {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 96px;
   }
-  .puzzle-tray {
-    gap: 12px;
-    padding: 10px;
+}
+/* Short window (browser bars): one row of edit buttons, lower stickers. */
+@media (max-height: 640px) and (min-width: 651px) {
+  body[data-mode="stickers"] {
+    --rail-w: clamp(230px, 24vw, 280px);
+    --b: 42px;
+  }
+  #sticker-edit {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .sticker-pieces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 650px) {
-  #sticker-stage {
-    inset: 98px 16px 230px;
-    align-items: center;
+  body[data-mode="stickers"] {
+    grid-template: calc((100vw - 26px) / 1.5 + 24px) minmax(0, 1fr) / minmax(
+        0,
+        1fr
+      );
   }
-  #sticker-world {
-    width: 100%;
-    height: auto;
+  body[data-mode="stickers"] .rail {
+    width: auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  body[data-mode="stickers"] .rail .studio-button {
+    width: var(--b);
   }
   .sticker-tray {
-    width: calc(100vw - 24px);
-    bottom: 12px;
-    padding: 8px 12px 10px;
-  }
-  .sticker-category {
-    padding: 4px 10px;
-    height: 44px;
-    font-size: 11px;
-  }
-  .sticker-category > svg {
-    width: 29px;
-    height: 29px;
+    order: 5;
+    flex: 1 0 100%;
+    height: calc(100% - var(--b) - 8px);
   }
   .sticker-pieces {
-    gap: 9px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 66px;
   }
-  .sticker-piece {
-    width: 64px;
-    min-width: 64px;
-    height: 70px;
+  body[data-mode="stickers"] #sticker-edit {
+    display: flex;
+    justify-content: center;
   }
-  .sticker-categories {
-    margin-bottom: 7px;
-    padding-bottom: 7px;
-  }
-  #sticker-edit {
-    bottom: 187px;
-    gap: 5px;
-    padding: 7px;
-    max-width: calc(100vw - 24px);
-  }
-  #sticker-edit .studio-button {
-    width: 44px;
-    height: 48px;
-    min-width: 44px;
-  }
-  .world-hint > svg:first-child {
+  .world-hint > svg:first-child,
+  .world-hint > img {
     width: 55px;
     height: 55px;
   }
-  .world-hint > .icon {
-    width: 25px;
-    height: 25px;
-  }
   .puzzle-play {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .puzzle-play {
-    inset: 105px 25px 95px;
+    gap: 16px;
   }
   .puzzle-tray {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    padding: 9px;
-    overflow: auto;
-    max-width: 100%;
-    min-height: 80px;
-  }
-  .puzzle-footer {
-    bottom: 20px;
-  }
-  .puzzle-finished {
-    font-size: 13px;
-  }
-  .puzzle-options {
     gap: 9px;
-  }
-  .puzzle-options button {
-    width: 87px;
-    height: 100px;
   }
   .puzzle-piece {
     border-width: 3px;
   }
-  .world-choice {
-    max-width: 35vw;
-  }
-}
-@media (max-height: 600px) and (min-width: 651px) {
-  #sticker-stage {
-    inset: 82px 30px 185px;
-  }
-  .sticker-tray {
-    bottom: 10px;
-    padding: 5px 12px;
-  }
-  .sticker-category {
-    height: 38px;
-  }
-  .sticker-category > svg {
-    width: 27px;
-    height: 27px;
-  }
-  .sticker-piece {
-    height: 60px;
-    width: 60px;
-    min-width: 60px;
-  }
-  .sticker-categories {
-    padding-bottom: 3px;
-    margin-bottom: 5px;
-  }
-  .sticker-pieces {
-    padding-bottom: 3px;
-  }
-  #sticker-edit {
-    bottom: 155px;
-  }
-  .puzzle-play {
-    inset: 85px 35px 80px;
-  }
-  .puzzle-footer {
-    bottom: 16px;
-  }
-}
-
-/* Klebewelten with picture stickers (phase 0c). Stickers and backgrounds are
-   pictures now; figures drawn in code remain for worlds saved earlier. */
-#world-background > img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-}
-.world-sticker > img,
-.sticker-piece > img,
-.sticker-category > img,
-.sticker-ghost > img,
-.world-hint > img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  display: block;
-  -webkit-user-drag: none;
-  user-select: none;
-}
-.world-hint > img {
-  width: 110px;
-  height: 110px;
-}
-.sticker-category > img {
-  width: 40px;
-  height: 40px;
-}
-.world-choices {
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  width: min(600px, 76vw);
-  gap: 12px;
-}
-.world-choice {
-  width: auto;
-  max-width: none;
-  padding: 6px;
-}
-.world-choice > img {
-  width: 100%;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  display: block;
-  border-radius: 12px;
-  pointer-events: none;
-}
-/* Layout B (chosen by the owner 2026-11-24): on a landscape tablet the tray is
-   a column on the left, the buttons a column on the right, and the stage gets
-   the rest. A vertical swipe scrolls the tray; pulling sideways takes a sticker. */
-@media (min-width: 651px) and (orientation: landscape) {
-  body[data-mode="stickers"] .activity-header {
-    top: 0;
-    right: 0;
-    left: auto;
-    bottom: 0;
-    width: 92px;
-    height: auto;
-    padding: max(16px, env(safe-area-inset-top))
-      max(16px, env(safe-area-inset-right)) 16px 16px;
-    flex-direction: column;
-    gap: 12px;
-  }
-  body[data-mode="stickers"] .activity-title {
-    display: none;
-  }
-  body[data-mode="stickers"] .header-actions {
-    margin: auto 0 0;
-    flex-direction: column;
-  }
-  #sticker-stage {
-    inset: 16px 104px 16px 262px;
-  }
-  #sticker-world {
-    max-width: none;
-    max-height: none;
-  }
-  .sticker-tray {
-    top: max(16px, env(safe-area-inset-top));
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: max(16px, env(safe-area-inset-left));
-    transform: none;
-    width: 232px;
-    padding: 10px;
-    display: flex;
-    gap: 8px;
-  }
-  .sticker-categories {
-    flex-direction: column;
-    justify-content: flex-start;
-    border-bottom: 0;
-    border-right: 1px solid #e7e9df;
-    padding: 0 8px 0 0;
-    margin: 0;
-  }
-  .sticker-category {
-    width: 60px;
-    height: 60px;
-    padding: 6px;
-    justify-content: center;
-  }
-  .sticker-category > img {
-    width: 100%;
-    height: 100%;
-  }
-  .sticker-pieces {
-    flex: 1;
-    flex-direction: column;
-    gap: 10px;
-    overflow: hidden auto;
-    padding: 2px;
-    touch-action: pan-y;
-    overscroll-behavior: contain;
-  }
-  .sticker-piece {
-    width: 100%;
-    min-width: 0;
-    height: 104px;
-    min-height: 104px;
-    padding: 8px;
-    touch-action: pan-y;
-  }
-  .sticker-ghost {
-    width: 150px;
-    height: 150px;
-  }
-  #sticker-edit {
-    bottom: 26px;
-    left: calc(262px + (100vw - 366px) / 2);
+  .puzzle-options {
+    gap: 9px;
   }
 }

@@ -1,9 +1,8 @@
 (async function () {
-  const { actions } = Studio.mount("puzzle");
+  const { nav } = Studio.mount("puzzle");
   const board = document.getElementById("puzzle-board"),
     tray = document.getElementById("puzzle-tray"),
-    footer = document.getElementById("puzzle-footer"),
-    progress = document.getElementById("puzzle-progress");
+    tools = document.getElementById("puzzle-tools");
   let list = [],
     file = "templates/water/garden-kitten.webp",
     columns = 2,
@@ -21,11 +20,22 @@
     [3, 2],
     [3, 3],
   ];
-  actions.append(
-    Studio.button("gallery", "Ein anderes Puzzlebild", choosePicture),
-    Studio.button("grid", "Anzahl der Puzzleteile", chooseSize),
-    Studio.button("arrow", "Nächstes Puzzle", next),
+  const nextButton = Studio.button("arrow", "Nächstes Puzzle", next);
+  nav.append(
+    Studio.button("photos", "Ein anderes Puzzlebild", choosePicture),
+    nextButton,
   );
+  // The button shows the pieces as they are now: four, six or nine.
+  const sizeButton = Studio.button(
+    "grid",
+    "Anzahl der Puzzleteile",
+    chooseSize,
+  );
+  tools.append(sizeButton);
+  const miniGrid = (c, r) =>
+    `<span class="mini-grid" style="grid-template-columns:repeat(${c},1fr)">${"<i></i>".repeat(c * r)}</span>`;
+  const following = () =>
+    list[(list.findIndex((it) => it.file === file) + 1) % list.length];
   const shuffle = Studio.shuffle;
   function persist() {
     if (ready)
@@ -60,9 +70,9 @@
   function render() {
     board.innerHTML = "";
     tray.innerHTML = "";
-    progress.innerHTML = "";
-    document.querySelector(".puzzle-finished")?.remove();
-    progress.hidden = false;
+    board.classList.remove("complete");
+    sizeButton.innerHTML = miniGrid(columns, rows);
+    Studio.showNext(nextButton, following()?.file);
     const guide = new Image();
     guide.src = file;
     guide.className = "puzzle-guide";
@@ -82,9 +92,6 @@
         else if (chosen !== null) showHint(chosen);
       });
       board.append(slot);
-      const dot = document.createElement("span");
-      dot.classList.toggle("complete", placed.includes(i));
-      progress.append(dot);
     }
     order.forEach((i) => {
       const piece = document.createElement("button");
@@ -157,6 +164,7 @@
     if (placed.length === columns * rows) finish();
   }
   function putOnBoard(piece, i) {
+    piece.classList.remove("chosen");
     piece.classList.add("placed");
     piece.disabled = true;
     piece.style.left = ((i % columns) / columns) * 100 + "%";
@@ -175,11 +183,6 @@
     putOnBoard(piece, i);
     chosen = null;
     updateChoice();
-    progress.children[i].classList.add("complete");
-    progress.setAttribute(
-      "aria-label",
-      `${placed.length} von ${columns * rows} Teilen passen`,
-    );
     persist();
     if (placed.length === columns * rows) finish();
   }
@@ -200,23 +203,32 @@
       .querySelectorAll(".puzzle-slot")
       .forEach((s) => s.classList.toggle("hint", Number(s.dataset.slot) === i));
   }
+  // The ending: the seams close and light runs over the whole picture. The
+  // empty tray then offers two pictures: these pieces again, or the next one.
   function finish() {
-    progress.hidden = true;
+    board.classList.add("complete");
     const message = document.createElement("div");
     message.className = "puzzle-finished";
-    message.innerHTML = Icons("check") + "Dein Bild ist fertig.";
     message.setAttribute("role", "status");
-    const again = Studio.button("rotate", "Dieses Puzzle nochmal", () =>
-      load(),
-    );
-    const nextButton = Studio.button("arrow", "Nächstes Puzzle", next);
-    message.append(again, nextButton);
-    footer.append(message);
+    const text = document.createElement("small");
+    text.textContent = "Dein Bild ist fertig.";
+    const again = document.createElement("button");
+    again.className = "puzzle-again";
+    again.setAttribute("aria-label", "Dieses Puzzle nochmal");
+    again.innerHTML = Array.from(
+      { length: 4 },
+      (_, i) =>
+        `<i style="background-image:url('${file}');background-position:${(i % 2) * 100}% ${i > 1 ? 100 : 0}%"></i>`,
+    ).join("");
+    again.addEventListener("click", () => load());
+    const nextCard = Studio.button("arrow", "Weiter zum nächsten Puzzle", next);
+    Studio.showNext(nextCard, following()?.file);
+    message.append(again, nextCard, text);
+    tray.append(message);
   }
   function next() {
     if (!list.length) return;
-    const current = list.findIndex((it) => it.file === file);
-    file = list[(current + 1) % list.length].file;
+    file = following().file;
     load();
   }
   function chooseSize() {
@@ -226,7 +238,8 @@
       const b = document.createElement("button");
       b.setAttribute("aria-label", `${c * r} Teile`);
       b.setAttribute("aria-pressed", String(c === columns && r === rows));
-      b.innerHTML = `<span class="mini-grid" style="grid-template-columns:repeat(${c},1fr)">${"<i></i>".repeat(c * r)}</span><span>${c * r} Teile</span>`;
+      // The child's own picture, cut the way it would be.
+      b.innerHTML = `<span class="cut-picture" style="background-image:url('${file}');grid-template-columns:repeat(${c},1fr)">${"<i></i>".repeat(c * r)}</span><small>${c * r} Teile</small>`;
       b.addEventListener("click", () => {
         columns = c;
         rows = r;
@@ -257,41 +270,53 @@
     });
     const dialog = Studio.modal("Welches Bild möchtest du puzzeln?", content);
   }
+  // Tray on the left (below on a phone), board next to it. The board gets what
+  // the tray leaves; the pieces get the column count that makes them biggest.
   function layout() {
     if (!image || dragId !== null) return;
-    const r = document.querySelector(".puzzle-play").getBoundingClientRect(),
-      portrait = innerWidth <= 650,
-      ratio = image.naturalWidth / image.naturalHeight;
-    let w = portrait ? r.width * 0.94 : r.width * 0.62,
-      h = w / ratio;
-    const maxHeight = portrait ? r.height * 0.5 : r.height * 0.92;
-    if (h > maxHeight) {
-      h = maxHeight;
-      w = h * ratio;
+    const play = tray.parentElement,
+      r = play.getBoundingClientRect(),
+      phone = innerWidth <= 650,
+      ratio = image.naturalWidth / image.naturalHeight,
+      gap = parseFloat(getComputedStyle(tray).gap) || 0,
+      between = parseFloat(getComputedStyle(play).gap) || 0,
+      upright = r.height > r.width;
+    // On an upright tablet pieces lie above the picture, never below it.
+    play.classList.toggle("upright", upright);
+    let w, h, trayW, trayH;
+    if (upright) {
+      trayW = r.width;
+      trayH = r.height * (phone ? 0.36 : 0.3);
+      w = r.width;
+      h = Math.min(w / ratio, r.height - trayH - between);
+    } else {
+      // Four and six pieces fit in one column, nine need two.
+      trayW = r.width * (columns * rows > 6 ? 0.25 : 0.19);
+      trayH = r.height;
+      w = r.width - trayW - between;
+      h = Math.min(w / ratio, r.height);
     }
-    board.style.width = Math.round(w) + "px";
-    board.style.height = Math.round(h) + "px";
-    const trayCols = portrait ? 3 : 2,
-      style = getComputedStyle(tray),
-      gap = parseFloat(style.gap) || 0,
-      padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight),
-      playGap = parseFloat(getComputedStyle(tray.parentElement).gap) || 0;
-    let pw = portrait
-      ? (r.width - padding - gap * 2) / 3
-      : (r.width - w - playGap - padding - gap) / 2;
-    const pieceRatio = (ratio * rows) / columns;
-    const maxTrayHeight = portrait ? r.height - h - 30 : r.height;
-    const rowCount = Math.ceil((columns * rows) / trayCols);
-    pw = Math.max(
-      48,
-      Math.min(
-        pw,
-        ((maxTrayHeight - (rowCount - 1) * 14 - 20) / rowCount) * pieceRatio,
-      ),
-    );
+    w = h * ratio;
+    board.style.width = Math.floor(w) + "px";
+    board.style.height = Math.floor(h) + "px";
+    tray.style.width = Math.floor(trayW) + "px";
+    tray.style.height = upright ? Math.floor(trayH) + "px" : "";
+    const count = columns * rows,
+      pieceRatio = (ratio * rows) / columns;
+    let best = { w: 0, cols: 1 };
+    for (let cols = 1; cols <= count; cols++) {
+      const lines = Math.ceil(count / cols);
+      const pw = Math.min(
+        (trayW - gap * (cols - 1)) / cols,
+        ((trayH - gap * (lines - 1)) / lines) * pieceRatio,
+        w / columns,
+      );
+      if (pw > best.w) best = { w: pw, cols };
+    }
+    tray.style.gridTemplateColumns = `repeat(${best.cols}, auto)`;
     tray.querySelectorAll(".puzzle-piece").forEach((p) => {
-      p.style.width = Math.floor(pw) + "px";
-      p.style.height = Math.floor(pw / pieceRatio) + "px";
+      p.style.width = Math.floor(best.w) + "px";
+      p.style.height = Math.floor(best.w / pieceRatio) + "px";
     });
   }
   new ResizeObserver(layout).observe(document.querySelector(".puzzle-play"));

@@ -1,6 +1,6 @@
 /* An atomic app shell and a complete local picture library, isolated by scope. */
 const PREFIX = "ichwillmalen:" + self.registration.scope + ":";
-const CACHE = PREFIX + "studio-v16";
+const CACHE = PREFIX + "studio-v17";
 const SHELL = [
   "./",
   "index.html",
@@ -15,6 +15,7 @@ const SHELL = [
   "pbn.html",
   "styles.css",
   "studio.css",
+  "rail.css",
   "drawing.css",
   "painting.css",
   "play.css",
