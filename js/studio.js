@@ -21,6 +21,9 @@
     b.setAttribute("aria-label", label);
     b.title = label;
     if (action) b.addEventListener("click", action);
+    // Which sound the button makes (js/sound.js); the others just tick.
+    const sound = { undo: "back", bin: "back", arrow: "page", photos: "page" };
+    if (sound[icon]) b.dataset.sound = sound[icon];
     return b;
   }
   let toastTimer, currentModal;
@@ -179,6 +182,7 @@
       });
       if (quiet) return true;
       fly(view);
+      window.Sound?.play("album");
       toast("Dein Bild ist in „Meine Bilder“");
       const b = document.querySelector("[data-save]");
       if (b) {
@@ -314,10 +318,10 @@
     });
   }
   function colors(container, callback, initial) {
-    THEME.palette.forEach((color, i) => {
+    THEME.strong.forEach(([color, name]) => {
       const b = button(
         "",
-        THEME.names[i],
+        name,
         () => {
           select(container, b);
           callback(color);
@@ -339,6 +343,24 @@
     content.className = "parent-content";
     const tablet = Tablet.controls(() => dialog.close());
     content.append(tablet.panel);
+    if (window.Sound) {
+      const sound = button(
+        "sound",
+        "Geräusche",
+        () => {
+          Sound.on = !Sound.on;
+          show();
+        },
+        "wide sound-switch",
+      );
+      const show = () => {
+        sound.innerHTML =
+          Icons("sound") + `<span>Geräusche: ${Sound.on ? "an" : "aus"}</span>`;
+        sound.setAttribute("aria-pressed", String(Sound.on));
+      };
+      show();
+      content.append(sound);
+    }
     const about = document.createElement("details");
     about.className = "studio-about";
     about.innerHTML =

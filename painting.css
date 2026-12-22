@@ -3,7 +3,7 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
 }
-/* Bunte Bilder: twelve colours, two by two. On an upright tablet one below the
+/* Bunte Bilder: fourteen colours, two by two. On an upright tablet one below the
    other, so the picture keeps its width. */
 body[data-mode="coloring"] {
   --cols: 2;
@@ -33,13 +33,13 @@ body[data-mode="coloring"] {
 @media (orientation: portrait) and (min-width: 651px) {
   body[data-mode="coloring"] {
     --cols: 1;
-    --b: clamp(38px, calc((100dvh - 170px) / 18), 64px);
+    --b: clamp(38px, calc((100dvh - 190px) / 20), 64px);
   }
 }
 @media (max-width: 650px) {
   .rail #color-paints {
     display: grid;
-    grid-template-columns: repeat(6, var(--b));
+    grid-template-columns: repeat(7, var(--b));
   }
 }
 #art {

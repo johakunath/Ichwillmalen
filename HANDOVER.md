@@ -2,6 +2,14 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Sounds and strong colours on 2026-12-22
+
+- The owner said yes to both open questions.
+- **Sounds:** `js/sound.js` makes everything with Web Audio. `Sound.play(name)` is one short sound, `Sound.rub(name, way)` and `Sound.drive(speed)` sound while something moves and fade by themselves. Buttons tick through one listener; `data-sound` on a button names another sound. Restored pictures and finished puzzles stay silent when they open. On by default, the switch "Geräusche" is in the parent panel (`localStorage`, `studio-sound`).
+- Nobody has heard the sounds yet: levels were measured in the browser (all below a quarter of full scale), whether they are pleasant is SOUND-01.
+- **Bunte Bilder** has fourteen strong colours (`THEME.strong` in `theme.js`), with sand for faces and two greys. Malatelier and Zauberspuren keep `THEME.palette`. Pictures already coloured stay as they are.
+- Cache `studio-v21`. New suite `tests/sound.browser.cjs`.
+
 ## Phase 3: pen activities on 2026-12-22
 
 - Third band on the home screen, **Entdecken**: Straßenmaler, Waschanlage, Sternbilder-Buch. What they do is in the README.
@@ -10,7 +18,7 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - **Straßenmaler** keeps roads as point lists per place (`drawn` in the draft). The car waits at the end of an unfinished road, and the next piece starts there.
 - **Waschanlage** draws mud, foam and drops as layers in the outline of the guest. "Clean" is checked when the pen is lifted; small leftovers are forgiven and wiped away.
 - **Sternbilder-Buch:** a stroke that brushes a third star on the way still joins the two it came from (`reach` in `js/stars.js`).
-- Cache `studio-v20`. New suite `tests/explore.browser.cjs`.
+- New suite `tests/explore.browser.cjs`.
 
 ## Phase 2: magic pens on 2026-12-22
 
@@ -40,7 +48,6 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - Group colours are CSS variables in `studio.css` (`--paint-*`, `--play-*`, `--explore-*` for the phase 3 band). Every screen fades in over 0.22 s. Cross-document view transitions were tried and dropped: Chromium threw unhandled errors on navigations it did not animate.
 - Cache `studio-v16`. `npm run check`: 55 checks pass (the home check now covers portrait). Device check HOME-01 is open.
 - **Mascot:** the owner said yes. The green dino with a hat (`templates/find/sprites/dino-hut.webp`) stands on the Malen band in the top bar and hops once when tapped (`.mascot` in `studio.css`); no idle motion. It is meant to appear at activity endings later (phases 1b and 3).
-- Optional sounds were asked and are not answered (docs/BACKLOG.md).
 
 ## Code audit and stabilisation on 2026-12-01
 
@@ -73,8 +80,8 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Next
 
-1. Device checks RAIL-01, TAB-03, PENS-01 and PEN3-01 on the tablet. All four phases of the plan are built; nothing new should start before these.
-2. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
+1. Device checks RAIL-01, TAB-03, PENS-01, PEN3-01 and SOUND-01 on the tablet. All four phases of the plan are built; nothing new should start before these.
+2. Open questions for the owner are in docs/BACKLOG.md (place for the body pictures).
 
 ## Things that are easy to get wrong
 
@@ -86,4 +93,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (phase 3): 71 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-22 (sounds and colours): 76 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.

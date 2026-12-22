@@ -458,7 +458,7 @@ async function main() {
         const tap = async () =>
           page.mouse.click(r.x + r.width * spot.x, r.y + r.height * spot.y);
         await page
-          .getByRole("button", { name: "Dunkelgrün", exact: true })
+          .getByRole("button", { name: "Dunkelgrau", exact: true })
           .click();
         await tap();
         const dark = await data("#art");

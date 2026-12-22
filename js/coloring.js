@@ -4,7 +4,7 @@
     ctx = canvas.getContext("2d", { willReadFrequently: true });
   let source = null,
     boundary = null,
-    color = THEME.palette[1],
+    color = THEME.strong[0][0],
     history = [],
     file = "",
     version = 0,
@@ -152,6 +152,10 @@
       undo.disabled = false;
       ctx.putImageData(image, 0, 0);
       persist();
+      Sound.play(
+        "drop",
+        THEME.strong.findIndex((it) => it[0] === color),
+      );
     }
     e.preventDefault();
   });

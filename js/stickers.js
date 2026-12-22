@@ -174,6 +174,7 @@
           selected = item.id;
           updateSelection();
           b.classList.add("dragging");
+          Sound.play("lift");
         },
         move(e, delta) {
           const r = world.getBoundingClientRect();
@@ -200,6 +201,7 @@
             state.items.splice(state.items.indexOf(item), 1);
             state.items.push(item);
             layer.append(b);
+            Sound.play("stick");
           }
           persist();
         },
@@ -311,6 +313,7 @@
     selected = id;
     render();
     persist();
+    Sound.play("stick");
   }
   Object.keys(groupNames).forEach((key) => {
     if (!groups[key]) return;
@@ -349,6 +352,7 @@
           ghost.className = "sticker-ghost";
           ghost.innerHTML = itemMarkup(sticker);
           document.body.append(ghost);
+          Sound.play("lift");
         },
         move(e) {
           ghost.style.left = e.clientX + "px";

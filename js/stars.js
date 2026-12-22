@@ -223,6 +223,8 @@
         (from + 1) % count === n ? from : (n + 1) % count === from ? n : null;
       if (line === null || lines().includes(line)) continue;
       lines().push(line);
+      // The tune climbs with every line.
+      Sound.play("star", Math.round(((lines().length - 1) / (count - 1)) * 9));
       refresh();
       persist();
     }
@@ -257,6 +259,7 @@
       if (complete()) {
         sky.classList.add("found");
         replay(sky, "wish");
+        Sound.play("done");
       } else if (from && to) fadeOut(from, to);
       draw();
     },

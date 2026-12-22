@@ -264,6 +264,7 @@ ${roll(38, "#e8845f", "#f6c453")}${roll(1082, "#58a7d8", "#7fb868")}`;
     dirty = false;
     layers.forEach((ctx) => ctx.clearRect(0, 0, W, H));
     world.classList.add("clean");
+    Sound.play("done");
     replay(guestBox, "proud");
     const b = box();
     sparkles.replaceChildren(
@@ -383,12 +384,14 @@ ${roll(38, "#e8845f", "#f6c453")}${roll(1082, "#58a7d8", "#7fb868")}`;
       pen = last = p;
       hold(p);
       work(p.x, p.y);
+      if (tool === "mud") Sound.play("splat");
       if (tool === "shower") pour(p);
     },
     move(p) {
       const way = Math.hypot(p.x - last.x, p.y - last.y),
         step = tool === "mud" ? 46 : 26;
       if (way < step && tool === "mud") return;
+      Sound.rub(tool, (way * world.clientWidth) / W);
       const count = Math.max(1, Math.round(way / step));
       for (let i = 1; i <= count; i++)
         work(
@@ -407,6 +410,7 @@ ${roll(38, "#e8845f", "#f6c453")}${roll(1082, "#58a7d8", "#7fb868")}`;
   function pour() {
     if (!pen || tool !== "shower" || !solid) return;
     work(pen.x, pen.y, 0.5);
+    Sound.rub("shower", 0);
     setTimeout(pour, 60);
   }
   try {

@@ -272,6 +272,7 @@
         return;
       greeted.add(img);
       replay(img, "hop");
+      Sound.play("lift");
     });
   }
   function drive() {
@@ -291,10 +292,14 @@
         if (!live) track = line;
         showCar();
         frame = 0;
-        if (complete() && !live) arrive();
+        if (complete() && !live && !arrived) {
+          arrive();
+          Sound.play("done");
+        }
         return;
       }
       showCar();
+      Sound.drive(Math.min(1, Math.abs(speed) / 430));
       frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
@@ -507,7 +512,13 @@
       Math.round(Math.max(30, Math.min(W - 30, x))),
       Math.round(Math.max(60, Math.min(H - 30, y))),
     ];
-    if (near(point, live.at(-1) || roadEnd(), 14)) return;
+    const from = live.at(-1) || roadEnd();
+    if (near(point, from, 14)) return;
+    Sound.rub(
+      scene.road,
+      (Math.hypot(point[0] - from[0], point[1] - from[1]) * world.clientWidth) /
+        W,
+    );
     live.push(point);
     if (near(point, scene.goal.at, 95)) {
       live.push(scene.goal.at);

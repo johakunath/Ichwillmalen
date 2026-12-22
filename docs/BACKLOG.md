@@ -8,11 +8,10 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 
 | Item | Status | Note |
 | --- | --- | --- |
-| Soft, optional effect sounds (pen scratch, splash) behind a parent toggle | ask | Asked on 2026-12-01, not answered yet. The app is silent by decision. Do not decide alone. |
 | The mascot at activity endings (the dino waves when the book shuts or the car parks) | partly built | Owner said yes to the mascot on 2026-12-01. On the home screen since phase 1a, at the arrival in Straßenmaler since phase 3. |
 | An own mascot picture | idea | The home mascot reuses the Suchspaß figure `dino-hut`. A dedicated picture (several poses: wave, sleep) would not double as something to find. |
 | Where the ten human-body pictures live (`tools/art/jobs/body.json`): Zauberwasser and Bilderpuzzle, or a small "Mein Körper" picture book with a parent-read sentence per page | ask, mockup first | Owner asked for them on 2026-11-24 ("explaining how it works, but for kids"). Explaining needs words a parent reads aloud; pictures carry no text. |
-| Brighter colours in Bunte Bilder (real red, real yellow) instead of the soft pastels | ask | From [UI-REVIEW-CHILD-2026-11.md](UI-REVIEW-CHILD-2026-11.md), point 13. |
+| Stronger colours in Malatelier too | idea | Bunte Bilder has them since 2026-12-22. Malatelier keeps the softer palette until the owner asks. |
 | Farbenfreunde, Kästchenkunst and Zauberspuren still show the old simple drawn pictures (behind "Noch mehr entdecken"). Hide them until they have new content, or redo them first? | decided 2026-11-25: hidden on the home screen until redone | Owner asked on 2026-11-24 to get rid of simple old SVG pictures; home cards, idea box, Klebewelten and Suchspaß are done. Farbenfreunde needs vector pictures with regions, not FLUX rasters. |
 | Keep or drop Sternbilder-Buch | ask after its first test (PEN3-01) | He was not interested in the paper version; drop it if the reveal does not hold him. |
 
