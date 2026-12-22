@@ -550,6 +550,18 @@ async function main() {
         assert.ok(marks.flat.wide > marks.upright.wide * 2.5, "tilt");
       },
     );
+    await check("Fullscreen remembers the pen behind the eraser", async () => {
+      await press("Leuchtstift");
+      await press("Radierer");
+      await press("Vollbild");
+      const frame = magic.frameLocator("#tablet-play-frame");
+      await paper(frame).waitFor();
+      const pressed = (key) =>
+        frame.locator(`[data-brush="${key}"]`).getAttribute("aria-pressed");
+      assert.equal(await pressed("erase"), "true");
+      await frame.getByRole("button", { name: "Rot", exact: true }).click();
+      assert.equal(await pressed("neon"), "true");
+    });
     await magic.close();
     assert.deepEqual(errors, []);
     fs.writeFileSync(

@@ -78,4 +78,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (phase 2): 64 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-22 (phase 2): 65 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.

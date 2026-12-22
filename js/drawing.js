@@ -645,6 +645,7 @@
       hasArtAt = transfer.hasArtAt || hasArtAt;
       chooseColor(transfer.color);
       chooseBrush(transfer.brush);
+      pen = transfer.pen;
       size = transfer.size;
       Studio.select(sizes, sizes.querySelector('[data-size="' + size + '"]'));
       rainbow = transfer.rainbow;
@@ -675,6 +676,7 @@
         image: canvas.toDataURL(),
         hasArt,
         brush,
+        pen,
         color,
         size,
         rainbow,
