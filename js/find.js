@@ -178,6 +178,7 @@
     state.found.push(figure);
     persist();
     update();
+    Sound.play(finished.hidden ? "found" : "done");
   }
   function chooseWorld() {
     const choices = document.createElement("div");

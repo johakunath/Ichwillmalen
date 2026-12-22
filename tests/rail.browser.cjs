@@ -38,6 +38,12 @@ async function main() {
     });
     const page = await context.newPage();
     await page.goto(`${base}/${name}.html`);
+    // A canvas is 300 wide until its picture has arrived.
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll("#art, #cover")].every(
+        (canvas) => canvas.width !== 300,
+      ),
+    );
     await page.waitForTimeout(700);
     return page;
   }

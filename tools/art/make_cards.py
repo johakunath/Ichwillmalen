@@ -55,12 +55,12 @@ def water():
 def coloring():
     """The T-Rex page with a few areas already filled."""
     page = open_("templates/coloring/trex.png").convert("RGB")
-    for point, colour in (((780, 520), (120, 190, 90)), ((330, 880), (95, 150, 70)), ((1180, 870), (95, 150, 70)),
-                          ((200, 200), (190, 225, 245))):
+    for point, colour in (((780, 520), (122, 203, 42)), ((330, 880), (18, 145, 63)), ((1180, 870), (18, 145, 63)),
+                          ((200, 200), (56, 184, 242))):
         if page.getpixel(point) == (255, 255, 255):
             ImageDraw.floodfill(page, point, colour)
     page.thumbnail((SIZE[0], SIZE[1] + 40), Image.LANCZOS)  # whole page, on the same blue as its sky
-    canvas = Image.new("RGB", SIZE, (190, 225, 245))
+    canvas = Image.new("RGB", SIZE, (56, 184, 242))
     canvas.paste(page, ((SIZE[0] - page.width) // 2, SIZE[1] - page.height + 14))
     return canvas
 

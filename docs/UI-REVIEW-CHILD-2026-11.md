@@ -25,7 +25,7 @@ Looked at on 1280×800 landscape screenshots (`node tools/audit-screens.cjs`), a
 | 10 | Zauberspuren | The toolbar has tiny buttons with word labels (Linien, Wellen, Formen). | Picture buttons, bigger | Backlog |
 | 11 | Farbenfreunde | Still the old geometric fish. | New pictures after the main six | Backlog |
 | 12 | Everywhere | Nothing moves and nothing answers. A filled picture, a finished puzzle or a found figure get no little celebration from the picture itself. The beige, low-contrast frame looks like a grown-up's app. | Reward by transformation (the dino wiggles, the digger drives off); stronger colours | Phases 1 to 3; sounds are the owner's decision |
-| 13 | Bunte Bilder | The twelve colours are soft pastels. A fire engine wants a real red, a digger a real yellow. | Brighter palette | Ask the owner |
+| 13 | Bunte Bilder | The twelve colours are soft pastels. A fire engine wants a real red, a digger a real yellow. | Brighter palette | Done 2026-12-22 |
 
 ## Suggested order
 

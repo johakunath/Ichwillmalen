@@ -133,6 +133,7 @@
             ghost.style.top = e.clientY - r.height / rows / 2 + "px";
             document.body.append(ghost);
             piece.classList.add("piece-space");
+            Sound.play("lift");
           },
           move(e) {
             if (!ghost) return;
@@ -195,7 +196,11 @@
     chosen = null;
     updateChoice();
     persist();
-    if (placed.length === columns * rows) finish();
+    Sound.play("snap");
+    if (placed.length === columns * rows) {
+      finish();
+      Sound.play("done");
+    }
   }
   function updateChoice() {
     tray.querySelectorAll(".puzzle-piece").forEach((p) => {

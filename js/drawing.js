@@ -590,6 +590,13 @@
         stroke.last = p;
       }
       composite();
+      Sound.rub(
+        brush,
+        Math.hypot(
+          e.clientX - previousPointer.x,
+          e.clientY - previousPointer.y,
+        ),
+      );
       if (stroke.magic) twinkle(e);
     }
     e.preventDefault();

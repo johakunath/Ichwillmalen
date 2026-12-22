@@ -170,6 +170,11 @@
     if (e.pointerId !== active) return;
     const p = point(e);
     segment(last, p);
+    Sound.rub(
+      "sponge",
+      (Math.hypot(p.x - last.x, p.y - last.y) * cover.clientWidth) /
+        cover.width,
+    );
     last = p;
     e.preventDefault();
   });
