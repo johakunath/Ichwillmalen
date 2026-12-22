@@ -12,6 +12,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="rail.css" />
     <link rel="stylesheet" href="painting.css" />
     <title>Bunte Bilder · Ich will malen</title>
   </head>
@@ -22,11 +23,12 @@
         aria-label="Tippe eine Fläche an, um sie auszumalen"
       ></canvas>
     </main>
-    <nav class="tool-dock color-dock" aria-label="Deine Farben">
-      <div class="dock-group" id="color-pictures"></div>
-      <div class="dock-divider"></div>
-      <div class="dock-group" id="color-paints"></div>
-    </nav>
+    <nav
+      data-rail
+      class="rail-tools"
+      id="color-paints"
+      aria-label="Deine Farben"
+    ></nav>
     <div id="msg" role="alert"></div>
     <div id="pick">
       <div id="pickTop">

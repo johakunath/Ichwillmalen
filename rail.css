@@ -1,0 +1,450 @@
+/* One fixed tool rail on the left for every activity (owner decision
+   2026-12-22), and the picture picker with its choices on the left as well.
+   Nothing to touch lies on the right or at the bottom: that is where the
+   drawing hand rests. The rail also holds every tool of an activity, so the
+   picture gets all the rest of the screen. Phones have no room beside the
+   picture; there the rail lies below it. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.group-paint {
+  --rail-bg: var(--paint-bg);
+  --rail-ink: var(--paint-ink);
+  --rail-edge: var(--paint-edge);
+  --room: #fff3ea;
+}
+.group-play {
+  --rail-bg: var(--play-bg);
+  --rail-ink: var(--play-ink);
+  --rail-edge: var(--play-edge);
+  --room: #eef5ff;
+}
+body.rail-app {
+  /* --b is one button. It follows the screen height, so a whole rail fits. */
+  --b: clamp(42px, 8.4dvh, 72px);
+  --gap: 8px;
+  --cols: 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--room);
+}
+.rail-app > main {
+  grid-area: 1 / 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
+    14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.activity-header.rail {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: var(--gap);
+  padding: max(12px, env(safe-area-inset-top)) 11px
+    max(12px, env(safe-area-inset-bottom)) max(11px, env(safe-area-inset-left));
+  overflow: hidden auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  background: var(--rail-bg);
+  box-shadow: 3px 0 0 var(--rail-edge);
+}
+.rail-nav,
+.rail-tools,
+.rail .header-actions {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--b));
+  gap: var(--gap);
+  margin: 0;
+}
+.rail .studio-button,
+.rail-tools > * {
+  width: var(--b);
+  min-width: 0;
+  height: var(--b);
+}
+.rail .studio-button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--b) * 0.29);
+  background: #fff;
+  box-shadow: 0 3px 0 var(--rail-edge);
+}
+.rail .studio-button > .icon {
+  width: 56%;
+  height: 56%;
+}
+.rail .studio-button > .icon.picture {
+  width: 74%;
+  height: 74%;
+}
+.rail .studio-button:disabled {
+  opacity: 0.42;
+}
+/* The tool in use: framed in the colour of the group. */
+.rail .studio-button.on {
+  background: #fff;
+  box-shadow:
+    0 0 0 4px var(--rail-ink),
+    0 3px 0 4px var(--rail-edge);
+}
+.rail .studio-button.saved {
+  background: #dcefc9;
+}
+.rail .fullscreen-button {
+  order: 9;
+  color: #6b5236;
+  background: #ffffff80;
+  box-shadow: none;
+}
+/* "Next": the picture that comes, with an arrow on its corner. */
+.studio-button.next-picture > img {
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: cover;
+  border-radius: calc(var(--b) * 0.23);
+  pointer-events: none;
+}
+.rail .studio-button.next-picture > .icon {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 44%;
+  height: 44%;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--rail-ink);
+  color: #fff;
+  stroke-width: 3;
+}
+.flying-picture {
+  position: fixed;
+  z-index: 90;
+  border: 8px solid #d99a4e;
+  border-radius: 14px;
+  background: #fff;
+  pointer-events: none;
+}
+.rail-app #studio-toast {
+  bottom: 26px;
+}
+@media (max-width: 650px) {
+  body.rail-app[data-mode] {
+    --b: clamp(38px, 11.4vw, 48px);
+    --gap: 6px;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .rail-app > main {
+    grid-area: 1 / 1;
+  }
+  .activity-header.rail {
+    grid-area: 2 / 1;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 8px 6px;
+    padding: 9px 10px max(10px, env(safe-area-inset-bottom));
+    box-shadow: 0 -3px 0 var(--rail-edge);
+  }
+  .rail-nav,
+  .rail-tools,
+  .rail .header-actions {
+    display: flex;
+    justify-content: center;
+  }
+  .rail-tools {
+    order: 5;
+    flex: 1 0 100%;
+  }
+}
+
+/* Closing a window is on the left as well. */
+.rail-app .dialog-top {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+/* The question before a fresh start: two pictures side by side. */
+.new-sheet {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+}
+.choice-card {
+  position: relative;
+  width: min(264px, 40vw);
+  padding: 9px 9px 7px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #e6e2d4,
+    0 6px 0 #e6e2d4;
+}
+.choice-card.keep {
+  box-shadow:
+    0 0 0 4px #7fb868,
+    0 6px 0 4px #cfe5c2;
+}
+.choice-view {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.45;
+  border-radius: 16px;
+  background: #f3f1e7;
+  overflow: hidden;
+  outline: 2px solid #e6e2d4;
+  outline-offset: -2px;
+}
+.choice-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fffef9;
+}
+.choice-view > .icon {
+  width: 90px;
+  height: 90px;
+}
+.choice-badge {
+  position: absolute;
+  right: -10px;
+  bottom: 22px;
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 10px #3a2a1a33;
+}
+.choice-badge .icon {
+  width: 44px;
+  height: 44px;
+}
+.choice-card small,
+.puzzle-options small {
+  display: block;
+  padding-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Choosing a world or a puzzle picture: big pictures in a wide window. */
+.studio-dialog:has(.world-choices),
+.studio-dialog:has(.puzzle-pictures) {
+  width: min(94vw, 1080px);
+  max-width: none;
+}
+.world-choices,
+.puzzle-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 40vw), 1fr));
+  gap: 14px;
+}
+.world-choice,
+.puzzle-pictures button {
+  padding: 7px;
+  border-radius: 20px;
+  background: #f3f1e7;
+}
+.world-choice img,
+.puzzle-pictures img {
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  pointer-events: none;
+}
+.world-choice[aria-pressed="true"],
+.puzzle-pictures button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--rail-ink, #527a60);
+}
+
+/* The picker: ways back, themes and detail on the left, pictures beside. */
+#pick {
+  --b: clamp(48px, 10dvh, 82px);
+  grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+  z-index: 60;
+  background: var(--room, var(--desk));
+  touch-action: pan-y;
+}
+#pickTop {
+  grid-area: 1 / 1;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 12px 12px;
+  border: 0;
+  background: var(--rail-bg, #ebe7d8);
+  box-shadow: none;
+}
+#pickTop h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#pickTop a.pback,
+#pickTop button {
+  position: relative;
+  width: var(--b);
+  height: var(--b);
+  padding: 0;
+  justify-content: center;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--rail-edge, #d8d3c0);
+}
+#pickTop a.pback {
+  order: -1;
+}
+#pickTop .icon {
+  width: 60%;
+  height: 60%;
+}
+#pickClose > img {
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: cover;
+  border-radius: 17px;
+}
+#pickClose > img + .icon {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 46%;
+  height: 46%;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px #3a2a1a33;
+}
+#pickFilter {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, var(--b));
+  align-content: start;
+  gap: 10px;
+  padding: 4px 12px 16px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  background: var(--rail-bg, #ebe7d8);
+}
+.library-theme {
+  height: calc(var(--b) + 10px);
+  min-width: 0;
+  padding: 5px 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--rail-edge, #d8d3c0);
+  font-size: 10px;
+}
+.library-theme > img,
+.library-theme > .icon {
+  flex: 1;
+  width: 78%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+.library-theme.on {
+  box-shadow: 0 0 0 4px var(--rail-ink, #6f8b60);
+}
+.library-levels {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 3px dotted var(--rail-edge, #d8d3c0);
+}
+.library-levels .library-theme {
+  height: calc(var(--b) * 0.76);
+  padding: 4px;
+  border-radius: 15px;
+}
+.library-levels span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#pickGrid {
+  grid-area: 1 / 2 / 3 / 3;
+  padding: 16px 18px 40px;
+}
+#pickGrid .pcards {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+#pickGrid .pcard .pn {
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+@media (max-width: 650px) {
+  #pick {
+    --b: 54px;
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  #pickFilter {
+    grid-area: 2 / 1;
+    display: flex;
+    overflow: auto hidden;
+    padding: 4px 12px 12px;
+  }
+  .library-theme {
+    flex: 0 0 54px;
+  }
+  .library-levels {
+    flex: none;
+    grid-template-columns: repeat(3, 54px);
+    margin: 0;
+    padding: 0 0 0 10px;
+    border: 0;
+  }
+  .library-levels .library-theme {
+    height: 64px;
+  }
+  #pickGrid {
+    grid-area: 3 / 1;
+  }
+  #pickGrid .pcards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .choice-badge {
+    width: 48px;
+    height: 48px;
+    right: -6px;
+  }
+  .choice-badge .icon {
+    width: 32px;
+    height: 32px;
+  }
+}

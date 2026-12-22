@@ -14,7 +14,7 @@ These stay in force. They replaced earlier attempts to simplify drawing by hidin
 
 | Requirement | Acceptance | State |
 | --- | --- | --- |
-| Drawing gets almost the whole screen | Slim header, compact palette, no decorative framing, in landscape and portrait | Implemented: canvas covers about 81 to 85% at 1280×800, 1024×768 and 768×1024; a browser guard holds 80%. Needs device validation. |
+| Drawing gets almost the whole screen | No top bar, compact palette, no decorative framing, in landscape and portrait | Implemented: the rail on the left leaves the canvas 80 to 83% at 1280×800, 1024×768 and 768×1024; a browser guard holds 80%. Needs device validation. |
 | Pen type, colour and size are always visible | No overflow menu, parent gate or dialog for these; the selected tool is obvious | Implemented: nine tools, twelve colours, five sizes visible without scrolling. |
 | A fullscreen button that is easy to find | Works from a new and a reopened picture; keeps artwork, settings, camera and undo | Implemented with a persistent play frame. Leaving through the button asks for the parent hold. |
 | Dependable zoom and moving around the paper | Two-finger zoom and pan, +/− buttons, hand tool, whole-sheet view; no stray mark, redo survives; pen hover does not block fingers | Implemented and browser-tested. Needs the real S Pen. |
@@ -33,7 +33,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | 0e | Picture clean-up after the owner's review of all 288 pictures | 11 weak pictures retired, the submarine relabelled, 17 replaced with Codex ImageGen (8 colouring pages, 2 stages, the Bergwacht world, 4 Suchspaß figures, 2 hiding things). Browser-tested; needs device validation. |
 | audit | Code audit: safe offline updates, unsaved drafts kept, persistent storage, shared draft code | Implemented and browser-tested 2026-12-01. Needs device check SAFE-01. |
 | 1a | Home screen, layout A chosen by the owner on 2026-12-01: two coloured bands (Malen, Spielen) of big picture cards, idea and album as picture cards, no welcome text, group palette, fade-in on every screen, the dino mascot (owner's yes) on the Malen band | Implemented and browser-tested 2026-12-01. Needs device check HOME-01. Sounds asked, not answered. |
-| 1b | Activity screens: bigger stage, fewer and clearer header buttons, band colours (child UI review points 4 and 5) | Not started; mockup first |
+| 1b | Activity screens: one fixed tool rail on the left for every activity and the picture picker (owner decision 2026-12-22: the hand rests at the bottom and on the right; no function may be lost), picture buttons, band colours, bigger pictures | Implemented and browser-tested 2026-12-22. Needs device check RAIL-01. |
 | 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Not started |
 | 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Not started; mockup and a natural ending for each |
 | 4 | Device test after every phase | Ongoing |
@@ -51,6 +51,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | ART-02 | Try the replaced pictures on the Tab S9 | Colour the new garbage truck and Ankylosaurus with tap fill (no leaks), put a sticker on the new helipad and brick-plate stages, and play the Baustein-Bergwacht and a building-site round in Suchspaß (cat, mole, child with digger). |
 | HOME-01 | The new home screen on the Tab S9 (phase 1a) | Landscape and portrait: do all eight cards fit without scrolling? Does he find each activity by its picture without help? Does he try the idea card and its round arrow, and does he find his own pictures through the framed album card? Does the fade between screens feel calm or slow? Does he tap the dino in the top bar, and does the hop please him or distract him from choosing? |
 | SAFE-01 | Update and album safety on the Tab S9 (code audit 2026-12-01) | Open the installed app online and leave it open for a few minutes, close it, open it again, then switch to flight mode: every activity still shows its pictures. Draw in Malatelier without saving, open an older picture under „Meine Bilder“ with „Weitermachen“ and draw a line: the unsaved drawing now hangs in the album. In the parent panel, note the sentence about saved pictures. |
+| RAIL-01 | The tool rail on the left (phase 1b) | Landscape, S Pen in the right hand, hand resting on the glass: does anything get pressed by accident, does a resting hand wipe or colour in Zauberwasser and Bunte Bilder, and does a finger still work after the pen was used? Does he find these without help: another picture, bigger sponge, cover again, sticker bigger/turn/copy/bin, four or nine puzzle pieces? Which picture button does he not understand? Are the size dots and pens in Malatelier large enough to hit? |
 
 ## Device findings
 
@@ -58,4 +59,4 @@ None recorded yet. Add dated entries here: device, what was tried, what happened
 
 ## Regression guards to keep
 
-Canvas coverage and visible controls, one-pixel fineliner output, pressure variation, clean brush edges, zoom anchoring, gesture and redo preservation, fullscreen state transfer, and one soft-brush tint and composite per pointer event. Run `npm run check` when changing interaction, storage or rendering.
+Canvas coverage and visible controls, every control inside the rail on the left (`tests/rail.browser.cjs`), one-pixel fineliner output, pressure variation, clean brush edges, zoom anchoring, gesture and redo preservation, fullscreen state transfer, and one soft-brush tint and composite per pointer event. Run `npm run check` when changing interaction, storage or rendering.

@@ -44,7 +44,6 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 
 | Item | Status | Note |
 | --- | --- | --- |
-| Activity headers without small text, in the band colours (`--paint-*`, `--play-*`, `--explore-*` in `studio.css`) | planned, phase 1b | Points 4 and 5 of the child UI review: bigger stage, fewer and clearer buttons. Mockup first. |
 | Canvas and control balance in the other painting activities (UI-01) | idea | Apply what the accepted Malatelier layout taught. |
 
 ## Data

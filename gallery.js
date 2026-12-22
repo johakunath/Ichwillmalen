@@ -1,26 +1,21 @@
 /* Shared, picture-first library. Opens straight into a remembered/simple picture. */
 (function () {
-  // Chip pictures for themes that have no figure in js/art.js (adding them there
-  // would also add them as stickers and Suchspaß figures).
-  const chipArt = {
-    dino: '<path d="M8 64q14-6 26-3 10-16 28-8l4-28q2-14 14-14t12 10-10 10h-4l-4 30q-2 14-14 17v14H50V78H38v14H28V77Q14 73 8 64Z" fill="#8FB573"/><circle cx="83" cy="21" r="3" fill="#3C4A3A"/>',
-    brick:
-      '<rect x="20" y="22" width="22" height="20" rx="4" fill="#C47C66"/><rect x="58" y="22" width="22" height="20" rx="4" fill="#C47C66"/><rect x="10" y="36" width="80" height="48" rx="6" fill="#D98F77"/>',
-  };
-  const chip = (name) =>
-    chipArt[name]
-      ? `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${chipArt[name]}</svg>`
-      : Art.svg(name);
+  // A picture for every theme, so the choice works without reading.
   const themes = {
-    all: ["Alle", "grid"],
-    dinos: ["Dinos", "dino"],
-    bricks: ["Bausteine", "brick"],
-    animals: ["Tiere", "cat"],
-    vehicles: ["Unterwegs", "car"],
-    nature: ["Draußen", "flower"],
-    everyday: ["Lieblingsdinge", "house"],
-    shapes: ["Formen", "star"],
+    all: ["Alle", ""],
+    dinos: ["Dinos", "templates/stickers/trex.webp"],
+    bricks: ["Bausteine", "templates/stickers/baustein-haus.webp"],
+    animals: ["Tiere", "templates/find/sprites/bahn-katze.webp"],
+    vehicles: ["Unterwegs", "templates/stickers/bagger.webp"],
+    nature: ["Draußen", "templates/stickers/palme.webp"],
+    everyday: ["Lieblingsdinge", "templates/find/props/bahnhof-koffer.webp"],
+    shapes: ["Formen", ""],
   };
+  const levels = [
+    ["easy", "Große Flächen", "fields1"],
+    ["medium", "Mehr Details", "fields2"],
+    ["hard", "Viele Details", "fields3"],
+  ];
   const names = {
     "Garden Kitten": "Gartenkatze",
     Duckling: "Entenküken",
@@ -96,7 +91,11 @@
   }
   function open() {
     previousFocus = document.activeElement;
-    $("pick").style.display = "flex";
+    // The way back shows the picture it leads to.
+    if (current && /\.(webp|png|svg)$/.test(current.file))
+      $("pickClose").innerHTML =
+        `<img src="${current.file}" alt="" draggable="false" />${Icons("undo")}`;
+    $("pick").style.display = "grid";
     $("pick").setAttribute("role", "dialog");
     $("pick").setAttribute("aria-modal", "true");
     $("pick").setAttribute("aria-label", "Ein Bild auswählen");
@@ -115,9 +114,9 @@
     $("msg")?.style.setProperty("display", "none");
     config.onPick(item);
   }
+  const following = () => list[(list.indexOf(current) + 1) % list.length];
   function next() {
-    const index = list.indexOf(current);
-    pick(list[(index + 1) % list.length]);
+    pick(following());
   }
   function render() {
     const grid = $("pickGrid");
@@ -173,44 +172,46 @@
       "all",
       ...new Set(list.map((item) => item.theme).filter(Boolean)),
     ];
-    available.forEach((key) => {
-      const pair = themes[key] || [key, "star"];
+    const add = (text, picture, on, choose) => {
       const b = document.createElement("button");
-      b.className = "library-theme" + (key === theme ? " on" : "");
-      b.innerHTML =
-        (key === "all" ? Icons("grid") : chip(pair[1])) +
-        "<span>" +
-        pair[0] +
-        "</span>";
-      b.setAttribute("aria-pressed", String(key === theme));
+      b.type = "button";
+      b.className = "library-theme" + (on ? " on" : "");
+      b.innerHTML = picture + "<span>" + text + "</span>";
+      b.setAttribute("aria-pressed", String(on));
       b.addEventListener("click", () => {
-        theme = key;
+        choose();
         filters();
         render();
       });
-      row.append(b);
+      return b;
+    };
+    available.forEach((key) => {
+      const [text, file] = themes[key] || [key, ""];
+      row.append(
+        add(
+          text,
+          file
+            ? `<img src="${file}" alt="" draggable="false" />`
+            : Icons(key === "all" ? "photos" : "star"),
+          key === theme,
+          () => (theme = key),
+        ),
+      );
     });
     if (config.withLevels && list.some((it) => it.level)) {
-      const select = document.createElement("select");
-      select.className = "library-level";
-      select.setAttribute("aria-label", "Detailgrad");
-      [
-        ["all", "Alle Bilder"],
-        ["easy", "● Große Flächen"],
-        ["medium", "●● Mehr Details"],
-        ["hard", "●●● Viele Details"],
-      ].forEach(([value, text]) => {
-        const o = document.createElement("option");
-        o.value = value;
-        o.textContent = text;
-        select.append(o);
-      });
-      select.value = level;
-      select.addEventListener("change", () => {
-        level = select.value;
-        render();
-      });
-      row.append(select);
+      const group = document.createElement("div");
+      group.className = "library-levels";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "Detailgrad");
+      levels.forEach(([key, text, icon]) =>
+        group.append(
+          // A second tap shows all pictures again.
+          add(text, Icons(icon), level === key, () => {
+            level = level === key ? "all" : key;
+          }),
+        ),
+      );
+      row.append(group);
     }
   }
   async function init(opts) {
@@ -219,7 +220,7 @@
     top.querySelector("h2").textContent = "Such dir ein Bild aus";
     const back = top.querySelector(".pback");
     if (back) {
-      back.innerHTML = Icons("home");
+      back.innerHTML = Icons("house");
       back.setAttribute("aria-label", "Zum Spielzimmer");
     }
     const closeButton = $("pickClose");
@@ -277,6 +278,10 @@
     close,
     next,
     label,
+    // The picture `next` would open.
+    get following() {
+      return following();
+    },
     get current() {
       return current;
     },

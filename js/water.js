@@ -1,15 +1,16 @@
 (async function () {
-  const { actions } = Studio.mount("water");
+  const { nav, actions } = Studio.mount("water");
   const under = document.getElementById("under"),
     cover = document.getElementById("cover"),
     uctx = under.getContext("2d"),
     ctx = cover.getContext("2d", { willReadFrequently: true }),
     frame = document.getElementById("water-paper");
   const hint = document.getElementById("water-hint");
-  hint.innerHTML = Icons("water");
+  hint.innerHTML = Icons("sponge");
   let file = "",
     radius = 48,
     active = null,
+    activeType = "",
     last = null,
     version = 0,
     ready = false,
@@ -26,30 +27,24 @@
     update();
   });
   undo.disabled = true;
-  actions.append(
-    undo,
-    Studio.button("gallery", "Ein anderes Zauberbild", () => Gallery.open()),
-    Studio.button("arrow", "Nächstes Zauberbild", () => Gallery.next()),
+  const nextButton = Studio.button("arrow", "Nächstes Zauberbild", () =>
+    Gallery.next(),
   );
-  const dock = document.getElementById("water-tools"),
-    sizes = document.createElement("div");
-  sizes.className = "dock-group";
+  nav.append(
+    Studio.button("photos", "Ein anderes Zauberbild", () => Gallery.open()),
+    nextButton,
+  );
+  const sizes = document.getElementById("water-tools");
   [26, 48, 85].forEach((size, i) => {
     const b = Studio.button(
-      "water",
-      [
-        "Kleiner Wassertropfen",
-        "Mittlerer Wassertropfen",
-        "Großer Wassertropfen",
-      ][i],
+      "sponge",
+      ["Kleiner Schwamm", "Mittlerer Schwamm", "Großer Schwamm"][i],
       () => {
         radius = size;
         Studio.select(sizes, b);
       },
+      "tool sponge-" + (i + 1),
     );
-    b.innerHTML = Icons("water");
-    b.querySelector("svg").style.width = 22 + i * 8 + "px";
-    b.querySelector("svg").style.height = 22 + i * 8 + "px";
     b.classList.toggle("on", i === 1);
     b.setAttribute("aria-pressed", String(i === 1));
     sizes.append(b);
@@ -59,13 +54,13 @@
     if (history.length > 6) history.shift();
     undo.disabled = false;
   }
-  const reset = Studio.button("rotate", "Bild wieder zudecken", () => {
+  const reset = Studio.button("refill", "Bild wieder zudecken", () => {
     if (!ready) return;
     remember();
     coverAll();
     update();
   });
-  dock.append(sizes, reset);
+  actions.append(reset, undo);
   function coverAll() {
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#DFE8E3";
@@ -97,6 +92,7 @@
     const token = ++version;
     ready = false;
     file = item.file;
+    Studio.showNext(nextButton, Gallery.following?.file);
     const image = new Image();
     image.src = file;
     try {
@@ -154,9 +150,15 @@
       dab(a.x + ((b.x - a.x) * i) / steps, a.y + ((b.y - a.y) * i) / steps);
   }
   cover.addEventListener("pointerdown", (e) => {
-    if (!ready || active !== null || e.button > 0) return;
+    if (!ready || e.button > 0 || Studio.stray(e)) return;
+    if (active !== null) {
+      // The hand was down before the pen: its wipe is taken back.
+      if (e.pointerType !== "pen" || activeType !== "touch") return;
+      ctx.putImageData(history.pop(), 0, 0);
+    }
     remember();
     active = e.pointerId;
+    activeType = e.pointerType;
     cover.setPointerCapture(active);
     last = point(e);
     dab(last.x, last.y);
@@ -189,16 +191,6 @@
       if (data[i] < 70) revealed++;
     }
     const fraction = revealed / total;
-    const progress = document.getElementById("water-progress");
-    progress.innerHTML = Array.from(
-      { length: 5 },
-      (_, i) =>
-        `<span class="${fraction > i * 0.2 + 0.04 ? "complete" : ""}"></span>`,
-    ).join("");
-    progress.setAttribute(
-      "aria-label",
-      Math.round(fraction * 100) + " Prozent entdeckt",
-    );
     hint.classList.toggle("hidden", fraction > 0.005 || changed);
     persist();
   }

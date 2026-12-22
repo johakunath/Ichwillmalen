@@ -1,5 +1,5 @@
 (async function () {
-  const { actions } = Studio.mount("stickers");
+  const { nav, actions } = Studio.mount("stickers");
   const world = document.getElementById("sticker-world"),
     layer = document.getElementById("stickers-layer"),
     background = document.getElementById("world-background"),
@@ -84,10 +84,35 @@
     render();
     persist();
   });
-  const save = Studio.button("save", "Klebewelt speichern", saveWorld);
+  const save = Studio.button("album", "Klebewelt speichern", saveWorld);
   save.dataset.save = "";
-  const sceneButton = Studio.button("gallery", "Eine andere Welt", chooseScene);
-  actions.append(undo, save, sceneButton);
+  const fresh = Studio.button("sheet", "Leere Klebewelt", async () => {
+    if (!state.items.length) return;
+    const now = (await paint(state)).toDataURL("image/webp", 0.8);
+    Studio.confirmNew(
+      async () => {
+        // The full world is hung in the album before it is emptied.
+        if (draft.unsaved) {
+          const at = draft.revision;
+          if (await Studio.save(await paint(state), "stickers", copy(), true))
+            draft.saved(at);
+        }
+        remember();
+        state.items = [];
+        selected = null;
+        render();
+        persist();
+      },
+      {
+        now,
+        fresh: isStage(state.scene) ? state.scene : "",
+        label: "Neu anfangen",
+        keep: "Weiterspielen",
+      },
+    );
+  });
+  nav.append(Studio.button("photos", "Eine andere Welt", chooseScene), fresh);
+  actions.append(undo, save);
   function remember() {
     history.push(copy());
     if (history.length > 30) history.shift();
@@ -170,6 +195,12 @@
           }
           b.classList.remove("dragging");
           position(b, item);
+          if (!cancelled) {
+            // Like a real sticker: the one put down last lies on top.
+            state.items.splice(state.items.indexOf(item), 1);
+            state.items.push(item);
+            layer.append(b);
+          }
           persist();
         },
         tap() {
@@ -194,6 +225,7 @@
       });
     }
     undo.disabled = !history.length;
+    fresh.disabled = !state.items.length;
     updateSelection();
   }
   function position(b, item) {
@@ -207,7 +239,18 @@
       b.classList.toggle("selected", b.dataset.id === selected);
       b.setAttribute("aria-pressed", String(b.dataset.id === selected));
     });
-    edit.hidden = !selected;
+    // The edit buttons show the chosen sticker the way it would become.
+    const item = state.items.find((i) => i.id === selected);
+    edit.classList.toggle("idle", !item);
+    const sample = item || { file: groups[category]?.[0]?.file };
+    edit.querySelectorAll("button").forEach((b) => {
+      b.disabled = !item;
+      const view = b.querySelector(".edit-view");
+      if (view && (sample.file || sample.key))
+        view.innerHTML = itemMarkup(sample).repeat(
+          b.classList.contains("edit-copy") ? 2 : 1,
+        );
+    });
   }
   function modify(fn) {
     const item = state.items.find((i) => i.id === selected);
@@ -217,32 +260,45 @@
     render();
     persist();
   }
+  const editButton = (cls, label, run) => {
+    const b = Studio.button("", label, run, "edit-" + cls);
+    b.innerHTML = '<span class="edit-view"></span>';
+    return b;
+  };
+  const bin = Studio.button("bin", "Diesen Sticker entfernen", () => {
+    remember();
+    state.items = state.items.filter((i) => i.id !== selected);
+    selected = null;
+    render();
+    persist();
+  });
   edit.append(
-    Studio.button("minus", "Sticker kleiner", () =>
+    editButton("small", "Sticker kleiner", () =>
       modify((i) => (i.size = Math.max(12, i.size - 3))),
     ),
-    Studio.button("plus", "Sticker größer", () =>
+    editButton("big", "Sticker größer", () =>
       modify((i) => (i.size = Math.min(42, i.size + 3))),
     ),
-    Studio.button("rotate", "Sticker drehen", () =>
+    editButton("turn", "Sticker drehen", () =>
       modify((i) => (i.angle = (i.angle + 20) % 360)),
     ),
-    Studio.button("flip", "Sticker spiegeln", () =>
+    editButton("flip", "Sticker spiegeln", () =>
       modify((i) => (i.flip = !i.flip)),
     ),
-    Studio.button("trash", "Diesen Sticker entfernen", () => {
-      remember();
-      state.items = state.items.filter((i) => i.id !== selected);
-      selected = null;
-      render();
-      persist();
+    editButton("copy", "Noch so einen Sticker", () => {
+      const item = state.items.find((i) => i.id === selected);
+      if (item)
+        insert({
+          ...item,
+          x: item.x > 80 ? item.x - 10 : item.x + 10,
+          y: item.y > 80 ? item.y - 6 : item.y + 6,
+        });
     }),
-    Studio.button("check", "Sticker fertig", () => {
-      selected = null;
-      updateSelection();
-    }),
+    bin,
   );
-  function add(file, x = 50, y = 52) {
+  const add = (file, x = 50, y = 52) =>
+    insert({ file, x, y, size: 22, angle: 0, flip: false });
+  function insert(item) {
     if (state.items.length >= 80) {
       Studio.toast(
         "Deine Welt ist ganz voll. Verschiebe oder entferne einen Sticker.",
@@ -251,7 +307,7 @@
     }
     remember();
     const id = Date.now() + "-" + Math.random().toString(36).slice(2);
-    state.items.push({ id, file, x, y, size: 22, angle: 0, flip: false });
+    state.items.push({ ...item, id });
     selected = id;
     render();
     persist();
@@ -271,6 +327,7 @@
     document.getElementById("sticker-categories").append(b);
   });
   function renderTray() {
+    updateSelection();
     document.querySelectorAll(".sticker-category").forEach((b) => {
       b.classList.toggle("on", b.dataset.category === category);
       b.setAttribute("aria-pressed", String(b.dataset.category === category));
@@ -320,6 +377,7 @@
     });
   }
   world.addEventListener("pointerdown", (e) => {
+    if (Studio.stray(e)) return;
     if (e.target.closest(".world-sticker")) return;
     selected = null;
     updateSelection();

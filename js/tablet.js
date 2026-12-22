@@ -308,7 +308,9 @@
     );
     const home = header.querySelector(".home-button");
     const parents = header.querySelector("#parents");
-    if (home) home.after(button);
+    if (header.classList.contains("rail"))
+      header.querySelector(".header-actions").append(button);
+    else if (home) home.after(button);
     else if (parents) parents.before(button);
     else header.append(button);
     const update = () => {

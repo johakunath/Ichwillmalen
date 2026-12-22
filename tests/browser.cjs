@@ -229,7 +229,8 @@ async function main() {
           return page.locator(".album-picture");
         };
         const pictures = await album();
-        assert.equal(await pictures.count(), 1);
+        // One was hung there when the sheet was changed, one was saved by hand.
+        assert.equal(await pictures.count(), 2);
         // The oldest picture is last; the draft holds one more stroke than it.
         await pictures.last().click();
         await page.getByRole("link", { name: "Weitermachen" }).click();
@@ -237,7 +238,7 @@ async function main() {
           () => document.getElementById("paper").dataset.ready === "true",
         );
         await stroke("#paper");
-        assert.equal(await (await album()).count(), 2);
+        assert.equal(await (await album()).count(), 3);
         // Once the draft hangs in the album, continuing another picture adds no copy.
         await page.locator(".album-picture").last().click();
         await page.getByRole("link", { name: "Weitermachen" }).click();
@@ -256,14 +257,14 @@ async function main() {
             .querySelector("#studio-toast")
             ?.textContent.includes("Meine Bilder"),
         );
-        assert.equal(await (await album()).count(), 4);
+        assert.equal(await (await album()).count(), 5);
         await page.locator(".album-picture").last().click();
         await page.getByRole("link", { name: "Weitermachen" }).click();
         await page.waitForFunction(
           () => document.getElementById("paper").dataset.ready === "true",
         );
         await stroke("#paper");
-        assert.equal(await (await album()).count(), 4);
+        assert.equal(await (await album()).count(), 5);
       },
     );
     await check(
@@ -401,7 +402,11 @@ async function main() {
           await page.locator(`[data-slot="${id}"]`).click();
         }
         assert.equal(await page.locator(".puzzle-piece.placed").count(), 4);
-        assert.ok(await page.locator(".puzzle-finished").isVisible());
+        assert.ok(
+          await page
+            .getByRole("button", { name: "Dieses Puzzle nochmal", exact: true })
+            .isVisible(),
+        );
       },
     );
     await check("Puzzle difficulty and replay stay playable", async () => {
@@ -485,8 +490,8 @@ async function main() {
           .click();
         assert.ok((await page.locator(".pcard").count()) > 2);
         await page
-          .getByRole("combobox", { name: "Detailgrad" })
-          .selectOption("easy");
+          .getByRole("button", { name: "Große Flächen", exact: true })
+          .click();
         assert.ok((await page.locator(".pcard").count()) > 0);
         await page.locator(".pcard").first().click();
         assert.ok(!(await page.locator("#pick").isVisible()));

@@ -1,6 +1,6 @@
 /* Every check in one command, with short output: `npm run check`.
    Runs the core tests, starts the local server if none is running, runs the
-   three browser suites and prints one summary line per suite. Only failures
+   four browser suites and prints one summary line per suite. Only failures
    print detail. On Windows without Playwright's own Chromium it uses Edge. */
 const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs"),
@@ -74,6 +74,7 @@ async function main() {
       ["browser", "tests/browser.cjs"],
       ["tablet", "tests/tablet.browser.cjs"],
       ["drawing", "tests/drawing.browser.cjs"],
+      ["rail", "tests/rail.browser.cjs"],
     ])
       results.push(run(label, [file], env));
   } finally {

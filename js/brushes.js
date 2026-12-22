@@ -23,7 +23,20 @@
       water:
         '<path d="M13 30h10l-5 15Z" fill="#8bb9ca"/><path d="M18 41s-5 5-1 7c5 0 1-7 1-7Z" fill="currentColor"/>',
     }[key];
-    if (!nib) return Icons(key === "spray" ? "spray" : key);
+    // Whole pictures: the can and the star carry the chosen colour like the pens.
+    const whole = {
+      spray:
+        '<path d="M14 14h12v6H14Z" fill="#bcc8bf"/><path d="M17 8h6v6h-6Z" fill="#425a50"/><rect x="11" y="19" width="18" height="28" rx="4" fill="currentColor"/><path d="M15 25v16" stroke="#fff" opacity=".5" stroke-width="2.5"/><g fill="currentColor"><circle cx="11" cy="9" r="1.8"/><circle cx="6" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="2" cy="9" r="1.2"/></g>',
+      star: '<path d="m18 5 4.5 9.5 10.5 1.2-7.8 7.1 2.1 10.2L18 28l-9.3 5 2.1-10.2L3 15.7l10.5-1.2Z" fill="currentColor"/><path d="m29 33 1.7 3.8 4.1.4-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4.1-.4ZM8 36l1.3 2.8 3 .3-2.2 2.1.6 3L8 42.7l-2.7 1.5.6-3-2.2-2.1 3-.3Z" fill="currentColor" opacity=".7"/>',
+      erase:
+        '<g transform="rotate(28 18 25)"><rect x="9" y="6" width="18" height="38" rx="4" fill="#6f9bd1"/><path d="M9 30h18v10a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4Z" fill="#f0a3b4"/><path d="M9 27h18v4H9Z" fill="#fff"/></g>',
+    }[key];
+    if (whole)
+      return (
+        '<svg class="pen-picture" viewBox="0 0 36 50" aria-hidden="true">' +
+        whole +
+        "</svg>"
+      );
     return (
       '<svg class="pen-picture" viewBox="0 0 36 50" aria-hidden="true"><rect x="12" y="3" width="12" height="28" rx="3" fill="currentColor"/><path d="M15 6v21" stroke="#fff" opacity=".5" stroke-width="2"/>' +
       nib +

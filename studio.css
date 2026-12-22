@@ -374,23 +374,6 @@ html {
   float: right;
   margin: 0 0 10px 20px;
 }
-.paper-pair {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  padding: 25px;
-}
-.paper-pair .icon {
-  width: 55px;
-  height: 55px;
-  color: #7c9b74;
-}
-.new-sheet p {
-  color: var(--muted);
-  line-height: 1.6;
-  max-width: 380px;
-}
 .tool-options {
   display: flex;
   flex-wrap: wrap;
@@ -584,24 +567,6 @@ body[data-mode] .bar {
     0 0 0 3px var(--paper),
     0 0 0 5px #879f75;
 }
-#pick {
-  background: var(--desk);
-  z-index: 60;
-  touch-action: pan-y;
-}
-#pickTop {
-  background: transparent;
-  border: 0;
-  padding: 20px 26px;
-  box-shadow: none;
-}
-#pickTop h2 {
-  font-size: 24px;
-  color: var(--ink);
-}
-#pickGrid {
-  padding: 5px 26px 35px;
-}
 .pcards {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 20px;
@@ -643,12 +608,6 @@ button.pcard {
   background: #6f8b60;
   border-color: #6f8b60;
 }
-#pickFilter {
-  padding: 0 26px 15px;
-}
-#pickClose {
-  min-width: 56px;
-}
 #msg {
   z-index: 35;
 }
@@ -659,31 +618,10 @@ body[data-mode] #stage {
 body[data-mode="trace"] #stage {
   inset: 0;
 }
-body[data-mode="find"] #quest {
-  top: 20px;
-  left: auto;
-  right: 24px;
-  transform: none;
-  max-width: 50vw;
-  background: #fffef9;
-}
-body[data-mode="find"] #questTxt {
-  font-size: 16px;
-}
-body[data-mode="find"] #questIcon {
-  width: 52px;
-  height: 52px;
-}
-body[data-mode="find"] .activity-title span {
-  display: none;
-}
 body[data-mode="pbn"] #art svg {
   height: 100%;
   width: 100%;
   max-height: calc(100dvh - 228px);
-}
-body[data-mode="water"] #cover {
-  touch-action: none;
 }
 body[data-mode] #done {
   top: 102px;
@@ -804,38 +742,9 @@ body[data-mode] #done {
     overflow: auto;
     padding: 5px 3px;
   }
-  body[data-mode="find"] #quest {
-    top: 14px;
-    right: 14px;
-    padding: 5px 10px 5px 5px;
-  }
-  body[data-mode="find"] #questTxt {
-    display: none;
-  }
-  body[data-mode="find"] .activity-title {
-    display: none;
-  }
   .pcards {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
-  }
-  #pickGrid {
-    padding: 6px 16px 30px;
-  }
-  #pickTop {
-    padding: 17px 16px;
-    gap: 8px;
-  }
-  #pickTop h2 {
-    font-size: 21px;
-  }
-  #pickTop a.pback {
-    padding: 0 12px;
-    font-size: 12px;
-  }
-  #pickFilter {
-    padding: 0 16px 12px;
-    gap: 7px;
   }
   .lvlchip {
     padding: 12px;

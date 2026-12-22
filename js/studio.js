@@ -72,32 +72,85 @@
     currentModal = dialog;
     return dialog;
   }
-  function confirmNew(action) {
+  // The question before a fresh start, as two pictures: carry on with this one
+  // (left) or take the fresh one (right). `now` and `fresh` are image URLs;
+  // without them the cards show drawn symbols.
+  function confirmNew(
+    action,
+    { now, fresh, label = "Neues Blatt", keep = "Weitermalen" } = {},
+  ) {
     const content = document.createElement("div");
     content.className = "new-sheet";
-    content.innerHTML =
-      '<div class="paper-pair">' +
-      Icons("gallery") +
-      Icons("arrow") +
-      Icons("new") +
-      "</div><p>Ein frisches Blatt? Dein letztes Bild kannst du mit dem Zurück-Pfeil wiederholen.</p>";
-    const row = document.createElement("div");
-    row.className = "dialog-actions";
-    const no = button("back", "Weitermalen", () => dialog.close(), "wide");
-    no.append(" Weitermalen");
-    const yes = button(
-      "new",
-      "Neues Blatt",
-      () => {
-        action();
-        dialog.close();
-      },
-      "wide primary",
+    const card = (text, picture, icon, run, cls) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-card " + cls;
+      b.setAttribute("aria-label", text);
+      const view = document.createElement("span");
+      view.className = "choice-view";
+      if (picture) {
+        const image = new Image();
+        image.src = picture;
+        image.alt = "";
+        image.draggable = false;
+        view.append(image);
+      } else if (!fresh && !now) view.innerHTML = Icons(icon);
+      const badge = document.createElement("span");
+      badge.className = "choice-badge";
+      badge.innerHTML = Icons(icon);
+      const name = document.createElement("small");
+      name.textContent = text;
+      b.append(view, badge, name);
+      b.addEventListener("click", run);
+      return b;
+    };
+    content.append(
+      card(keep, now, "crayons", () => dialog.close(), "keep"),
+      card(
+        label,
+        fresh,
+        "sheet",
+        () => {
+          dialog.close();
+          action();
+        },
+        "fresh",
+      ),
     );
-    yes.append(" Neues Blatt");
-    row.append(no, yes);
-    content.append(row);
-    const dialog = modal("Platz für eine neue Idee", content);
+    const dialog = modal(keep + " oder neu anfangen?", content);
+  }
+  // A saved picture visibly flies into the album button.
+  function fly(src) {
+    const to = document.querySelector(".rail [data-save]"),
+      from = document.querySelector("main");
+    if (!to || !from || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const a = from.getBoundingClientRect(),
+      b = to.getBoundingClientRect();
+    const image = new Image();
+    image.src = src;
+    image.alt = "";
+    image.className = "flying-picture";
+    image.style.width = a.width * 0.6 + "px";
+    image.style.left = a.left + a.width * 0.2 + "px";
+    image.style.top = a.top + a.height * 0.2 + "px";
+    image.onload = () => {
+      document.body.append(image);
+      const r = image.getBoundingClientRect();
+      const x = b.left + b.width / 2 - (r.left + r.width / 2),
+        y = b.top + b.height / 2 - (r.top + r.height / 2);
+      image.animate(
+        [
+          { transform: "none", opacity: 1 },
+          { transform: "scale(1.04)", opacity: 1, offset: 0.25 },
+          {
+            transform: `translate(${x}px,${y}px) scale(${b.width / r.width})`,
+            opacity: 0.85,
+          },
+        ],
+        { duration: 750, easing: "cubic-bezier(.5,0,.4,1)" },
+      ).onfinish = () => image.remove();
+    };
   }
   // `quiet` is for pictures the app hangs in the album by itself (see drafts).
   async function save(canvas, kind, data, quiet = false) {
@@ -113,14 +166,16 @@
       const id = crypto.randomUUID
         ? crypto.randomUUID()
         : Date.now() + "-" + Math.random().toString(36).slice(2);
+      const view = preview.toDataURL("image/webp", 0.85);
       await StudioStore.add({
         id,
         created: Date.now(),
         kind,
-        preview: preview.toDataURL("image/webp", 0.85),
+        preview: view,
         data,
       });
       if (quiet) return true;
+      fly(view);
       toast("Dein Bild ist in „Meine Bilder“");
       const b = document.querySelector("[data-save]");
       if (b) {
@@ -199,6 +254,10 @@
       adopt(state) {
         unsaved = !!state?.unsaved;
         rescue = !!keep && !!state?.rescue;
+      },
+      // Changed since it was last hung in the album.
+      get unsaved() {
+        return unsaved;
       },
       get revision() {
         return revision;
@@ -319,37 +378,82 @@
         navigator.serviceWorker.removeEventListener("message", onStatus);
     });
   }
+  // Activities with one fixed tool rail on the left (owner decision 2026-12-22):
+  // nothing to touch lies on the right or at the bottom, where the drawing hand
+  // rests. The value is the group on the home screen and gives the colours.
+  const rails = {
+    free: "paint",
+    water: "paint",
+    coloring: "paint",
+    stickers: "play",
+    puzzle: "play",
+    find: "play",
+  };
   function mount(key) {
     document.body.dataset.mode = key;
     document.documentElement.lang = "de";
     document.title = (titles[key]?.[0] || "Spielzimmer") + " · Ich will malen";
     document.getElementById("back")?.remove();
+    const rail = rails[key];
     const header = document.createElement("header");
     header.className = "activity-header";
     const home = document.createElement("a");
     home.className = "studio-button home-button";
     home.href = "index.html";
-    home.innerHTML = Icons("home");
+    home.innerHTML = Icons("house");
     home.setAttribute("aria-label", "Zum Spielzimmer");
-    header.append(home);
-    const title = document.createElement("div");
-    title.className = "activity-title";
-    title.innerHTML =
-      "<strong>" +
-      titles[key][0] +
-      "</strong><span>" +
-      titles[key][1] +
-      "</span>";
-    header.append(title);
     const actions = document.createElement("div");
     actions.className = "header-actions";
+    let nav = header;
+    if (rail) {
+      document.body.classList.add("rail-app", "group-" + rail);
+      header.classList.add("rail");
+      const title = document.createElement("h1");
+      title.className = "unseen";
+      title.textContent = titles[key][0];
+      nav = document.createElement("div");
+      nav.className = "rail-nav";
+      nav.append(home);
+      header.append(title, nav, ...document.querySelectorAll("[data-rail]"));
+    } else {
+      const title = document.createElement("div");
+      title.className = "activity-title";
+      title.innerHTML =
+        "<strong>" +
+        titles[key][0] +
+        "</strong><span>" +
+        titles[key][1] +
+        "</span>";
+      header.append(home, title);
+    }
     header.append(actions);
     document.body.prepend(header);
     document.querySelectorAll(".btn").forEach((b) => {
       b.setAttribute("role", "button");
       if (b.tagName !== "BUTTON") b.tabIndex = 0;
     });
-    return { header, actions };
+    return { header, nav, actions };
+  }
+  // The heel of the hand touches the screen while the S Pen draws or hovers.
+  // Such touches (or very wide ones) are not meant and must do nothing.
+  let penSeen = -Infinity;
+  ["pointerdown", "pointermove", "pointerup"].forEach((type) =>
+    addEventListener(
+      type,
+      (e) => {
+        if (e.pointerType === "pen") penSeen = performance.now();
+      },
+      { capture: true, passive: true },
+    ),
+  );
+  const stray = (e) =>
+    e.pointerType === "touch" &&
+    (e.width > 80 || e.height > 80 || performance.now() - penSeen < 700);
+  // "Next picture" shows the picture that comes next.
+  function showNext(button, file) {
+    if (!file) return;
+    button.classList.add("next-picture");
+    button.innerHTML = `<img src="${file}" alt="" draggable="false" />${Icons("arrow")}`;
   }
   // Keyboard parity for the remaining legacy controls.
   document.addEventListener("keydown", (e) => {
@@ -366,6 +470,8 @@
     toast,
     modal,
     confirmNew,
+    stray,
+    showNext,
     save,
     drafts,
     keepImage,

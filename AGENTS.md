@@ -27,6 +27,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 4. No ads, accounts, analytics or external runtime dependencies. Works offline after the first load.
 5. Silent until the owner decides otherwise.
 6. Malatelier: pen type, colour and size stay permanently visible; the canvas keeps about 80% of the screen or more; a direct fullscreen button; finger zoom and pan that never leave a mark; fine pens. Do not hide tools in a toolbox.
+   Every activity keeps its controls in one fixed rail on the left (`rail.css`): nothing to touch at the bottom or on the right, where the hand rests, except on phones.
 7. Never delete saved artwork or old album data. Retired pictures leave the pickers but their files stay (drafts refer to pictures by file name). Rotation, zoom and fullscreen never change a drawing.
 8. Parent settings sit behind a three-second hold. `js/tablet.js` owns fullscreen, installation and that gate.
 9. Content: generic toy bricks only (no LEGO or Duplo name, logo or lettering), no known characters, no text in pictures, nothing scary.
@@ -50,7 +51,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 | `water.html`, `coloring.html`, `pixel.html`, `pbn.html` with `js/<name>.js`, `js/flood-fill.js`, `painting.css` | Zauberwasser, Bunte Bilder, Kästchenkunst, Farbenfreunde | |
 | `stickers.html`, `puzzle.html`, `find.html` with `js/<name>.js`, `js/drag.js`, `play.css` | Klebewelten, Bilderpuzzle, Suchspaß | |
 | `trace.html` (27 KB, engine inline), `js/legacy-chrome.js`, `discovery.css` | Zauberspuren | Search in it; do not read it whole |
-| `js/studio.js`, `js/icons.js`, `studio.css` (26 KB), `styles.css` | Shared buttons, dialogs, icons and styling | Search for the selector you need |
+| `js/studio.js`, `js/icons.js`, `rail.css`, `studio.css` (26 KB), `styles.css` | Shared buttons, tool rail, dialogs, icons and styling | Search for the selector you need |
 | `js/storage.js` | IndexedDB drafts and album (`Studio.drafts` in `js/studio.js` writes drafts) | |
 | `js/art.js` | Hand-coded SVG figures and backgrounds (being replaced) | |
 | `gallery.js`, `templates/manifest.json`, `templates/` | Picture picker and picture library | |
@@ -61,7 +62,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 ## Commands
 
 ```sh
-npm run check          # everything: core tests, starts the server, three browser suites; prints one summary line each
+npm run check          # everything: core tests, starts the server, four browser suites; prints one summary line each
 npm start              # local server on http://127.0.0.1:8000
 npm test               # core tests only (no browser)
 npm run versions       # rewrite templates/versions.json after pictures changed

@@ -5,7 +5,7 @@
    behind). A world can share another world's set of figures and props by
    naming that set in its "theme". Without a theme it uses its own file ID. */
 (async function () {
-  const { actions } = Studio.mount("find");
+  const { nav, actions } = Studio.mount("find");
   const board = document.getElementById("find-world"),
     strip = document.getElementById("find-progress"),
     finished = document.getElementById("find-finished");
@@ -45,7 +45,7 @@
     return;
   }
   let state = null;
-  const hint = Studio.button("search", "Zeig mir einen kleinen Hinweis", () => {
+  const hint = Studio.button("lens", "Zeig mir einen kleinen Hinweis", () => {
     const hide = board.querySelector(
       ".seek-hide:has(.seek-friend:not(.found))",
     );
@@ -54,11 +54,11 @@
     void hide.offsetWidth;
     hide.classList.add("seek-hint");
   });
-  actions.append(
-    hint,
-    Studio.button("rotate", "Eine neue Suchrunde", () => newRound()),
-    Studio.button("gallery", "Eine andere Welt", chooseWorld),
+  const again = Studio.button("rotate", "Eine neue Suchrunde", () =>
+    newRound(),
   );
+  nav.append(Studio.button("photos", "Eine andere Welt", chooseWorld));
+  actions.append(hint, again);
   const shuffle = Studio.shuffle;
   function persist() {
     StudioStore.draft("find", state).catch(() => {});
@@ -132,6 +132,10 @@
         box.append(prop);
         board.append(box);
       });
+    // "Hide again": a friend from this world behind one of its hiding things.
+    const sample = state.hides.find((hide) => hide.figure);
+    if (sample)
+      again.innerHTML = `<span class="hide-again"><img src="${sample.figure}" alt="" draggable="false" /><img src="${sample.prop}" alt="" draggable="false" /></span>`;
     strip.innerHTML = "";
     state.hides
       .filter((hide) => hide.figure)

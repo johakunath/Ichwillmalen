@@ -3,31 +3,58 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
 }
-#color-stage,
-#water-stage {
-  position: fixed;
-  inset: 110px 42px 135px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Bunte Bilder: twelve colours, two by two. On an upright tablet one below the
+   other, so the picture keeps its width. */
+body[data-mode="coloring"] {
+  --cols: 2;
+}
+.rail #color-paints .paint-pot {
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.rail #color-paints .paint-pot span {
+  width: 88%;
+  height: 88%;
+  transform: none;
+  border: 2px solid #3d4a4426;
+  border-radius: 50%;
+  outline: none;
+}
+.rail #color-paints .paint-pot.on {
+  background: #fff;
+  box-shadow:
+    0 0 0 4px var(--rail-ink),
+    0 4px 10px 2px #3a2a1a33;
+}
+.rail #color-paints .paint-pot.on::after {
+  display: none;
+}
+@media (orientation: portrait) and (min-width: 651px) {
+  body[data-mode="coloring"] {
+    --cols: 1;
+    --b: clamp(38px, calc((100dvh - 170px) / 18), 64px);
+  }
+}
+@media (max-width: 650px) {
+  .rail #color-paints {
+    display: grid;
+    grid-template-columns: repeat(6, var(--b));
+  }
 }
 #art {
   display: block;
   background: #fff;
   border-radius: 20px;
-  box-shadow:
-    0 0 0 1px #dfe2d5,
-    0 8px 28px #46563b0d;
+  box-shadow: 0 4px 0 #f2bfa680;
   touch-action: none;
   cursor: pointer;
 }
 #water-paper {
   position: relative;
-  border-radius: 23px;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow:
-    0 0 0 1px #d1ddd3,
-    0 8px 28px #46563b0d;
+  box-shadow: 0 4px 0 #f2bfa680;
 }
 #water-paper canvas {
   position: absolute;
@@ -37,167 +64,28 @@ body {
   touch-action: none;
 }
 #water-hint svg {
-  color: #567d71;
-  opacity: 0.4;
-  width: 85px;
-  height: 85px;
-  filter: drop-shadow(0 3px 0 #ffffff99);
+  width: 130px;
+  height: 130px;
+  opacity: 0.75;
+  filter: drop-shadow(0 4px 0 #ffffff99);
 }
-#water-progress {
-  display: flex;
-  gap: 9px;
-  padding: 0 9px;
+.rail .sponge-1 > .icon.picture {
+  width: 40%;
+  height: 40%;
 }
-#water-progress span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #d6e0d4;
+.rail .sponge-2 > .icon.picture {
+  width: 60%;
+  height: 60%;
 }
-#water-progress span.complete {
-  background: #71a395;
-}
-.library-theme {
-  height: 58px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #fffef8;
-  border: 1px solid #e0e4d6;
-  border-radius: 16px;
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 700;
-}
-.library-theme > svg {
-  width: 35px;
-  height: 35px;
-}
-.library-theme > .icon {
-  width: 24px;
-  height: 24px;
-  margin: 0 5px;
-}
-.library-theme.on {
-  background: #e0e9d6;
-  border-color: #adc09a;
-}
-.library-level {
-  height: 55px;
-  align-self: center;
-  background: #fffef8;
-  border: 1px solid #e0e4d6;
-  border-radius: 16px;
-  padding: 0 15px;
-  color: #718269;
-  font-family: inherit;
-  font-size: 12px;
-  margin-left: auto;
+.rail .sponge-3 > .icon.picture {
+  width: 88%;
+  height: 88%;
 }
 .pthumb.failed::before {
   content: "↻";
   opacity: 0.5;
 }
-#color-paints {
-  gap: 2px;
-}
-.color-dock .paint-pot {
-  width: 44px;
-  min-width: 44px;
-}
-@media (max-width: 900px) {
-  .color-dock {
-    width: calc(100vw - 50px);
-  }
-  .color-dock .paint-pot {
-    min-width: 40px;
-    width: 40px;
-  }
-  .color-dock .paint-pot span {
-    width: 31px;
-    height: 31px;
-  }
-  #color-paints {
-    overflow: auto;
-    padding: 6px;
-    scrollbar-width: thin;
-  }
-}
-@media (max-width: 650px) {
-  #color-stage,
-  #water-stage {
-    inset: 96px 18px 162px;
-  }
-  .color-dock {
-    display: flex;
-    flex-wrap: nowrap;
-    width: calc(100vw - 24px);
-    gap: 4px;
-  }
-  .color-dock #color-paints {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 3px;
-    flex: 1;
-    overflow: visible;
-    padding: 0;
-  }
-  .color-dock .paint-pot {
-    min-width: 35px;
-    width: 100%;
-    height: 45px;
-  }
-  .color-dock .paint-pot span {
-    width: 28px;
-    height: 28px;
-  }
-  .color-dock .paint-pot.on span {
-    outline-offset: 2px;
-  }
-  .color-dock .paint-pot.on:after {
-    bottom: 0;
-  }
-  .color-dock > .dock-divider {
-    display: none;
-  }
-  .color-dock .studio-button {
-    min-width: 44px;
-  }
-  .library-theme {
-    height: 52px;
-    padding: 5px 9px;
-    gap: 4px;
-    font-size: 11px;
-  }
-  .library-theme > svg {
-    width: 30px;
-    height: 30px;
-  }
-  .library-level {
-    margin-left: 0;
-    width: 100%;
-    height: 48px;
-  }
-  .library-theme span {
-    display: none;
-  }
-  .library-theme {
-    min-width: 51px;
-    justify-content: center;
-  }
-  #water-tools {
-    gap: 8px;
-  }
-  .tool-dock #water-tools .studio-button {
-    min-width: 49px;
-  }
-}
-@media (max-height: 560px) and (min-width: 651px) {
-  #color-stage,
-  #water-stage {
-    inset: 82px 30px 100px;
-  }
-}
+/* Kästchenkunst (hidden on the home screen) still has its tools below. */
 #pixel-stage {
   position: fixed;
   inset: 110px 40px 137px;

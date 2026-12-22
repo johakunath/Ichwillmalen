@@ -1,6 +1,6 @@
 /* Fixed-resolution paper: rotation changes the camera, never the child's artwork. */
 (async function () {
-  const { actions } = Studio.mount("free");
+  const { nav, actions } = Studio.mount("free");
   const canvas = document.getElementById("paper"),
     ctx = canvas.getContext("2d", { alpha: false });
   const stage = document.getElementById("drawing-stage"),
@@ -8,7 +8,13 @@
   const WIDTH = 1600,
     HEIGHT = 1100,
     PAPER = "#FFFEF9",
-    HISTORY_LIMIT = 8;
+    HISTORY_LIMIT = 8,
+    // An empty sheet for the question before a new page.
+    BLANK =
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 11"><rect width="16" height="11" fill="${PAPER}"/></svg>`,
+      );
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
   ctx.fillStyle = PAPER;
@@ -39,7 +45,7 @@
     restoreHistory(undoStack, redoStack),
   );
   const save = Studio.button(
-    "save",
+    "album",
     "Bild in Meine Bilder speichern",
     async () => {
       const at = draft.revision;
@@ -48,15 +54,34 @@
     },
   );
   save.dataset.save = "";
-  const newPage = Studio.button("new", "Neues Blatt", () =>
-    Studio.confirmNew(() => {
-      remember();
-      ctx.fillStyle = PAPER;
-      ctx.fillRect(0, 0, WIDTH, HEIGHT);
-      hasArt = false;
-      resetCamera();
-      changed();
-    }),
+  const newPage = Studio.button("sheet", "Neues Blatt", () =>
+    Studio.confirmNew(
+      async () => {
+        // A drawing that is not in the album yet is hung there first, so a
+        // fresh sheet never costs a picture (undo works as well).
+        if (hasArt && draft.unsaved) {
+          const at = draft.revision;
+          if (
+            await Studio.save(
+              canvas,
+              "free",
+              { image: canvas.toDataURL() },
+              true,
+            )
+          )
+            draft.saved(at);
+        }
+        // A stroke begun while the picture was being hung belongs to nothing.
+        cancelStroke();
+        remember();
+        ctx.fillStyle = PAPER;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        hasArt = false;
+        resetCamera();
+        changed();
+      },
+      { now: canvas.toDataURL(), fresh: BLANK },
+    ),
   );
   const redo = Studio.button("redo", "Strich wiederholen", () =>
     restoreHistory(redoStack, undoStack),
@@ -98,35 +123,31 @@
     { once: true },
   );
   updateFullscreen();
-  const zoomOut = Studio.button("minus", "Verkleinern", () =>
+  const zoomOut = Studio.button("zoomout", "Verkleinern", () =>
     zoomAt(zoom / 1.25),
   );
-  const zoomIn = Studio.button("plus", "Vergrößern", () => zoomAt(zoom * 1.25));
-  const fit = Studio.button("gallery", "Ganzes Blatt zeigen", () => {
+  const zoomIn = Studio.button("zoomin", "Vergrößern", () =>
+    zoomAt(zoom * 1.25),
+  );
+  const fit = Studio.button("fit", "Ganzes Blatt zeigen", () => {
     zoom = minZoom;
     pan = { x: 0, y: 0 };
     applyCamera();
   });
-  const handBtn = Studio.button("hand", "Blatt verschieben", () => {
+  const handBtn = Studio.button("grab", "Blatt verschieben", () => {
     hand = !hand;
     handBtn.classList.toggle("on", hand);
     handBtn.setAttribute("aria-pressed", String(hand));
     stage.classList.toggle("hand-mode", hand);
   });
-  const view = document.createElement("div");
-  view.className = "drawing-view-controls";
-  view.append(handBtn, zoomOut, fit, zoomIn);
+  nav.append(newPage, save, undo, redo, handBtn);
+  document.getElementById("draw-view").append(zoomOut, fit, zoomIn);
   actions.append(
-    undo,
-    redo,
-    save,
-    newPage,
     Studio.button("download", "Bild herunterladen", () =>
       Studio.download(canvas),
     ),
     full,
   );
-  document.querySelector(".activity-header").insertBefore(view, actions);
   const ink = document.createElement("canvas");
   ink.width = WIDTH;
   ink.height = HEIGHT;
@@ -172,8 +193,13 @@
     changed();
     updateUndo();
   }
-  function changed() {
+  // An empty sheet shows the pen hint and needs no fresh sheet.
+  function showEmpty() {
     hint.classList.toggle("hidden", hasArt);
+    newPage.disabled = !hasArt;
+  }
+  function changed() {
+    showEmpty();
     persist();
   }
   function persist() {
@@ -251,7 +277,13 @@
           : 0.5,
     };
   }
-  const colors = document.getElementById("draw-colors");
+  const tools = document.querySelector(".drawing-tools"),
+    colors = document.getElementById("draw-colors");
+  // Pens, stars and size dots carry the colour they will draw with.
+  function showInk() {
+    tools.style.setProperty("--ink-color", color);
+    tools.classList.toggle("rainbow-ink", rainbow);
+  }
   THEME.palette.forEach((value, i) => {
     const b = Studio.button(
       "",
@@ -274,6 +306,7 @@
       b.classList.toggle("on", b.dataset.color === color);
       b.setAttribute("aria-pressed", String(b.dataset.color === color));
     });
+    showInk();
   }
   const brushes = document.getElementById("draw-brushes");
   Brushes.tools.forEach(([key, label]) => {
@@ -301,21 +334,22 @@
     });
     b.dataset.size = n;
     b.innerHTML =
-      '<span class="brush-dot" style="width:' +
-      Math.max(2, n) +
-      "px;height:" +
-      Math.max(2, n) +
+      '<span class="brush-dot" style="--dot:' +
+      { 1: 5, 3: 9, 6: 14, 12: 21, 24: 30 }[n] +
       'px"></span>';
     b.classList.toggle("on", n === size);
     b.setAttribute("aria-pressed", String(n === size));
     sizes.append(b);
   });
-  const rainbowBtn = Studio.button("rainbow", "Regenbogenfarben", () => {
+  const rainbowBtn = Studio.button("arc", "Regenbogenfarben", () => {
     rainbow = !rainbow;
+    // The eraser has no colours: rainbow continues with a pen, as a colour does.
+    if (rainbow && brush === "erase") chooseBrush("pencil");
     rainbowBtn.classList.toggle("on", rainbow);
     rainbowBtn.setAttribute("aria-pressed", String(rainbow));
+    showInk();
   });
-  const mirrorBtn = Studio.button("mirror", "Spiegelmalen", () => {
+  const mirrorBtn = Studio.button("butterfly", "Spiegelmalen", () => {
     mirror = !mirror;
     mirrorBtn.classList.toggle("on", mirror);
     mirrorBtn.setAttribute("aria-pressed", String(mirror));
@@ -365,7 +399,7 @@
     ctx.drawImage(stroke.base, 0, 0);
     release(stroke.base);
     hasArt = stroke.hadArt;
-    hint.classList.toggle("hidden", hasArt);
+    showEmpty();
     active = null;
     stroke = null;
     updateUndo();
@@ -490,6 +524,7 @@
       mirror = transfer.mirror;
       rainbowBtn.classList.toggle("on", rainbow);
       rainbowBtn.setAttribute("aria-pressed", String(rainbow));
+      showInk();
       mirrorBtn.classList.toggle("on", mirror);
       mirrorBtn.setAttribute("aria-pressed", String(mirror));
       zoom = transfer.zoom;
@@ -502,9 +537,10 @@
       await im.decode();
       ctx.drawImage(im, 0, 0, WIDTH, HEIGHT);
       hasArt = saved.hasArt !== false;
-      hint.classList.toggle("hidden", hasArt);
+      showEmpty();
     }
   } catch (_) {}
+  showEmpty();
   ready = true;
   canvas.dataset.ready = "true";
   if (window === window.top)
