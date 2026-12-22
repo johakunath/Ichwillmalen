@@ -63,7 +63,7 @@ async function main() {
           assert.ok(layout.area >= 0.8);
           assert.equal(layout.scroll, false);
           assert.equal(layout.clipped, 0);
-          assert.equal(await page.locator("#draw-brushes button").count(), 9);
+          assert.equal(await page.locator("#draw-brushes button").count(), 15);
           assert.equal(await page.locator("#draw-colors button").count(), 12);
           assert.equal(await page.locator("#draw-sizes button").count(), 5);
           await page.screenshot({
@@ -170,7 +170,7 @@ async function main() {
             light: draw("brush", 12, 0.15),
             heavy: draw("brush", 12, 0.9),
             tools: Brushes.tools
-              .filter(([k]) => k !== "erase")
+              .filter(([k]) => k !== "erase" && k !== "wand")
               .map(([k]) => draw(k, 12, 0.5).pixels),
           };
         });
@@ -181,7 +181,7 @@ async function main() {
           stats.heavy.colorError <= 3,
           "Soft brush edges must not turn black",
         );
-        assert.equal(new Set(stats.tools).size, 8);
+        assert.equal(new Set(stats.tools).size, 13);
       },
     );
     await check(
@@ -339,6 +339,9 @@ async function main() {
         await page
           .getByRole("button", { name: "Pinselgröße 3", exact: true })
           .click();
+        await page
+          .getByRole("button", { name: "Kaleidoskop", exact: true })
+          .click();
         const before = await pixels(page);
         await page.mouse.move(400, 430);
         await page.mouse.down();
@@ -371,6 +374,12 @@ async function main() {
           "true",
         );
         assert.equal(
+          await frame
+            .getByRole("button", { name: "Kaleidoskop", exact: true })
+            .getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.equal(
           await frame.locator('[data-size="3"]').getAttribute("aria-pressed"),
           "true",
         );
@@ -385,6 +394,175 @@ async function main() {
         assert.equal(await pixels(frame), before);
       },
     );
+    // The magic pens on a sheet of their own.
+    const magic = await context.newPage();
+    magic.on("pageerror", (e) => errors.push(e.message));
+    await magic.goto(base + "/free.html");
+    await paper(magic).waitFor();
+    const press = (name) =>
+      magic.getByRole("button", { name, exact: true }).click();
+    const line = async (x1, y1, x2, y2) => {
+      await magic.mouse.move(x1, y1);
+      await magic.mouse.down();
+      await magic.mouse.move(x2, y2, { steps: 12 });
+      await magic.mouse.up();
+    };
+    // Colours of the sheet at places given as screen positions.
+    const colours = (...places) =>
+      paper(magic).evaluate((canvas, places) => {
+        const r = canvas.getBoundingClientRect(),
+          c = canvas.getContext("2d");
+        return places.map(([x, y]) =>
+          [
+            ...c.getImageData(
+              Math.round(((x - r.left) / r.width) * canvas.width),
+              Math.round(((y - r.top) / r.height) * canvas.height),
+              1,
+              1,
+            ).data,
+          ].join(),
+        );
+      }, places);
+    const undoButton = magic.getByRole("button", {
+      name: "Letzten Strich zurücknehmen",
+      exact: true,
+    });
+    const fresh = async () => {
+      while (await undoButton.isEnabled()) await undoButton.click();
+    };
+    const [empty] = await colours([600, 300]);
+    await check(
+      "The wand turns painted colours into others and leaves the paper alone",
+      async () => {
+        await press("Zauberstift");
+        await line(400, 300, 900, 300);
+        assert.ok(
+          await undoButton.isDisabled(),
+          "A wand without colour under it leaves no step to take back",
+        );
+        await press("Rot");
+        assert.equal(
+          await magic
+            .locator('[data-brush="pencil"]')
+            .getAttribute("aria-pressed"),
+          "true",
+          "A colour returns to the last pen",
+        );
+        await press("Fineliner");
+        await press("Pinselgröße 24");
+        await line(400, 300, 900, 300);
+        const [red] = await colours([800, 300]);
+        await press("Zauberstift");
+        await line(600, 200, 600, 400);
+        const [changed, kept, blank] = await colours(
+          [600, 300],
+          [800, 300],
+          [600, 220],
+        );
+        const [r, g] = changed.split(",").map(Number);
+        assert.ok(g > r + 60, "Red becomes green, not " + changed);
+        assert.equal(kept, red);
+        assert.equal(blank, empty);
+        await undoButton.click();
+        assert.deepEqual(await colours([600, 300]), [red]);
+        await fresh();
+      },
+    );
+    await check(
+      "Kaleidoscope repeats a line six times and excludes the mirror",
+      async () => {
+        const pressed = (name) =>
+          magic
+            .getByRole("button", { name, exact: true })
+            .getAttribute("aria-pressed");
+        await press("Spiegelmalen");
+        await press("Kaleidoskop");
+        assert.equal(await pressed("Spiegelmalen"), "false");
+        assert.equal(await pressed("Kaleidoskop"), "true");
+        for (const pen of ["Fineliner", "Zauberstift", "Bausteine"]) {
+          await press("Fineliner");
+          await press("Blau");
+          const box = await paper(magic).boundingBox(),
+            cx = box.x + box.width / 2,
+            cy = box.y + box.height / 2,
+            around = (radius) =>
+              Array.from({ length: 6 }, (_, i) => [
+                cx + Math.sin((i * Math.PI) / 3) * radius,
+                cy - Math.cos((i * Math.PI) / 3) * radius,
+              ]);
+          if (pen === "Zauberstift") {
+            await line(cx, cy - 120, cx, cy - 260);
+            await press(pen);
+          } else await press(pen);
+          const before = await colours(...around(190));
+          await line(cx, cy - 170, cx, cy - 210);
+          const after = await colours(...around(190));
+          after.forEach((colour, i) =>
+            assert.notEqual(colour, before[i], `${pen}, turn ${i}`),
+          );
+          await fresh();
+        }
+        await press("Kaleidoskop");
+      },
+    );
+    await check(
+      "Glitter and neon keep their light; a flat pencil shades wide",
+      async () => {
+        const marks = await magic.evaluate(() => {
+          const draw = (brush, f) => {
+            const c = document.createElement("canvas");
+            c.width = 300;
+            c.height = 150;
+            const ctx = c.getContext("2d");
+            const options = {
+              brush,
+              size: 12,
+              color: "#DD685E",
+              width: 300,
+              paper: "#fff",
+            };
+            Brushes.render(
+              ctx,
+              { x: 20, y: 75, p: 0.5, f },
+              { x: 280, y: 75, p: 0.5, f },
+              options,
+              { remaining: 0, hue: 0 },
+            );
+            const d = ctx.getImageData(0, 0, 300, 150).data;
+            let light = 0,
+              wide = 0;
+            for (let i = 0; i < d.length; i += 4)
+              if (d[i + 3] > 200 && Math.min(d[i], d[i + 1], d[i + 2]) > 215)
+                light++;
+            for (let y = 0; y < 150; y++)
+              if (d[(y * 300 + 150) * 4 + 3] > 10) wide++;
+            return { light, wide };
+          };
+          return {
+            glitter: draw("glitter", 0),
+            neon: draw("neon", 0),
+            upright: draw("pencil", 0),
+            flat: draw("pencil", 1),
+          };
+        });
+        assert.ok(marks.glitter.light > 150, "sparkle");
+        assert.ok(marks.neon.light > 1000, "a white core");
+        assert.ok(marks.flat.wide > marks.upright.wide * 2.5, "tilt");
+      },
+    );
+    await check("Fullscreen remembers the pen behind the eraser", async () => {
+      await press("Leuchtstift");
+      await press("Radierer");
+      await press("Vollbild");
+      const frame = magic.frameLocator("#tablet-play-frame");
+      await paper(frame).waitFor();
+      const pressed = (key) =>
+        frame.locator(`[data-brush="${key}"]`).getAttribute("aria-pressed");
+      assert.equal(await pressed("erase"), "true");
+      await frame.getByRole("button", { name: "Rot", exact: true }).click();
+      assert.equal(await pressed("neon"), "true");
+    });
+    await magic.close();
     assert.deepEqual(errors, []);
     fs.writeFileSync(
       "test-results/drawing-results.json",

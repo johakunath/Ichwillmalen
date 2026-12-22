@@ -2,6 +2,15 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Phase 2: magic pens on 2026-12-22
+
+- Malatelier has fifteen pens. New in `js/magic-pens.js`: glitter, neon, dino footprints, tyre tracks, toy bricks and the wand; `js/brushes.js` calls them. The rail got one more row; colours now sit four in a row.
+- **Wand:** has no colour. It reads the sheet once at the start of a stroke (`wandSource`) and swaps colours only where something is painted. A wand that met no colour leaves no undo step. The little lights that follow it are page elements, never part of the picture.
+- **Eraser and wand have no colours** (`colorless`): choosing a colour or the rainbow returns to the last real pen, not always to the pencil.
+- **Kaleidoscope** draws the stroke once and copies the ink layer twelve times (six turns, each mirrored), only the part the stroke has reached. It and the mirror switch each other off.
+- **Tilt:** pencil and crayon shade wide when the pen lies flat (from 48 to 65 degrees; a guess until PENS-01).
+- Cache `studio-v19`.
+
 ## Phase 1b: one tool rail on the left on 2026-12-22
 
 - The owner saw three mockups and decided differently: **every control sits in one fixed rail on the left**, because the drawing hand rests at the bottom and on the right. No function may be lost. This holds for all six visible activities, Malatelier included, and for the picture picker.
@@ -12,7 +21,8 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - **Resting hand:** `Studio.stray` ignores very wide touches (over 80 px) and touches within 0.7 s of the pen in Zauberwasser, Bunte Bilder, Klebewelten and Bilderpuzzle. The two numbers are guesses until RAIL-01 is done. Malatelier keeps its own pen and finger rules.
 - Fixed on the way: placed puzzle pieces were shown at 35% opacity (disabled buttons), so a finished puzzle never appeared in full colour.
 - The grey progress dots in Zauberwasser and Bilderpuzzle are gone (they looked like a score).
-- Cache `studio-v17`. New suite `tests/rail.browser.cjs`.
+- A finished puzzle grows into the room of the empty tray; "once more" is a button in the rail (review of PR 25).
+- New suite `tests/rail.browser.cjs`.
 
 ## Phase 1a: home screen on 2026-12-01
 
@@ -54,8 +64,8 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Next
 
-1. Device check RAIL-01 and the pen feel (TAB-03) on the tablet, before new pens are added.
-2. Phase 2 (magic pens): the rail has a free place beside rainbow and mirror. Then phase 3 (pen activities), mockups first.
+1. Device checks RAIL-01, TAB-03 and PENS-01 on the tablet.
+2. Phase 3 (pen activities).
 3. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
 
 ## Things that are easy to get wrong
@@ -68,4 +78,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (phase 1b): `npm run check`, 61 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-22 (phase 2): 65 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
