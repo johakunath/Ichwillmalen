@@ -59,6 +59,12 @@ async function main() {
       };
     });
     await page.goto(`${base}/${name}.html`);
+    // A canvas is 300 wide until its picture has arrived.
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll("#art, #cover")].every(
+        (canvas) => canvas.width !== 300,
+      ),
+    );
     await page.waitForTimeout(700);
     return page;
   }
@@ -234,6 +240,36 @@ async function main() {
         }),
       );
     }),
+    check("A screen left behind in fullscreen falls silent", async () => {
+      const page = await visit("roads");
+      await page.getByRole("button", { name: "Vollbild" }).click();
+      await page.waitForFunction(() => !!document.fullscreenElement);
+      const [from, to] = await page.evaluate(() =>
+        ["road-end", "road-goal"].map((id) => {
+          const s = document.getElementById(id).style;
+          return [parseFloat(s.left) / 100, parseFloat(s.top) / 100];
+        }),
+      );
+      await drag(page, "#road-world", from, to);
+      await wait(page, "drive");
+      await page.getByRole("link", { name: "Zum Spielzimmer" }).click();
+      await page.waitForSelector("#tablet-play-frame");
+      await page.waitForTimeout(400);
+      const { most, driving } = await page.evaluate(async () => {
+        const wave = new Float32Array(2048),
+          before = heard.length;
+        let most = 0;
+        for (let i = 0; i < 30; i++) {
+          await new Promise((done) => setTimeout(done, 14));
+          ear.getFloatTimeDomainData(wave);
+          for (const v of wave) most = Math.max(most, Math.abs(v));
+        }
+        return { most, driving: heard.length > before };
+      });
+      assert.ok(driving, "The car should still be on its way for this check");
+      assert.ok(most < 0.004, `The car hums behind the home screen (${most})`);
+      await page.context().close();
+    }),
     check("Parents switch the sounds off, and it stays that way", async () => {
       const page = await visit("index");
       const press = async () => {
@@ -244,12 +280,26 @@ async function main() {
         await page.waitForTimeout(3150);
         await page.mouse.up();
       };
+      // Another screen is open already and has made a sound.
+      const open = await visit("coloring", page.context());
+      await open.locator("#art").click({ position: { x: 12, y: 12 } });
+      await open.waitForFunction(() => window.ear?.context.state === "running");
+      await page.bringToFront();
       await press();
       const button = page.getByRole("button", { name: "Geräusche" });
       assert.equal(await button.getAttribute("aria-pressed"), "true");
       await button.click();
       assert.equal(await button.getAttribute("aria-pressed"), "false");
+      await open
+        .waitForFunction(() => ear.context.state === "suspended", null, {
+          timeout: 3000,
+        })
+        .catch(() => assert.fail("An open screen must fall silent as well"));
+      assert.equal(await open.evaluate(() => Sound.on), false);
+      await open.close();
       const other = await visit("coloring", page.context());
+      // The draft is red there already, and red on red changes nothing.
+      await other.getByRole("button", { name: "Blau", exact: true }).click();
       await other.locator("#art").click({ position: { x: 12, y: 12 } });
       await wait(other, "drop");
       await other.waitForTimeout(300);

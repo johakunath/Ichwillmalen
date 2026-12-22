@@ -8,9 +8,12 @@
 (function () {
   const KEY = "studio-sound";
   let on = true;
-  try {
-    on = localStorage.getItem(KEY) !== "off";
-  } catch (_) {}
+  function read() {
+    try {
+      on = localStorage.getItem(KEY) !== "off";
+    } catch (_) {}
+  }
+  read();
   let ctx, out, hiss, idle;
   // Notes that sound well together in any order.
   const NOTES = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];
@@ -32,7 +35,9 @@
   // The browser allows sound only after the first touch. What was asked for
   // before that is dropped, not played late.
   function ready(run) {
-    if (!on) return;
+    // In fullscreen the screen the child has left stays alive behind the frame
+    // (js/tablet.js), perhaps with a car still driving. It is not heard.
+    if (!on || document.getElementById("tablet-play-frame")) return;
     try {
       if (!ctx) open();
       clearTimeout(idle);
@@ -273,9 +278,18 @@
       capture: true,
       passive: true,
     });
+  const hush = () => ctx?.suspend().catch(() => {});
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) ctx?.suspend().catch(() => {});
+    if (document.hidden) hush();
   });
+  // The switch was used on another screen that is open at the same time, or
+  // while this one waited in the browser's history.
+  for (const type of ["storage", "pageshow"])
+    addEventListener(type, (e) => {
+      if (type === "storage" && e.key !== KEY && e.key !== null) return;
+      read();
+      if (!on) hush();
+    });
 
   window.Sound = {
     play,
@@ -292,7 +306,7 @@
         localStorage.setItem(KEY, on ? "on" : "off");
       } catch (_) {}
       if (on) play("done");
-      else ctx?.suspend().catch(() => {});
+      else hush();
     },
   };
 })();

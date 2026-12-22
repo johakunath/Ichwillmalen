@@ -5,7 +5,7 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 ## Sounds and strong colours on 2026-12-22
 
 - The owner said yes to both open questions.
-- **Sounds:** `js/sound.js` makes everything with Web Audio. `Sound.play(name)` is one short sound, `Sound.rub(name, way)` and `Sound.drive(speed)` sound while something moves and fade by themselves. Buttons tick through one listener; `data-sound` on a button names another sound. Restored pictures and finished puzzles stay silent when they open. On by default, the switch "Geräusche" is in the parent panel (`localStorage`, `studio-sound`).
+- **Sounds:** `js/sound.js` makes everything with Web Audio. `Sound.play(name)` is one short sound, `Sound.rub(name, way)` and `Sound.drive(speed)` sound while something moves and fade by themselves. Buttons tick through one listener; `data-sound` on a button names another sound. Restored pictures and finished puzzles stay silent when they open. On by default, the switch "Geräusche" is in the parent panel (`localStorage`, `studio-sound`) and reaches every open screen. The screen left behind the fullscreen frame is never heard (review of PR 28).
 - Nobody has heard the sounds yet: levels were measured in the browser (all below a quarter of full scale), whether they are pleasant is SOUND-01.
 - **Bunte Bilder** has fourteen strong colours (`THEME.strong` in `theme.js`), with sand for faces and two greys. Malatelier and Zauberspuren keep `THEME.palette`. Pictures already coloured stay as they are.
 - Cache `studio-v21`. New suite `tests/sound.browser.cjs`.
@@ -93,4 +93,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (sounds and colours): 76 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-22 (sounds and colours): 77 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
