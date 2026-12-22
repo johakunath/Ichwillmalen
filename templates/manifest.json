@@ -360,6 +360,9 @@
     {"name":"Bunte Bilder","file":"templates/cards/coloring.webp"},
     {"name":"Klebewelten","file":"templates/cards/stickers.webp"},
     {"name":"Bilderpuzzle","file":"templates/cards/puzzle.webp"},
-    {"name":"Suchspaß","file":"templates/cards/find.webp"}
+    {"name":"Suchspaß","file":"templates/cards/find.webp"},
+    {"name":"Straßenmaler","file":"templates/cards/roads.webp"},
+    {"name":"Waschanlage","file":"templates/cards/wash.webp"},
+    {"name":"Sternbilder-Buch","file":"templates/cards/stars.webp"}
   ]
 }

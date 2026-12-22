@@ -6,6 +6,9 @@
     stickers: ["Klebewelten", "Deine Welt, wie sie dir gefällt."],
     puzzle: ["Bilderpuzzle", "Jedes Teil findet seinen Platz."],
     find: ["Suchspaß", "Schau mal, wer sich versteckt."],
+    roads: ["Straßenmaler", "Mal eine Straße, und das Auto fährt los."],
+    wash: ["Waschanlage", "Schmutzig, schaumig, sauber."],
+    stars: ["Sternbilder-Buch", "Verbinde die Sterne."],
     trace: ["Zauberspuren", "Folge deiner Fantasie."],
     pixel: ["Kästchenkunst", "Aus kleinen Kästchen wird ein Bild."],
     pbn: ["Farbenfreunde", "Finde die passende Farbe."],
@@ -388,6 +391,9 @@
     stickers: "play",
     puzzle: "play",
     find: "play",
+    roads: "explore",
+    wash: "explore",
+    stars: "explore",
   };
   function mount(key) {
     document.body.dataset.mode = key;

@@ -68,15 +68,15 @@ async function main() {
     await page.mouse.up();
   };
   try {
-    await check("Six picture-led choices on the home screen", async () => {
+    await check("Nine picture-led choices on the home screen", async () => {
       await go("index");
-      assert.equal(await page.locator(".play-card").count(), 6);
+      assert.equal(await page.locator(".play-card").count(), 9);
       const last = await page.locator(".play-card").last().boundingBox();
       assert.ok(
         last.y + last.height <= 768,
-        "The six main activities should fit a landscape tablet",
+        "All activities should fit a landscape tablet",
       );
-      assert.equal(await page.locator(".band").count(), 2);
+      assert.equal(await page.locator(".band").count(), 3);
       assert.ok(await page.locator("#ideaPicture img").isVisible());
       assert.ok(await page.locator("#albumLink").isVisible());
       await page.getByRole("button", { name: "Dino", exact: true }).click();
@@ -84,7 +84,7 @@ async function main() {
         await page.locator("#mascot.hop").count(),
         "A tap makes the mascot hop",
       );
-      // Portrait tablet: both bands, two by two, still one screen without scrolling.
+      // Portrait tablet: all three bands on one screen without scrolling.
       await page.setViewportSize({ width: 800, height: 1280 });
       const album = await page.locator("#albumLink").boundingBox();
       assert.ok(
@@ -676,6 +676,9 @@ async function main() {
             "stickers",
             "puzzle",
             "find",
+            "roads",
+            "wash",
+            "stars",
             "pbn",
             "pixel",
             "trace",
@@ -766,6 +769,9 @@ async function main() {
           "stickers",
           "puzzle",
           "find",
+          "roads",
+          "wash",
+          "stars",
           "pixel",
           "trace",
           "pbn",

@@ -10,6 +10,9 @@
     { key: "stickers", name: "Klebewelten", band: "playCards" },
     { key: "puzzle", name: "Bilderpuzzle", band: "playCards" },
     { key: "find", name: "Suchspaß", band: "playCards" },
+    { key: "roads", name: "Straßenmaler", band: "exploreCards" },
+    { key: "wash", name: "Waschanlage", band: "exploreCards" },
+    { key: "stars", name: "Sternbilder-Buch", band: "exploreCards" },
   ];
   cards.forEach((card) => {
     const a = document.createElement("a");

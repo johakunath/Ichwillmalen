@@ -3,7 +3,17 @@
 const { chromium } = require("playwright");
 const assert = require("./quiet-assert.cjs");
 const base = process.env.APP_URL || "http://127.0.0.1:8000";
-const modes = ["free", "water", "coloring", "stickers", "puzzle", "find"];
+const modes = [
+  "free",
+  "water",
+  "coloring",
+  "stickers",
+  "puzzle",
+  "find",
+  "roads",
+  "wash",
+  "stars",
+];
 const sizes = [
   [1280, 800],
   [1024, 768],
@@ -92,6 +102,9 @@ async function main() {
         coloring: ["#art", 0.72],
         stickers: ["#sticker-world", 0.62],
         puzzle: ["#puzzle-board", 0.5],
+        roads: ["#road-world", 0.72],
+        wash: ["#wash-world", 0.8],
+        stars: ["#sky", 0.8],
       }).map(async ([mode, [selector, share]]) => {
         const page = await open(mode);
         const box = await page.locator(selector).boundingBox();

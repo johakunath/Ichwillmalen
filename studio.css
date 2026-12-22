@@ -464,7 +464,7 @@ html {
 }
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 .album-picture {
@@ -924,8 +924,9 @@ body.in-album .mascot {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 14px;
+  /* Three bands on one screen. */
+  grid-template-rows: 1.12fr 1.12fr 1fr;
+  gap: 10px;
 }
 .band {
   --band-bg: var(--paint-bg);
@@ -943,6 +944,11 @@ body.in-album .mascot {
   --band-bg: var(--play-bg);
   --band-ink: var(--play-ink);
   --band-edge: var(--play-edge);
+}
+.band-explore {
+  --band-bg: var(--explore-bg);
+  --band-ink: var(--explore-ink);
+  --band-edge: var(--explore-edge);
 }
 .band-label {
   display: flex;
@@ -972,6 +978,10 @@ body.in-album .mascot {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 0.72fr;
   gap: 12px;
+}
+/* Three wide cards: their pictures are 2 : 1. */
+.band-explore .band-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .play-card,
 .side-tile {
@@ -1100,6 +1110,12 @@ body.studio-home:not(.in-album) .home {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
   }
+  .bands {
+    grid-template-rows: 2fr 2fr 1fr;
+  }
+  .band-explore .band-cards {
+    grid-template-rows: 1fr;
+  }
 }
 /* Phones and short windows: the page scrolls, cards keep a fixed height. */
 @media (max-width: 650px), (max-height: 560px) {
@@ -1123,6 +1139,12 @@ body.studio-home:not(.in-album) .home {
   .band-cards {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
+  }
+  .band-explore .band-cards {
+    gap: 8px;
+  }
+  .band-explore .card-name {
+    font-size: 11px;
   }
   .card-art {
     flex: none;

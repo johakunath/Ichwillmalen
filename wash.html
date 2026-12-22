@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F6F3E9" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="rail.css" />
+    <link rel="stylesheet" href="explore.css" />
+    <title>Waschanlage · Ich will malen</title>
+  </head>
+  <body>
+    <main class="scene-room">
+      <div class="scene" id="wash-world" aria-label="Wasch alles sauber">
+        <svg id="wash-hall" viewBox="0 0 1200 800" aria-hidden="true"></svg>
+        <div id="wash-guest">
+          <img id="wash-picture" alt="" draggable="false" />
+          <canvas id="wash-mud" width="1200" height="800"></canvas>
+          <div id="wash-gleam"></div>
+          <canvas id="wash-wet" width="1200" height="800"></canvas>
+          <canvas id="wash-foam" width="1200" height="800"></canvas>
+        </div>
+        <div id="wash-sparkles"></div>
+        <canvas id="wash-splash" width="1200" height="800"></canvas>
+        <span id="wash-tool"></span>
+      </div>
+    </main>
+    <nav
+      data-rail
+      class="rail-tools"
+      id="wash-tools"
+      aria-label="Waschen"
+    ></nav>
+    <script src="theme.js?v=studio-v1"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/tablet.js"></script>
+    <script src="js/studio.js"></script>
+    <script src="js/pen-only.js"></script>
+    <script src="js/wash.js"></script>
+  </body>
+</html>
