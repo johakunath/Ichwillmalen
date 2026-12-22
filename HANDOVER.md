@@ -6,7 +6,7 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 
 - Third band on the home screen, **Entdecken**: Straßenmaler, Waschanlage, Sternbilder-Buch. What they do is in the README.
 - **Built without a mockup:** the owner asked to build and merge the rest of the plan in one go. Everything uses pictures that already ship (stages, stickers, Suchspaß figures), so no new FLUX batch was needed. Straßenmaler is therefore seen from the side, not from above as the art bible had planned.
-- `PenArea` in `js/pen-only.js` owns pointers for all three: pen and mouse draw, a finger taps or gets the pen hint. It reads the position of the surface at every event, because a new page slides in for 0.45 s.
+- `PenArea` in `js/pen-only.js` owns pointers for all three: pen and mouse draw, a finger taps or gets the pen hint. It reads the position of the surface at every event, because a new page slides in for 0.45 s. Pressing a button ends the stroke that is being drawn and keeps it (review of PR 27).
 - **Straßenmaler** keeps roads as point lists per place (`drawn` in the draft). The car waits at the end of an unfinished road, and the next piece starts there.
 - **Waschanlage** draws mud, foam and drops as layers in the outline of the guest. "Clean" is checked when the pen is lifted; small leftovers are forgiven and wiped away.
 - **Sternbilder-Buch:** a stroke that brushes a third star on the way still joins the two it came from (`reach` in `js/stars.js`).
@@ -86,4 +86,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (phase 3): 70 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-22 (phase 3): 71 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.

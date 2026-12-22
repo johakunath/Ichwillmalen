@@ -157,6 +157,56 @@ async function main() {
         await page.context().close();
       },
     ),
+    check("A finger on a button ends the stroke of the pen, and keeps it", () =>
+      Promise.all(
+        [
+          ["roads", "Nächster Ort"],
+          ["wash", "Der Nächste, bitte"],
+          ["stars", "Nächste Seite"],
+        ].map(async ([name, next]) => {
+          const page = await open(name);
+          const problems = [];
+          page.on("pageerror", (e) => problems.push(e.message));
+          const box = await page.locator(".scene").boundingBox();
+          const from =
+            name === "roads"
+              ? (await spots(page))[0].map((v, i) => v / sizes.roads[i])
+              : [0.4, 0.4];
+          const go = (dx) =>
+            page.mouse.move(
+              box.x + (from[0] + dx) * box.width,
+              box.y + from[1] * box.height,
+              { steps: 4 },
+            );
+          await go(0);
+          await page.mouse.down();
+          await go(0.2);
+          const target = await button(page, next).boundingBox();
+          await page.touchscreen.tap(
+            target.x + target.width / 2,
+            target.y + target.height / 2,
+          );
+          await go(0.3);
+          await page.mouse.up();
+          await ready(page);
+          assert.deepEqual(problems, [], name);
+          if (name === "roads") {
+            const drawn = () =>
+              page.evaluate(
+                async () => (await StudioStore.getDraft("roads"))?.drawn,
+              );
+            await page.waitForFunction(
+              async () =>
+                (await StudioStore.getDraft("roads"))?.scene === "strasse",
+            );
+            const kept = await drawn();
+            assert.equal(kept.lichtung.length, 1, "The road is kept");
+            assert.equal((kept.strasse || []).length, 0, "Nothing spills over");
+          }
+          await page.context().close();
+        }),
+      ),
+    ),
     check("Straßenmaler: every place can be finished", async () => {
       const page = await open("roads");
       const seen = new Set();

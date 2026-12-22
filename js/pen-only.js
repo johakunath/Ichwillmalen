@@ -61,6 +61,17 @@
     area.addEventListener("pointerup", stop);
     area.addEventListener("pointercancel", stop);
     area.addEventListener("lostpointercapture", stop);
+    // A finger may press a button while the pen still draws. The stroke ends
+    // there, before the button changes what is on the screen.
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (id === null || area.contains(e.target)) return;
+        id = null;
+        end();
+      },
+      true,
+    );
     area.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "touch" && id === null) hover?.(null);
     });
