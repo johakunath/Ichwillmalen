@@ -51,9 +51,9 @@ A subject is used once. "Count" is the number of final pictures. Follow the [ima
 | Suchspaß | 4 Wimmelbild worlds plus 8 sprites per world, which hide behind things | Worlds: Dino-Tal, Baustelle, Bahnhof, Bausteinstadt. Sprites are small characters doing something (Dino mit Helm, Bauarbeiterin mit Schubkarre, Schaffner mit Kelle, Baustein-Hund ...) | 4 + 32 |
 | Klebewelten | Transparent stickers and calm stages | Stickers: 10 dinos, 14 vehicles, 8 brick builds, 8 people and props. Stages: Urzeit-Lichtung, Straße mit Kreuzung, Mond, Bausteinplatte | 40 + 4 |
 | Home screen | Activity cards and mascot | One card per activity (12 with the new ones) and the mascot in a few poses. Decided in the phase 1 mockup. | about 14 |
-| Straßenmaler | Top-down map backgrounds, top-down toy vehicles, destinations | 4 maps (Wiese, Stadt, Sand, Schnee), 6 vehicles, 6 destinations (Dino-Nest, Feuerwache, Baustelle, Omas Haus, Bauernhof, Garage). View decided in the phase 3 mockup. | about 16 |
-| Waschanlage | Clean customers and the wash hall | 6 customers (Bagger, Müllauto, Traktor, Feuerwehrauto, Triceratops, Langhals) and 1 hall. Mud, foam, water and shine are drawn by the app as layers, so no muddy copies are needed. | 7 |
-| Sternbilder-Buch | Glowing reveal pictures on a night sky | 8 constellations (T-Rex, Bagger, Rakete, Feuerwehrauto, Triceratops, Zug, Traktor, Mond-Dino "Gute Nacht") and 1 sky. Dot positions are placed by hand on each picture. | 9 |
+| Straßenmaler | Top-down map backgrounds, top-down toy vehicles, destinations | 4 maps (Wiese, Stadt, Sand, Schnee), 6 vehicles, 6 destinations (Dino-Nest, Feuerwache, Baustelle, Omas Haus, Bauernhof, Garage). Not made: phase 3 shipped with existing stages and stickers seen from the side. | about 16 |
+| Waschanlage | Clean customers and the wash hall | 6 customers (Bagger, Müllauto, Traktor, Feuerwehrauto, Triceratops, Langhals) and 1 hall. Mud, foam, water and shine are drawn by the app as layers, so no muddy copies are needed. Shipped with existing stickers and a hall drawn as SVG. | 0 |
+| Sternbilder-Buch | Glowing reveal pictures on a night sky | 8 constellations (T-Rex, Bagger, Rakete, Feuerwehrauto, Triceratops, Zug, Traktor, Mond-Dino "Gute Nacht") and 1 sky. Shipped with existing stickers; `tools/art/make_stars.py` takes the star positions from their outlines. | 0 |
 
 That is about 180 pictures, or about 360 FLUX runs at 10 to 25 seconds each: about two hours of GPU time, split into batches by activity. Checking and picking take longer than generating.
 

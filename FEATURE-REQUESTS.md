@@ -35,7 +35,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | 1a | Home screen, layout A chosen by the owner on 2026-12-01: two coloured bands (Malen, Spielen) of big picture cards, idea and album as picture cards, no welcome text, group palette, fade-in on every screen, the dino mascot (owner's yes) on the Malen band | Implemented and browser-tested 2026-12-01. Needs device check HOME-01. Sounds asked, not answered. |
 | 1b | Activity screens: one fixed tool rail on the left for every activity and the picture picker (owner decision 2026-12-22: the hand rests at the bottom and on the right; no function may be lost), picture buttons, band colours, bigger pictures | Implemented and browser-tested 2026-12-22. Needs device check RAIL-01. |
 | 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Implemented and browser-tested 2026-12-22: glitter, neon, three trails (dino, tyre, brick), wand, kaleidoscope, flat pencil. Regenbogen existed. Needs device check PENS-01. |
-| 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Not started; mockup and a natural ending for each |
+| 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Implemented and browser-tested 2026-12-22 from existing pictures, without a mockup (owner asked to build the rest in one go). Needs device check PEN3-01. |
 | 4 | Device test after every phase | Ongoing |
 
 ## Open device checks
@@ -53,6 +53,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | SAFE-01 | Update and album safety on the Tab S9 (code audit 2026-12-01) | Open the installed app online and leave it open for a few minutes, close it, open it again, then switch to flight mode: every activity still shows its pictures. Draw in Malatelier without saving, open an older picture under „Meine Bilder“ with „Weitermachen“ and draw a line: the unsaved drawing now hangs in the album. In the parent panel, note the sentence about saved pictures. |
 | RAIL-01 | The tool rail on the left (phase 1b) | Landscape, S Pen in the right hand, hand resting on the glass: does anything get pressed by accident, does a resting hand wipe or colour in Zauberwasser and Bunte Bilder, and does a finger still work after the pen was used? Does he find these without help: another picture, bigger sponge, cover again, sticker bigger/turn/copy/bin, four or nine puzzle pieces? Which picture button does he not understand? Are the size dots and pens in Malatelier large enough to hit? |
 | PENS-01 | The magic pens (phase 2) | S Pen: draw a quick long line with each new pen and with the kaleidoscope on; does the line keep up with the hand? Hold the pencil flat: does it shade wide, and does it stay thin while he writes normally (the angle is a guess)? Does he find out alone what the wand does? Can he hit fifteen pens, or are they too small now? |
+| PEN3-01 | The pen activities (phase 3) | S Pen, no help: does he understand that the road starts at the car, that the car wash goes sponge, shower, towel, and that neighbouring stars belong together? Does the resting hand get in the way? Does the car keep up, does the foam? Which of the three does he choose again on another day? If the Sternbilder-Buch does not hold him, it goes (docs/BACKLOG.md). |
 
 ## Device findings
 

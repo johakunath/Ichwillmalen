@@ -1,0 +1,350 @@
+/* The pen activities (home band "Entdecken"): Straßenmaler, Waschanlage and
+   Sternbilder-Buch. The rail is in rail.css. */
+body {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+/* One picture, 3 : 2, as big as the room allows. Things in it are placed in
+   shares of it (%, cqw, cqh). */
+.scene-room {
+  container-type: size;
+}
+.scene {
+  position: relative;
+  width: min(100cqw, 150cqh);
+  aspect-ratio: 1.5;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--rail-edge);
+  touch-action: none;
+  user-select: none;
+}
+.scene > canvas,
+.scene > svg,
+.scene > #road-ground,
+#wash-guest,
+#wash-guest > canvas,
+#wash-gleam,
+#wash-sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene img,
+.scene canvas,
+.scene svg {
+  pointer-events: none;
+}
+/* A finger cannot draw here: this pen shows what can. */
+.pen-hint {
+  position: fixed;
+  z-index: 95;
+  width: 84px;
+  height: 84px;
+  margin: -84px 0 0 -14px;
+  pointer-events: none;
+  animation: pen-hint 1.5s ease-in-out both;
+}
+.pen-hint .icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 5px #0003);
+}
+@keyframes pen-hint {
+  0% {
+    opacity: 0;
+    transform: translate(0, -12px);
+  }
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    transform: translate(16px, -7px) rotate(4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(32px, 2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40px, -8px);
+  }
+}
+.hop {
+  animation: hop 0.7s ease-out;
+}
+@keyframes hop {
+  15% {
+    scale: 1.08 0.9;
+  }
+  45% {
+    translate: 0 -5cqh;
+    scale: 0.95 1.06;
+  }
+  75% {
+    translate: 0 0;
+    scale: 1.06 0.94;
+  }
+}
+.guests img {
+  object-fit: contain;
+  padding: 8px;
+  background: #f4f1fc;
+}
+
+/* ---------- Straßenmaler ---------- */
+body[data-mode="roads"] {
+  --cols: 2;
+  --b: clamp(42px, 8dvh, 68px);
+}
+#road-cars .studio-button > img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  pointer-events: none;
+}
+#road-things > img {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+}
+#road-car {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15%;
+  transform-origin: 50% 100%;
+}
+#road-car > img {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 100%;
+}
+#road-car.look > img {
+  animation: hop 0.7s ease-out;
+}
+/* Where the road goes on, and where someone is waiting. */
+.spot {
+  position: absolute;
+  aspect-ratio: 2;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.spot[hidden] {
+  display: none;
+}
+#road-goal {
+  border: 0.55cqw solid #fff;
+  background: #ffd95e8c;
+  box-shadow: 0 0 0 0.35cqw #f2a53c;
+}
+#road-end {
+  border: 0.5cqw dashed #fff;
+  background: #ffffff3d;
+}
+/* An empty road or sky: the pen lies there, ready to be used. */
+.ready-pen {
+  position: absolute;
+  width: 8.5cqw;
+  height: 8.5cqw;
+  translate: -12% -88%;
+  pointer-events: none;
+  filter: drop-shadow(0 0.3cqw 0.4cqw #0003);
+}
+.ready-pen[hidden] {
+  display: none;
+}
+.ready-pen .icon {
+  width: 100%;
+  height: 100%;
+}
+#road-end.look {
+  animation: look 0.55s ease-in-out 2;
+}
+@keyframes look {
+  50% {
+    scale: 1.35;
+    background: #ffd95eb0;
+  }
+}
+#road-things > [data-mascot] {
+  display: none;
+}
+.arrived #road-things > [data-mascot] {
+  display: block;
+  animation: peek 0.5s ease-out both;
+}
+@keyframes peek {
+  from {
+    scale: 0;
+  }
+  70% {
+    scale: 1.12;
+  }
+}
+.arrived #road-goal {
+  background: #ffd95ed9;
+}
+.cheer {
+  animation: hop 0.62s ease-out 3;
+}
+
+/* ---------- Waschanlage ---------- */
+body[data-mode="wash"] {
+  --b: clamp(46px, 9.6dvh, 84px);
+}
+#wash-picture {
+  position: absolute;
+}
+#wash-mud,
+#wash-gleam {
+  mask-repeat: no-repeat;
+}
+#wash-gleam {
+  background: linear-gradient(112deg, #fff0 42%, #ffffffd9 50%, #fff0 58%)
+    no-repeat 130% 0 / 260% 100%;
+}
+.clean #wash-gleam {
+  animation: gleam 1.1s 0.2s ease-in-out 2;
+}
+@keyframes gleam {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+#wash-guest {
+  transform-origin: 50% 91%;
+}
+#wash-guest.arrives {
+  animation: arrives 0.75s cubic-bezier(0.2, 0.7, 0.3, 1.1);
+}
+@keyframes arrives {
+  from {
+    transform: translateX(-80cqw);
+  }
+}
+#wash-guest.proud {
+  animation: hop 0.6s 0.1s ease-out 2;
+}
+#wash-sparkles > i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  background: #fff6c9;
+  filter: drop-shadow(0 0 0.5cqw #f6b93c) drop-shadow(0 0 1px #d98d1f);
+  clip-path: polygon(
+    50% 0,
+    59% 41%,
+    100% 50%,
+    59% 59%,
+    50% 100%,
+    41% 59%,
+    0 50%,
+    41% 41%
+  );
+  animation: sparkle 0.8s ease-out 2 both;
+}
+@keyframes sparkle {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  to {
+    transform: scale(0.75);
+  }
+}
+/* The tool in the hand, at the tip of the pen. */
+#wash-tool {
+  position: absolute;
+  width: 11cqw;
+  height: 11cqw;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+}
+#wash-tool.shown {
+  opacity: 1;
+}
+#wash-tool .icon {
+  width: 100%;
+  height: 100%;
+}
+#wash-tool[data-tool="mud"] {
+  translate: -30% -95%;
+  rotate: -28deg;
+}
+
+/* ---------- Sternbilder-Buch ---------- */
+body[data-mode="stars"] {
+  --b: clamp(46px, 9.6dvh, 84px);
+}
+#sky-picture {
+  position: absolute;
+  opacity: 0;
+}
+.found #sky-picture {
+  opacity: 1;
+  filter: drop-shadow(0 0 0.8cqw #ffd95e) drop-shadow(0 0 2.2cqw #ffd95e99);
+  transition: opacity 1.4s ease-in-out;
+}
+#sky-paper {
+  transition: opacity 1.4s;
+}
+.found #sky-paper {
+  opacity: 0.55;
+}
+.turned {
+  animation: turned 0.45s ease-out;
+}
+@keyframes turned {
+  from {
+    transform: translateX(6cqw);
+    opacity: 0;
+  }
+}
+#shooting-star {
+  position: absolute;
+  left: 8%;
+  top: 6%;
+  width: 16cqw;
+  height: 0.6cqw;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #fff0, #fff);
+  rotate: 18deg;
+  opacity: 0;
+}
+.wish #shooting-star {
+  animation: wish 1.1s 0.5s ease-in;
+}
+@keyframes wish {
+  from {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(70cqw);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene,
+  .pen-hint {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

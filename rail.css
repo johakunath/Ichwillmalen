@@ -24,6 +24,12 @@
   --rail-edge: var(--play-edge);
   --room: #eef5ff;
 }
+.group-explore {
+  --rail-bg: var(--explore-bg);
+  --rail-ink: var(--explore-ink);
+  --rail-edge: var(--explore-edge);
+  --room: #f5f1fe;
+}
 body.rail-app {
   /* --b is one button. It follows the screen height, so a whole rail fits. */
   --b: clamp(42px, 8.4dvh, 72px);

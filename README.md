@@ -24,7 +24,7 @@ Open **http://127.0.0.1:8000**. Installing packages is only necessary for the op
 
 ## The studio
 
-The home screen fills one tablet screen in two coloured bands: **Malen** (orange: Malatelier, Zauberwasser, Bunte Bilder and a drawing idea) and **Spielen** (blue: Klebewelten, Bilderpuzzle, Suchspaß and the album). Each card is a picture of what happens inside (`templates/cards/`, built by `tools/art/make_cards.py`); the name below is a small line for parents. The idea card shows a sticker and opens Malatelier with it; its round arrow shows another idea. The album card shows the newest saved picture in a frame. Landscape shows four cards per band, portrait two by two; phones scroll. The mascot, a green dino with a hat, stands on the Malen band in the top bar and hops once when tapped; it never moves by itself. Every screen fades in gently. The six activities:
+The home screen fills one tablet screen in three coloured bands: **Malen** (orange: Malatelier, Zauberwasser, Bunte Bilder and a drawing idea), **Spielen** (blue: Klebewelten, Bilderpuzzle, Suchspaß and the album) and **Entdecken** (violet, for the pen: Straßenmaler, Waschanlage, Sternbilder-Buch). Each card is a picture of what happens inside (`templates/cards/`, built by `tools/art/make_cards.py`; the violet ones by `tools/art/explore-cards.cjs`); the name below is a small line for parents. The idea card shows a sticker and opens Malatelier with it; its round arrow shows another idea. The album card shows the newest saved picture in a frame. Landscape shows four cards per band, portrait two by two; the violet band has three wide cards. Phones scroll. The mascot, a green dino with a hat, stands on the Malen band in the top bar and hops once when tapped; it never moves by itself. Every screen fades in gently. The nine activities:
 
 Every activity has one fixed rail on the left with all its tools as pictures: the house and the picture choice on top, the tools in the middle, undo, the album and a fresh start below. Nothing to touch lies at the bottom or on the right, where the drawing hand rests; on phones the rail lies below the picture. A fresh sheet or another colouring page hangs unsaved work in the album first.
 
@@ -35,7 +35,13 @@ Every activity has one fixed rail on the left with all its tools as pictures: th
 - **Bilderpuzzle:** all 32 water-library pictures become 4-, 6- or 9-piece puzzles. Pieces snap into place; tap a piece and then its place is an alternative to dragging. A finished puzzle grows into the room of the empty tray and stays until the child chooses what comes next; the rail then also offers the same pieces again.
 - **Suchspaß:** a hidden-picture game. Four world pictures (Dino-Tal, Baustelle, Bahnhof, Bausteinstadt); each round five of the world's eight figures hide behind things (trees, crates, barrels) at fresh random places, with two more things hiding nobody. The rail shows all five; the child taps them in any order. Found figures step out in front and stay; when all are found they hop, and nothing starts by itself. A hint button wiggles one hiding place. Pictures are listed in `templates/manifest.json` (`find`, `findSprites`, `findProps`; `theme` names the world).
 
-Hidden on the home screen since 2026-11-25, until they have new pictures (the pages still work and saved pictures open from the album; they can return as cards in a third band, Entdecken, with the phase 3 activities):
+The three violet activities belong to the pen: it draws, while a finger taps things and otherwise sees a small pen where it touched (`js/pen-only.js`). Each has an ending that stays until the child chooses what comes next.
+
+- **Straßenmaler:** draw a road from the car to whoever is waiting, in one go or in pieces. The car drives along it when the pen is lifted, friends beside the road hop, and on arrival something happens (the egg hatches) and the dino with the hat comes along. Six places with their own kind of road (dirt, asphalt, moon dust, rainbow), six vehicles, drive again, undo, a new road (undo brings the old one back) and the album. Every place remembers its road.
+- **Waschanlage:** twelve muddy guests, vehicles and dinos. Sponge, shower and towel in any order that works: foam takes the mud, water takes the foam and leaves drops, the towel takes the drops. The clean guest gleams and hops. The bucket makes it muddy again.
+- **Sternbilder-Buch:** join neighbouring stars, in any order and direction, with as many lines as needed. When all are joined the picture appears in the sky. Eight pages; the star positions come from the sticker outlines (`tools/art/make_stars.py`).
+
+Hidden on the home screen since 2026-11-25, until they have new pictures (the pages still work and saved pictures open from the album):
 
 - **Zauberspuren:** generated dotted lines, curves and shapes; letters are optional. The original tracing engine is retained, with a larger completion tolerance and a corrected U-shaped path.
 - **Kästchenkunst:** chunky 8×8 free drawing and the existing pattern library. Color guides replace numeric instructions. Includes undo and saved drafts.
@@ -45,7 +51,7 @@ There are no streaks, unlocks, scores, timers, sounds or automatic activity chan
 
 ## Artwork and drafts
 
-`js/storage.js` uses IndexedDB for working drafts and finished artworks. Drawing, coloring, water reveal, sticker worlds, pixel pictures, puzzles and search rounds remember their current state. Tracing and color matching start fresh.
+`js/storage.js` uses IndexedDB for working drafts and finished artworks. Drawing, coloring, water reveal, sticker worlds, pixel pictures, puzzles, search rounds, roads and constellations remember their current state. The car wash remembers its guest, who is dirty again. Tracing and color matching start fresh.
 
 The heart-in-a-frame button saves a creation into **Meine Bilder**. Drawing, coloring, sticker and pixel artworks can be reopened for further play. The old `kidpaint.gallery.v1` album is imported idempotently when the album opens; its original localStorage data is not deleted. The browser profile owns this data, so clearing site storage removes local artwork. Use **Mitnehmen** or the drawing toolbar's download button to keep an image separately.
 
@@ -110,7 +116,7 @@ npm run test:browser
 
 `APP_URL` can point tests at another local server. Tests cover real mouse and multi-touch input, undo, navigation persistence, album reopening, sticker manipulation, puzzle completion, coloring, water masks, search, color matching, pixel play, three viewport sizes and offline access to every template. Screenshots and a result summary go into ignored `test-results/`.
 
-The browser command also runs the tablet suite (`npm run test:tablet` to run it alone): short/interrupted holds, real touch and keyboard parent access, phone layout, rejected fullscreen requests, all activity navigation in fullscreen, uninterrupted artwork after leaving fullscreen, resuming without nested frames, deferred installation, and simulated installed-display detection. Installing a real Android app and PIN-protected system pinning require a hands-on tablet check. The drawing suite (`npm run test:drawing`) additionally checks canvas coverage, permanently visible tools, zoom anchoring, pen widths and pressure, gestures after pen hover, redo preservation and direct-fullscreen state transfer.
+The browser command also runs the tablet suite (`npm run test:tablet` to run it alone): short/interrupted holds, real touch and keyboard parent access, phone layout, rejected fullscreen requests, all activity navigation in fullscreen, uninterrupted artwork after leaving fullscreen, resuming without nested frames, deferred installation, and simulated installed-display detection. Installing a real Android app and PIN-protected system pinning require a hands-on tablet check. The drawing suite (`npm run test:drawing`) additionally checks canvas coverage, permanently visible tools, zoom anchoring, pen widths and pressure, gestures after pen hover, redo preservation and direct-fullscreen state transfer. The explore suite (`npm run test:explore`) plays the three pen activities to their endings and checks that a finger leaves no mark.
 
 The automated checks use a Chromium browser. Physical Samsung S Pen pressure, palm rejection and a child's independent use still need hands-on observation; these have not been verified on the actual tablet.
 
@@ -118,7 +124,7 @@ The automated checks use a Chromium browser. Physical Samsung S Pen pressure, pa
 
 | Location                                                        | Responsibility                                                                    |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `index.html`, `js/home.js`                                      | Studio home (two bands of picture cards, idea and album cards) and artwork album  |
+| `index.html`, `js/home.js`                                      | Studio home (three bands of picture cards, idea and album cards) and artwork album |
 | `studio.css`, `js/studio.js`, `js/icons.js`                     | Shared navigation, controls, dialogs, feedback and styling                        |
 | `js/tablet.js`                                                  | Fullscreen session, installation, parent hold gate and Android setup instructions |
 | `js/art.js`                                                     | Original vector characters and four backgrounds                                   |
@@ -128,6 +134,7 @@ The automated checks use a Chromium browser. Physical Samsung S Pen pressure, pa
 | `js/flood-fill.js`                                              | Independently tested coloring algorithm                                           |
 | `js/drag.js`, `js/stickers.js`, `js/puzzle.js`                  | Shared drag lifecycle and composition/spatial play                                |
 | `js/find.js`, `js/pbn.js`, `trace.html`                         | Search, color matching and tracing                                                |
+| `js/pen-only.js`, `js/roads.js`, `js/wash.js`, `js/stars.js`    | Pen activities; star positions in `js/star-pictures.js` (generated)               |
 | `gallery.js`, `templates/manifest.json`                         | Visual picture library and its metadata                                           |
 | `templates/`                                                    | Existing picture library; original illustration files are preserved               |
 | `sw.js`, `manifest.webmanifest`, `icons/`                       | Offline caching and installation                                                  |

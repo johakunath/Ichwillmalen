@@ -1,6 +1,6 @@
 /* An atomic app shell and a complete local picture library, isolated by scope. */
 const PREFIX = "ichwillmalen:" + self.registration.scope + ":";
-const CACHE = PREFIX + "studio-v19";
+const CACHE = PREFIX + "studio-v20";
 const SHELL = [
   "./",
   "index.html",
@@ -10,6 +10,9 @@ const SHELL = [
   "stickers.html",
   "puzzle.html",
   "find.html",
+  "roads.html",
+  "wash.html",
+  "stars.html",
   "pixel.html",
   "trace.html",
   "pbn.html",
@@ -19,6 +22,7 @@ const SHELL = [
   "drawing.css",
   "painting.css",
   "play.css",
+  "explore.css",
   "discovery.css",
   "theme.js",
   "gallery.js",
@@ -38,6 +42,11 @@ const SHELL = [
   "js/coloring.js",
   "js/water.js",
   "js/find.js",
+  "js/pen-only.js",
+  "js/roads.js",
+  "js/wash.js",
+  "js/star-pictures.js",
+  "js/stars.js",
   "js/pbn.js",
   "js/pixel.js",
   "js/legacy-chrome.js",

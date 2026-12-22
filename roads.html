@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F6F3E9" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="rail.css" />
+    <link rel="stylesheet" href="explore.css" />
+    <title>Straßenmaler · Ich will malen</title>
+  </head>
+  <body>
+    <main class="scene-room">
+      <div class="scene" id="road-world" aria-label="Male eine Straße zum Ziel">
+        <img id="road-ground" alt="" draggable="false" />
+        <canvas id="road-paper" width="1536" height="1024"></canvas>
+        <div id="road-goal" class="spot"></div>
+        <div id="road-end" class="spot"></div>
+        <div id="road-things"></div>
+        <span class="ready-pen" id="road-pen"></span>
+        <div id="road-car"><img alt="" draggable="false" /></div>
+      </div>
+    </main>
+    <nav
+      data-rail
+      class="rail-tools"
+      id="road-cars"
+      aria-label="Fahrzeuge"
+    ></nav>
+    <script src="theme.js?v=studio-v1"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/tablet.js"></script>
+    <script src="js/studio.js"></script>
+    <script src="js/pen-only.js"></script>
+    <script src="js/roads.js"></script>
+  </body>
+</html>

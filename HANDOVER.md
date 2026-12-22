@@ -2,6 +2,16 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Phase 3: pen activities on 2026-12-22
+
+- Third band on the home screen, **Entdecken**: Straßenmaler, Waschanlage, Sternbilder-Buch. What they do is in the README.
+- **Built without a mockup:** the owner asked to build and merge the rest of the plan in one go. Everything uses pictures that already ship (stages, stickers, Suchspaß figures), so no new FLUX batch was needed. Straßenmaler is therefore seen from the side, not from above as the art bible had planned.
+- `PenArea` in `js/pen-only.js` owns pointers for all three: pen and mouse draw, a finger taps or gets the pen hint. It reads the position of the surface at every event, because a new page slides in for 0.45 s.
+- **Straßenmaler** keeps roads as point lists per place (`drawn` in the draft). The car waits at the end of an unfinished road, and the next piece starts there.
+- **Waschanlage** draws mud, foam and drops as layers in the outline of the guest. "Clean" is checked when the pen is lifted; small leftovers are forgiven and wiped away.
+- **Sternbilder-Buch:** a stroke that brushes a third star on the way still joins the two it came from (`reach` in `js/stars.js`).
+- Cache `studio-v20`. New suite `tests/explore.browser.cjs`.
+
 ## Phase 2: magic pens on 2026-12-22
 
 - Malatelier has fifteen pens. New in `js/magic-pens.js`: glitter, neon, dino footprints, tyre tracks, toy bricks and the wand; `js/brushes.js` calls them. The rail got one more row; colours now sit four in a row.
@@ -9,7 +19,6 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - **Eraser and wand have no colours** (`colorless`): choosing a colour or the rainbow returns to the last real pen, not always to the pencil.
 - **Kaleidoscope** draws the stroke once and copies the ink layer twelve times (six turns, each mirrored), only the part the stroke has reached. It and the mirror switch each other off.
 - **Tilt:** pencil and crayon shade wide when the pen lies flat (from 48 to 65 degrees; a guess until PENS-01).
-- Cache `studio-v19`.
 
 ## Phase 1b: one tool rail on the left on 2026-12-22
 
@@ -64,9 +73,8 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Next
 
-1. Device checks RAIL-01, TAB-03 and PENS-01 on the tablet.
-2. Phase 3 (pen activities).
-3. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
+1. Device checks RAIL-01, TAB-03, PENS-01 and PEN3-01 on the tablet. All four phases of the plan are built; nothing new should start before these.
+2. Open questions for the owner are in docs/BACKLOG.md (sounds, place for the body pictures, brighter colours in Bunte Bilder).
 
 ## Things that are easy to get wrong
 
@@ -78,4 +86,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (phase 2): 65 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-22 (phase 3): 70 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
