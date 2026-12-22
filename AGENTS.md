@@ -47,7 +47,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 | `README.md` | Behaviour of every activity, offline and Android setup, picture formats | You need detail on how something works today |
 | `docs/archive/` | The 2026-09 code review and the old request log | Almost never: history only |
 | `index.html`, `js/home.js` | Home screen and album | |
-| `free.html`, `js/drawing.js` (16 KB), `js/brushes.js`, `drawing.css` | Malatelier | |
+| `free.html`, `js/drawing.js` (20 KB), `js/brushes.js` (ordinary pens), `js/magic-pens.js` (glitter, neon, trails, wand), `drawing.css` | Malatelier | |
 | `water.html`, `coloring.html`, `pixel.html`, `pbn.html` with `js/<name>.js`, `js/flood-fill.js`, `painting.css` | Zauberwasser, Bunte Bilder, Kästchenkunst, Farbenfreunde | |
 | `stickers.html`, `puzzle.html`, `find.html` with `js/<name>.js`, `js/drag.js`, `play.css` | Klebewelten, Bilderpuzzle, Suchspaß | |
 | `trace.html` (27 KB, engine inline), `js/legacy-chrome.js`, `discovery.css` | Zauberspuren | Search in it; do not read it whole |

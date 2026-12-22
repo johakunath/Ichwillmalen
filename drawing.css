@@ -4,7 +4,7 @@ body[data-mode="free"] {
   --rail-w: clamp(150px, 19.4vw, 212px);
   --in-row: 3;
   /* 14 rows of buttons share the height. */
-  --row: clamp(34px, calc((100dvh - 118px) / 12.9), 68px);
+  --row: clamp(32px, calc((100dvh - 118px) / 13.9), 68px);
   --gap: 4px;
 }
 body[data-mode="free"] > main {
@@ -35,6 +35,37 @@ body[data-mode="free"] .rail {
   width: 90px;
   height: 90px;
   opacity: 0.22;
+}
+/* The lights that follow the wand. */
+.twinkle {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  background: var(--light);
+  clip-path: polygon(
+    50% 0,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+  pointer-events: none;
+  animation: twinkle 0.65s ease-out both;
+}
+@keyframes twinkle {
+  from {
+    transform: scale(0.2);
+  }
+  35% {
+    transform: scale(1.25) rotate(20deg);
+  }
+  to {
+    transform: scale(0) rotate(70deg);
+  }
 }
 .drawing-tools {
   flex: 1;
@@ -95,6 +126,9 @@ body[data-mode="free"] .rail .studio-button > .icon.picture {
 #draw-colors .paint-pot.on::after {
   display: none;
 }
+#draw-colors {
+  --in-row: 4;
+}
 #draw-sizes {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
@@ -130,8 +164,11 @@ body[data-mode="free"] .header-actions .studio-button > .icon {
 /* Upright tablet: a narrow rail with room to spare below. */
 @media (orientation: portrait) and (min-width: 651px) {
   body[data-mode="free"] {
-    --row: clamp(40px, calc((100dvh - 130px) / 14), 58px);
-    --gap: 6px;
+    --row: clamp(40px, calc((100dvh - 150px) / 15.8), 58px);
+    --gap: 5px;
+  }
+  #draw-colors {
+    --in-row: 3;
   }
   #draw-sizes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -171,11 +208,11 @@ body[data-mode="free"] .header-actions .studio-button > .icon {
     order: 5;
     flex: 1 0 100%;
     display: grid;
-    grid-template-columns: 5fr 2fr 3fr;
+    grid-template-columns: 5fr 3fr 3fr;
     gap: 4px;
   }
   #draw-brushes {
-    --in-row: 9;
+    --in-row: 8;
     grid-column: 1 / -1;
   }
   #draw-colors {
@@ -184,7 +221,7 @@ body[data-mode="free"] .header-actions .studio-button > .icon {
     grid-row: 2;
   }
   .drawing-tools > #draw-magic {
-    --in-row: 2;
+    --in-row: 3;
   }
   .drawing-tools > #draw-view {
     --in-row: 3;

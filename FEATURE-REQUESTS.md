@@ -34,7 +34,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | audit | Code audit: safe offline updates, unsaved drafts kept, persistent storage, shared draft code | Implemented and browser-tested 2026-12-01. Needs device check SAFE-01. |
 | 1a | Home screen, layout A chosen by the owner on 2026-12-01: two coloured bands (Malen, Spielen) of big picture cards, idea and album as picture cards, no welcome text, group palette, fade-in on every screen, the dino mascot (owner's yes) on the Malen band | Implemented and browser-tested 2026-12-01. Needs device check HOME-01. Sounds asked, not answered. |
 | 1b | Activity screens: one fixed tool rail on the left for every activity and the picture picker (owner decision 2026-12-22: the hand rests at the bottom and on the right; no function may be lost), picture buttons, band colours, bigger pictures | Implemented and browser-tested 2026-12-22. Needs device check RAIL-01. |
-| 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Not started |
+| 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Implemented and browser-tested 2026-12-22: glitter, neon, three trails (dino, tyre, brick), wand, kaleidoscope, flat pencil. Regenbogen existed. Needs device check PENS-01. |
 | 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Not started; mockup and a natural ending for each |
 | 4 | Device test after every phase | Ongoing |
 
@@ -44,7 +44,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | --- | --- | --- |
 | TAB-01 | Accept the Malatelier workspace on the tablet | Tablet model, Android and browser version, orientation, installed app or browser. Is the canvas large enough, are all tools visible, can he hit them? |
 | TAB-02 | Drawing-to-navigation transitions | Draw, lift the S Pen into hover, pinch at once, lift one finger, draw again; hand, +/− and fit-sheet. No stray marks, no lost redo, no changed bitmap. |
-| TAB-03 | Pen feel and speed | Fineliner and pencil at small sizes, light and heavy pressure, slow curves, fast strokes, grain, watercolour overlap, soft edges, latency. Tune before adding pens. |
+| TAB-03 | Pen feel and speed | Fineliner and pencil at small sizes, light and heavy pressure, slow curves, fast strokes, grain, watercolour overlap, soft edges, latency. |
 | TAB-04 | Fullscreen and protection against leaving | Fullscreen from a new and a reopened picture; tools, camera, undo and picture survive. Install the app and test Android pinning with a PIN. |
 | PLAY-01 | Independent use and return visits | What he chooses, what he returns to, where he needs help, what frustrates him, whether he stops without trouble at an ending. |
 | ART-01 | Try the new pictures on the Tab S9 | Load the app once online and reopen it offline. Reveal the pear dinosaur, fill a sunflower-house window, place a piece in the lantern courtyard, put the forklift on a miniature stage, and find a dinosaur on the tide island. |
@@ -52,6 +52,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | HOME-01 | The new home screen on the Tab S9 (phase 1a) | Landscape and portrait: do all eight cards fit without scrolling? Does he find each activity by its picture without help? Does he try the idea card and its round arrow, and does he find his own pictures through the framed album card? Does the fade between screens feel calm or slow? Does he tap the dino in the top bar, and does the hop please him or distract him from choosing? |
 | SAFE-01 | Update and album safety on the Tab S9 (code audit 2026-12-01) | Open the installed app online and leave it open for a few minutes, close it, open it again, then switch to flight mode: every activity still shows its pictures. Draw in Malatelier without saving, open an older picture under „Meine Bilder“ with „Weitermachen“ and draw a line: the unsaved drawing now hangs in the album. In the parent panel, note the sentence about saved pictures. |
 | RAIL-01 | The tool rail on the left (phase 1b) | Landscape, S Pen in the right hand, hand resting on the glass: does anything get pressed by accident, does a resting hand wipe or colour in Zauberwasser and Bunte Bilder, and does a finger still work after the pen was used? Does he find these without help: another picture, bigger sponge, cover again, sticker bigger/turn/copy/bin, four or nine puzzle pieces? Which picture button does he not understand? Are the size dots and pens in Malatelier large enough to hit? |
+| PENS-01 | The magic pens (phase 2) | S Pen: draw a quick long line with each new pen and with the kaleidoscope on; does the line keep up with the hand? Hold the pencil flat: does it shade wide, and does it stay thin while he writes normally (the angle is a guess)? Does he find out alone what the wand does? Can he hit fifteen pens, or are they too small now? |
 
 ## Device findings
 

@@ -82,6 +82,8 @@
     arc: '<path d="M8 47v-4a24 24 0 0 1 48 0v4" fill="none" stroke="#e0573f" stroke-width="7"/><path d="M15 47v-4a17 17 0 0 1 34 0v4" fill="none" stroke="#f6c453" stroke-width="7"/><path d="M22 47v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#58a7d8" stroke-width="7"/>',
     butterfly:
       '<path d="M30 30C20 8 6 12 8 25c1 7 8 9 14 8-9 3-11 13-5 17 6 3 12-5 13-14Z" fill="#a983c0"/><path d="M34 30c10-22 24-18 22-5-1 7-8 9-14 8 9 3 11 13 5 17-6 3-12-5-13-14Z" fill="#a983c0" opacity=".45"/><path d="M32 12v42" fill="none" stroke="#3d4a44" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>',
+    kaleido:
+      '<g stroke="#fff" stroke-width="2"><g fill="#e0573f"><path d="M32 32 25 14l7-8 7 8Z"/><path d="M32 32 25 14l7-8 7 8Z" transform="rotate(120 32 32)"/><path d="M32 32 25 14l7-8 7 8Z" transform="rotate(240 32 32)"/></g><g fill="#58a7d8"><path d="M32 32 25 14l7-8 7 8Z" transform="rotate(60 32 32)"/><path d="M32 32 25 14l7-8 7 8Z" transform="rotate(180 32 32)"/><path d="M32 32 25 14l7-8 7 8Z" transform="rotate(300 32 32)"/></g></g><circle cx="32" cy="32" r="6" fill="#f6c453" stroke="#fff" stroke-width="2"/>',
     fields1: `${sheet(8, 12, 48, 40)}<path d="M9.5 13.5H32v37H9.5Z" fill="#f6c453"/>`,
     fields2: `${sheet(8, 12, 48, 40)}<path d="M9.5 13.5H32V32H9.5Z" fill="#f6c453"/><path d="M32 32h22.5v18.5H32Z" fill="#7fb868"/><path d="M32 12v40M8 32h48" stroke="${INK}" stroke-width="3"/>`,
     fields3: `${sheet(8, 12, 48, 40)}<path d="M9.5 13.5h12.5v12H9.5ZM42 25.5h12.5v13H42Z" fill="#f6c453"/><path d="M22 25.5h20v13H22Z" fill="#7fb868"/><path d="M42 38.5h12.5v12H42ZM22 13.5h20v12H22Z" fill="#e98a78"/><path d="M22 12v40m20-40v40M8 25.5h48M8 38.5h48" stroke="${INK}" stroke-width="2.5"/>`,

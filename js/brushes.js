@@ -9,6 +9,12 @@
     ["water", "Wasserfarbe"],
     ["spray", "Sprühfarbe"],
     ["star", "Sternenstaub"],
+    ["glitter", "Glitzerstift"],
+    ["neon", "Leuchtstift"],
+    ["dino", "Dino-Spuren"],
+    ["tyre", "Reifenspuren"],
+    ["brick", "Bausteine"],
+    ["wand", "Zauberstift"],
     ["erase", "Radierer"],
   ];
   function illustration(key) {
@@ -28,6 +34,22 @@
       spray:
         '<path d="M14 14h12v6H14Z" fill="#bcc8bf"/><path d="M17 8h6v6h-6Z" fill="#425a50"/><rect x="11" y="19" width="18" height="28" rx="4" fill="currentColor"/><path d="M15 25v16" stroke="#fff" opacity=".5" stroke-width="2.5"/><g fill="currentColor"><circle cx="11" cy="9" r="1.8"/><circle cx="6" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="2" cy="9" r="1.2"/></g>',
       star: '<path d="m18 5 4.5 9.5 10.5 1.2-7.8 7.1 2.1 10.2L18 28l-9.3 5 2.1-10.2L3 15.7l10.5-1.2Z" fill="currentColor"/><path d="m29 33 1.7 3.8 4.1.4-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4.1-.4ZM8 36l1.3 2.8 3 .3-2.2 2.1.6 3L8 42.7l-2.7 1.5.6-3-2.2-2.1 3-.3Z" fill="currentColor" opacity=".7"/>',
+      glitter:
+        '<rect x="9" y="3" width="13" height="29" rx="3" fill="currentColor"/><path d="M9 31h13l-6.5 13Z" fill="currentColor"/><g fill="#fff"><circle cx="13" cy="9" r="1.5"/><circle cx="18" cy="14" r="1.3"/><circle cx="12.5" cy="19" r="1.2"/><circle cx="17.5" cy="24" r="1.5"/><circle cx="14" cy="29" r="1.1"/></g><path d="m27 28 1.8 5.200L34 35l-5.2 1.800L27 42l-1.8-5.200L20 35l5.2-1.800Z" fill="#ffd95e" stroke="#fff" stroke-width="1"/>',
+      neon: '<path d="M18 5v26" stroke="currentColor" stroke-width="17" stroke-linecap="round" opacity=".32"/><path d="M18 5v28" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M18 6v26" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M13 38h10v5a5 5 0 0 1-10 0Z" fill="#425a50"/>',
+      dino: [
+        [11, 36],
+        [25, 14],
+      ]
+        .map(
+          ([x, y]) =>
+            `<path transform="translate(${x} ${y}) rotate(-90) scale(.25)" fill="currentColor" d="${MagicPens.foot}"/>`,
+        )
+        .join(""),
+      tyre: '<g fill="currentColor"><path d="M17 1v5L9 11v4H4V9ZM17 13v5L9 23v4H4v-6ZM17 25v5L9 35v4H4v-6ZM17 37v5L9 47v2H4v-4ZM19 1v5l8 5v4h5V9ZM19 13v5l8 5v4h5v-6ZM19 25v5l8 5v4h5v-6ZM19 37v5l8 5v2h5v-4Z"/></g>',
+      brick:
+        '<rect x="3" y="17" width="30" height="21" rx="2.5" fill="currentColor"/><path d="M6 11h8v7H6Zm16 0h8v7h-8Z" fill="currentColor"/><path d="M3 32h30v3.500a2.5 2.5 0 0 1-2.5 2.500h-25A2.5 2.5 0 0 1 3 35.500Z" fill="#000" opacity=".2"/><path d="M6 11h8v2.500H6Zm16 0h8v2.500h-8ZM3 19.500A2.5 2.5 0 0 1 5.5 17h25a2.5 2.5 0 0 1 2.5 2.500Z" fill="#fff" opacity=".45"/>',
+      wand: '<path d="m7 46 14-25" stroke="#6b4a8f" stroke-width="6" stroke-linecap="round"/><path d="m7 46 3-5.5" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><path d="m24 2 3.3 7.2 7.7.9-5.7 5.3 1.5 7.600L24 19.2 17.2 23l1.5-7.600L13 10.100l7.7-.9Z" fill="#ffc93c" stroke="#fff" stroke-width="1"/><g><circle cx="7" cy="12" r="2.2" fill="#e0573f"/><circle cx="31" cy="31" r="2.2" fill="#58a7d8"/><circle cx="24" cy="38" r="1.7" fill="#7fb868"/></g>',
       erase:
         '<g transform="rotate(28 18 25)"><rect x="9" y="6" width="18" height="38" rx="4" fill="#6f9bd1"/><path d="M9 30h18v10a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4Z" fill="#f0a3b4"/><path d="M9 27h18v4H9Z" fill="#fff"/></g>',
     }[key];
@@ -43,19 +65,31 @@
       "</svg>"
     );
   }
-  function render(
-    ctx,
-    a,
-    b,
-    { brush, size, color, rainbow, mirror, width, paper },
-    state,
-  ) {
+  function render(ctx, a, b, options, state) {
+    const { brush, size, color, rainbow, mirror, width, paper } = options;
+    if (brush === "wand") return MagicPens.wand(ctx, a, b, options, state);
+    if (MagicPens.trails[brush])
+      return MagicPens.trail(
+        ctx,
+        a,
+        b,
+        {
+          ...options,
+          pigment: (hue) => (rainbow ? `hsl(${hue % 360} 70% 55%)` : color),
+        },
+        state,
+      );
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
     const spacing =
-      brush === "star" ? Math.max(12, size * 2.8) : Math.max(0.5, size * 0.16);
+      brush === "star"
+        ? Math.max(12, size * 2.8)
+        : brush === "glitter" || brush === "neon"
+          ? Math.max(1, size * 0.14)
+          : Math.max(0.5, size * 0.16);
     let offset = state.remaining || 0;
     state.startHue ??= state.hue;
-    function dab(x, y, p) {
+    // `f`: how flat the pen lies. A flat pencil or crayon shades with its side.
+    function dab(x, y, p, f) {
       const pressure = 0.25 + p * 1.5;
       const radius = Math.max(0.35, (size * pressure) / 2);
       const pigment =
@@ -71,13 +105,24 @@
         ctx.arc(dx, dy, r, 0, Math.PI * 2);
         ctx.fill();
       };
-      if (brush === "pencil" || brush === "crayon") {
-        const r = radius * (brush === "pencil" ? 0.7 : 1.6);
-        ctx.globalAlpha = brush === "pencil" ? 0.18 : 0.3;
+      if (brush === "glitter")
+        MagicPens.glitter(ctx, x, y, { size, pigment, pressure });
+      else if (brush === "neon")
+        MagicPens.neon(ctx, x, y, {
+          size,
+          pressure,
+          pigment: rainbow
+            ? `hsl(${state.hue % 360} 100% 56%)`
+            : MagicPens.light(color),
+        });
+      else if (brush === "pencil" || brush === "crayon") {
+        const wide = 1 + f * (brush === "pencil" ? 5 : 1.5),
+          r = radius * (brush === "pencil" ? 0.7 : 1.6) * wide;
+        ctx.globalAlpha = (brush === "pencil" ? 0.18 : 0.3) / (1 + f * 5);
         circle(x, y, r);
-        ctx.globalAlpha = 0.32;
+        ctx.globalAlpha = 0.32 / (1 + f);
         // Small pigment flecks leave the underlying drawing visible through the grain.
-        for (let i = 0; i < Math.max(2, r * 2); i++) {
+        for (let i = 0; i < Math.max(2, (r * 2) / wide); i++) {
           const angle = Math.random() * Math.PI * 2,
             d = Math.sqrt(Math.random()) * r;
           circle(
@@ -136,10 +181,11 @@
       const t = distance ? offset / distance : 0;
       const x = a.x + (b.x - a.x) * t,
         y = a.y + (b.y - a.y) * t,
-        p = a.p + (b.p - a.p) * t;
+        p = a.p + (b.p - a.p) * t,
+        f = (a.f || 0) + ((b.f || 0) - (a.f || 0)) * t;
       state.hue += spacing * 0.35;
-      dab(x, y, p);
-      if (mirror) dab(width - x, y, p);
+      dab(x, y, p, f);
+      if (mirror) dab(width - x, y, p, f);
     }
     state.remaining = offset - distance;
     ctx.restore();

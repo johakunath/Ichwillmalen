@@ -24,6 +24,9 @@
     size = 6,
     rainbow = false,
     mirror = false,
+    kaleido = false,
+    // The last real pen: a colour chosen with eraser or wand returns to it.
+    pen = "pencil",
     hue = 0,
     hand = false;
   let undoStack = [],
@@ -275,6 +278,14 @@
         e.pointerType === "pen" && e.pressure
           ? Math.max(0.15, e.pressure)
           : 0.5,
+      // 0 while the pen stands as in writing, 1 when it lies almost flat.
+      f:
+        e.pointerType === "pen"
+          ? Math.max(
+              0,
+              Math.min(1, (Math.hypot(e.tiltX, e.tiltY) - 48) / 17),
+            ) || 0
+          : 0,
     };
   }
   const tools = document.querySelector(".drawing-tools"),
@@ -296,9 +307,10 @@
     b.dataset.color = value;
     colors.append(b);
   });
+  const colorless = (key) => key === "erase" || key === "wand";
   function chooseColor(value) {
     color = value;
-    if (brush === "erase") chooseBrush("pencil");
+    if (colorless(brush)) chooseBrush(pen);
     rainbow = false;
     rainbowBtn.classList.remove("on");
     rainbowBtn.setAttribute("aria-pressed", "false");
@@ -317,6 +329,7 @@
   });
   function chooseBrush(value) {
     brush = value;
+    if (!colorless(brush)) pen = brush;
     hand = false;
     handBtn.classList.remove("on");
     handBtn.setAttribute("aria-pressed", "false");
@@ -343,19 +356,83 @@
   });
   const rainbowBtn = Studio.button("arc", "Regenbogenfarben", () => {
     rainbow = !rainbow;
-    // The eraser has no colours: rainbow continues with a pen, as a colour does.
-    if (rainbow && brush === "erase") chooseBrush("pencil");
+    // Eraser and wand have no colours: rainbow goes on with a pen, as a colour does.
+    if (rainbow && colorless(brush)) chooseBrush(pen);
     rainbowBtn.classList.toggle("on", rainbow);
     rainbowBtn.setAttribute("aria-pressed", String(rainbow));
     showInk();
   });
-  const mirrorBtn = Studio.button("butterfly", "Spiegelmalen", () => {
-    mirror = !mirror;
-    mirrorBtn.classList.toggle("on", mirror);
-    mirrorBtn.setAttribute("aria-pressed", String(mirror));
+  const mirrorBtn = Studio.button("butterfly", "Spiegelmalen", () =>
+    setSymmetry(!mirror, false),
+  );
+  const kaleidoBtn = Studio.button("kaleido", "Kaleidoskop", () =>
+    setSymmetry(false, !kaleido),
+  );
+  // One picture beside its mirror, or six around the middle; never both.
+  function setSymmetry(two, six) {
+    mirror = two;
+    kaleido = six;
+    for (const [b, on] of [
+      [mirrorBtn, mirror],
+      [kaleidoBtn, kaleido],
+    ]) {
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+  }
+  document
+    .getElementById("draw-magic")
+    .append(rainbowBtn, mirrorBtn, kaleidoBtn);
+  let around = null;
+  // The six turns of the kaleidoscope, each with its mirror image.
+  const turns = Array.from({ length: 12 }, (_, i) => {
+    const angle = (Math.floor(i / 2) * Math.PI) / 3,
+      flip = i % 2 ? -1 : 1,
+      cos = Math.cos(angle),
+      sin = Math.sin(angle);
+    return [
+      cos * flip,
+      sin * flip,
+      -sin,
+      cos,
+      WIDTH / 2 - (cos * flip * WIDTH) / 2 + (sin * HEIGHT) / 2,
+      HEIGHT / 2 - (sin * flip * WIDTH) / 2 - (cos * HEIGHT) / 2,
+    ];
   });
-  document.getElementById("draw-magic").append(rainbowBtn, mirrorBtn);
+  const turned = ({ x, y, p }, [a, b, c, d, e, f]) => ({
+    x: a * x + c * y + e,
+    y: b * x + d * y + f,
+    p,
+  });
+  // The part of the ink layer this stroke has reached, with room for the widest
+  // pen: the kaleidoscope copies only that.
+  function reach(...points) {
+    const room = 20 + size * 6,
+      box = (stroke.box ??= { l: WIDTH, t: HEIGHT, r: 0, b: 0 });
+    for (const { x, y } of points) {
+      box.l = Math.max(0, Math.min(box.l, Math.floor(x - room)));
+      box.t = Math.max(0, Math.min(box.t, Math.floor(y - room)));
+      box.r = Math.min(WIDTH, Math.max(box.r, Math.ceil(x + room)));
+      box.b = Math.min(HEIGHT, Math.max(box.b, Math.ceil(y + room)));
+    }
+  }
   function drawSegment(a, b) {
+    if (kaleido) reach(a, b);
+    if (brush === "wand") {
+      // The wand works on what lies under it, so it goes to every place itself.
+      const places = kaleido
+        ? turns
+        : [[1, 0, 0, 1, 0, 0], ...(mirror ? [[-1, 0, 0, 1, WIDTH, 0]] : [])];
+      for (const place of places)
+        Brushes.render(
+          inkCtx,
+          turned(a, place),
+          turned(b, place),
+          { brush, size },
+          stroke,
+        );
+      return;
+    }
     Brushes.render(
       inkCtx,
       a,
@@ -366,10 +443,29 @@
   }
   function composite() {
     Brushes.finish(inkCtx, { brush, color, rainbow, width: WIDTH }, stroke);
+    let layer = ink;
+    if (kaleido && brush !== "wand") {
+      if (!around) {
+        around = document.createElement("canvas");
+        around.width = WIDTH;
+        around.height = HEIGHT;
+      }
+      const c = around.getContext("2d");
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, WIDTH, HEIGHT);
+      const { l, t } = stroke.box,
+        w = stroke.box.r - l,
+        h = stroke.box.b - t;
+      for (const turn of turns) {
+        c.setTransform(...turn);
+        if (w > 0 && h > 0) c.drawImage(ink, l, t, w, h, l, t, w, h);
+      }
+      layer = around;
+    }
     ctx.drawImage(stroke.base, 0, 0);
     ctx.save();
     ctx.globalAlpha = Brushes.opacity(brush);
-    ctx.drawImage(ink, 0, 0);
+    ctx.drawImage(layer, 0, 0);
     ctx.restore();
   }
   function startStroke(e) {
@@ -377,13 +473,43 @@
     const p = point(e);
     inkCtx.clearRect(0, 0, WIDTH, HEIGHT);
     stroke = { last: p, remaining: 0, hue, base: snapshot(), hadArt: hasArt };
+    if (brush === "wand") {
+      stroke.magic = MagicPens.wandSource(stroke.base, PAPER);
+      twinkle(e);
+    }
     drawSegment(p, p);
     composite();
     hasArt = true;
     hint.classList.add("hidden");
   }
+  // Little lights follow the wand and go out again, also where there is no
+  // colour to change: they are never part of the picture.
+  let twinkled = 0;
+  function twinkle(e) {
+    if (
+      performance.now() - twinkled < 45 ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    twinkled = performance.now();
+    const r = stage.getBoundingClientRect(),
+      light = document.createElement("i");
+    light.className = "twinkle";
+    light.style.left = e.clientX - r.left + (Math.random() - 0.5) * 46 + "px";
+    light.style.top = e.clientY - r.top + (Math.random() - 0.5) * 46 + "px";
+    light.style.setProperty(
+      "--light",
+      ["#ffc93c", "#e0573f", "#58a7d8", "#7fb868", "#a983c0"][
+        Math.floor(Math.random() * 5)
+      ],
+    );
+    light.addEventListener("animationend", () => light.remove());
+    stage.append(light);
+  }
   function endStroke() {
     if (active === null) return;
+    // A wand that met no colour has changed nothing: no step to take back.
+    if (stroke.magic && !stroke.touched) return cancelStroke();
     undoStack.push(stroke.base);
     while (undoStack.length > HISTORY_LIMIT) release(undoStack.shift());
     redoStack.forEach(release);
@@ -464,6 +590,7 @@
         stroke.last = p;
       }
       composite();
+      if (stroke.magic) twinkle(e);
     }
     e.preventDefault();
   });
@@ -521,12 +648,10 @@
       size = transfer.size;
       Studio.select(sizes, sizes.querySelector('[data-size="' + size + '"]'));
       rainbow = transfer.rainbow;
-      mirror = transfer.mirror;
       rainbowBtn.classList.toggle("on", rainbow);
       rainbowBtn.setAttribute("aria-pressed", String(rainbow));
       showInk();
-      mirrorBtn.classList.toggle("on", mirror);
-      mirrorBtn.setAttribute("aria-pressed", String(mirror));
+      setSymmetry(transfer.mirror, transfer.kaleido);
       zoom = transfer.zoom;
       pan = transfer.pan;
       updateUndo();
@@ -554,6 +679,7 @@
         size,
         rainbow,
         mirror,
+        kaleido,
         zoom,
         pan: { ...pan },
         undoStack,
