@@ -2,6 +2,11 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Content batches from 2026-12-24
+
+- The owner asked for steady content growth: one PR at a time; the agent fixes review findings and merges itself, then goes on. Device checks no longer hold this up.
+- **Batch 1:** eleven new colouring pages (`tools/art/jobs/vector-coloring.json`), drawn as vectors because the cloud session has no FLUX: Dino-Bus, Monstertruck, T-Rex im Rennauto, Betonmischer, Baustein-Langhals, Autotransporter, Radlader, Dino im Heißluftballon, Abschleppwagen, Straßenwalze, Baustein-Schiff. Drawing kit and steps are in docs/IMAGE_PIPELINE.md. Cache `studio-v22`. Device check ART-03.
+
 ## Sounds and strong colours on 2026-12-22
 
 - The owner said yes to both open questions.
@@ -80,7 +85,7 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Next
 
-1. Device checks RAIL-01, TAB-03, PENS-01, PEN3-01 and SOUND-01 on the tablet. All four phases of the plan are built; nothing new should start before these.
+1. Device checks RAIL-01, TAB-03, PENS-01, PEN3-01 and SOUND-01 on the tablet, plus ART-03. All four phases of the plan are built; content batches go on beside the checks.
 2. Open questions for the owner are in docs/BACKLOG.md (place for the body pictures).
 
 ## Things that are easy to get wrong
@@ -93,4 +98,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-22 (sounds and colours): 77 checks, Chromium on Linux. GitHub CI runs the same checks. Not tried on the tablet.
+2026-12-24 (content batch 1): core tests and all six browser suites pass, Chromium on Linux; each new page opened and tap-filled in the app. Not tried on the tablet.

@@ -12,7 +12,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 
 - He is not a programmer. Do all code, git, installs and builds yourself. Give him steps only for the GitHub website or the tablet.
 - **Mockup first.** Before building a new visual, layout or activity whose form is not settled, show an SVG mockup with example content in the chat and let him choose.
-- Work in phases, **one PR per phase**. He reviews and merges on GitHub; never merge yourself.
+- Work in phases, **one PR per phase**. Content batches (owner decision 2026-12-24): open the PR, fix the review findings, and merge it yourself once the checks are green, then start the next one. Anything that changes how the app works or looks still waits for his choice.
 - Before every PR run `npm run check`. Bump `CACHE` in `sw.js` whenever shipped files change, and run `npm run versions` whenever pictures change (it writes the hashes the offline update uses).
 - At the end of a phase update `HANDOVER.md` (current state) and `FEATURE-REQUESTS.md` (phase table, device findings). New ideas go into `docs/BACKLOG.md`, not into those two files.
 - Show pictures on a contact sheet for the owner. Offer two variants for local image models and one checked picture for Codex ImageGen.
@@ -59,7 +59,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 | `gallery.js`, `templates/manifest.json`, `templates/` | Picture picker and picture library | |
 | `sw.js`, `manifest.webmanifest`, `icons/`, `templates/versions.json`, `tools/versions.cjs` | Offline cache, picture hashes for updates, installation | Shipping files |
 | `tests/`, `tools/check.cjs`, `tools/serve.cjs`, `tools/audit-screens.cjs` | Checks, local server, screenshot contact sheets | |
-| `tools/art/` | Picture generation (`make_art.py`) and jobs files | Picture work |
+| `tools/art/` | Picture generation (`make_art.py`), jobs files, vector drawing kit (`vector/`) | Picture work |
 
 ## Commands
 
