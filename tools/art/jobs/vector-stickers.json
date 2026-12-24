@@ -1,0 +1,240 @@
+{
+  "set": "vector-stickers",
+  "variants": 1,
+  "target": {
+    "section": "stickers",
+    "dir": "templates/stickers"
+  },
+  "jobs": [
+    {
+      "id": "monstertruck",
+      "name": "Monstertruck",
+      "kind": "sticker",
+      "subject": "Monstertruck",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/monstertruck.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "rennauto",
+      "name": "Rennauto",
+      "kind": "sticker",
+      "subject": "Rennauto",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/rennauto.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "radlader",
+      "name": "Radlader",
+      "kind": "sticker",
+      "subject": "Radlader",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/radlader.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "regenbogen",
+      "name": "Regenbogen",
+      "kind": "sticker",
+      "subject": "Regenbogen",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/regenbogen.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "strassenwalze",
+      "name": "Straßenwalze",
+      "kind": "sticker",
+      "subject": "Straßenwalze",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/strassenwalze.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "abschleppwagen",
+      "name": "Abschleppwagen",
+      "kind": "sticker",
+      "subject": "Abschleppwagen",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/abschleppwagen.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "planierraupe",
+      "name": "Planierraupe",
+      "kind": "sticker",
+      "subject": "Planierraupe",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/planierraupe.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "postauto",
+      "name": "Postauto",
+      "kind": "sticker",
+      "subject": "Postauto",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/postauto.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "waggon",
+      "name": "Zugwaggon",
+      "kind": "sticker",
+      "subject": "Zugwaggon",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/waggon.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "ufo",
+      "name": "Ufo",
+      "kind": "sticker",
+      "subject": "Ufo",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/ufo.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "u-boot",
+      "name": "U-Boot",
+      "kind": "sticker",
+      "subject": "U-Boot",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/u-boot.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "segelboot",
+      "name": "Segelboot",
+      "kind": "sticker",
+      "subject": "Segelboot",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/segelboot.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "heissluftballon",
+      "name": "Heißluftballon",
+      "kind": "sticker",
+      "subject": "Heißluftballon",
+      "theme": "vehicles",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/heissluftballon.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "haus",
+      "name": "Haus",
+      "kind": "sticker",
+      "subject": "Haus",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/haus.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "leuchtturm",
+      "name": "Leuchtturm",
+      "kind": "sticker",
+      "subject": "Leuchtturm",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/leuchtturm.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "zelt",
+      "name": "Zelt",
+      "kind": "sticker",
+      "subject": "Zelt",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/zelt.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "apfelbaum",
+      "name": "Apfelbaum",
+      "kind": "sticker",
+      "subject": "Apfelbaum",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/apfelbaum.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "tanne",
+      "name": "Tanne",
+      "kind": "sticker",
+      "subject": "Tanne",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/tanne.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "blume",
+      "name": "Blume",
+      "kind": "sticker",
+      "subject": "Blume",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/blume.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "sonne",
+      "name": "Sonne",
+      "kind": "sticker",
+      "subject": "Sonne",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/sonne.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "wolke",
+      "name": "Wolke",
+      "kind": "sticker",
+      "subject": "Wolke",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/wolke.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "mond",
+      "name": "Mond",
+      "kind": "sticker",
+      "subject": "Mond",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/mond.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "stern",
+      "name": "Stern",
+      "kind": "sticker",
+      "subject": "Stern",
+      "theme": "nature",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stickers/stern.svg",
+      "pick": "v1"
+    }
+  ]
+}

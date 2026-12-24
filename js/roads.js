@@ -179,8 +179,8 @@
     ["traktor", "Traktor", 1],
     ["kipplaster", "Kipplaster", -1],
     ["bus", "Bus", -1],
-    ["betonmischer", "Betonmischer", -1],
-    ["krankenwagen", "Krankenwagen", -1],
+    ["monstertruck", "Monstertruck", 1],
+    ["rennauto", "Rennauto", 1],
     ["dampflok", "Dampflok", -1],
     ["baustein-auto", "Baustein-Auto", 1],
   ];

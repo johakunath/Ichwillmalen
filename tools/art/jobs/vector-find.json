@@ -1,0 +1,50 @@
+{
+  "set": "vector-find",
+  "variants": 1,
+  "target": {
+    "section": "find",
+    "dir": "templates/find"
+  },
+  "jobs": [
+    {
+      "id": "dino-strand",
+      "name": "Der Dino-Strand",
+      "kind": "scene",
+      "subject": "Der Dino-Strand",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-find/dino-strand.svg",
+      "pick": "v1",
+      "theme": "dino-tal"
+    },
+    {
+      "id": "strassenbau",
+      "name": "Die neue Straße",
+      "kind": "scene",
+      "subject": "Die neue Straße",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-find/strassenbau.svg",
+      "pick": "v1",
+      "theme": "baustelle"
+    },
+    {
+      "id": "bahnhof-am-see",
+      "name": "Der Bahnhof am See",
+      "kind": "scene",
+      "subject": "Der Bahnhof am See",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-find/bahnhof-am-see.svg",
+      "pick": "v1",
+      "theme": "bahnhof"
+    },
+    {
+      "id": "bausteinpark",
+      "name": "Der Bausteinpark",
+      "kind": "scene",
+      "subject": "Der Bausteinpark",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-find/bausteinpark.svg",
+      "pick": "v1",
+      "theme": "bausteinstadt"
+    }
+  ]
+}
