@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="940" viewBox="0 0 900 940">
+  <defs><linearGradient id="g9b6236" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#af815e"/><stop offset=".5" stop-color="#9b6236"/><stop offset="1" stop-color="#8e542e"/></linearGradient><linearGradient id="ga9dcf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae3f5"/><stop offset=".5" stop-color="#a9dcf3"/><stop offset="1" stop-color="#99b5c6"/></linearGradient><linearGradient id="ge23a2e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e86158"/><stop offset=".5" stop-color="#e23a2e"/><stop offset="1" stop-color="#c73428"/></linearGradient><linearGradient id="gfbbf1d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fccc4a"/><stop offset=".5" stop-color="#fbbf1d"/><stop offset="1" stop-color="#db9e1a"/></linearGradient><linearGradient id="gfbf8f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf9f3"/><stop offset=".5" stop-color="#fbf8f0"/><stop offset="1" stop-color="#dbccc3"/></linearGradient></defs>
+  <g fill="none" stroke="#3a2418" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M430 40V720" fill="none" stroke-width="40"/><path d="M430 40V720" fill="none" stroke="#9b6236" stroke-width="14"/><path d="M430 40V720" fill="none" stroke="#fff" opacity=".35" stroke-width="4" transform="translate(0 -3)"/>
+    <path d="M455 60C660 130 780 330 790 600H455Z" fill="url(#ge23a2e)"/>
+    <clipPath id="k7"><path d="M405 130C270 260 150 430 110 600H405Z"/></clipPath><path d="M405 130C270 260 150 430 110 600H405Z" fill="url(#gfbf8f0)"/><g clip-path="url(#k7)"><g stroke="#2274cc" stroke-width="46"><path d="M60 330H420M60 470H420"/></g></g><path d="M405 130C270 260 150 430 110 600H405Z" fill="none"/>
+    <path d="M490 110C610 170 690 270 725 400" fill="none" stroke="#fff" stroke-width="14" opacity="0.45"/>
+    <path d="M430 40L560 15V85L430 100Z" fill="url(#gfbbf1d)"/>
+    <path d="M50 690H860C850 800 780 890 690 900H230C130 890 60 800 50 690Z" fill="url(#g9b6236)"/>
+    <path d="M40 660H870Q885 660 885 680V700Q885 720 870 720H40Q25 720 25 700V680Q25 660 40 660Z" fill="url(#gfbf8f0)"/>
+    <path d="M95 790H812" fill="none" stroke-width="9"/>
+    <circle cx="290" cy="800" r="34" fill="url(#ga9dcf3)"/>
+    <circle cx="450" cy="800" r="34" fill="url(#ga9dcf3)"/>
+    <circle cx="610" cy="800" r="34" fill="url(#ga9dcf3)"/>
+  </g>
+</svg>

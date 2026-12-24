@@ -1,0 +1,55 @@
+{
+  "set": "vector-stages",
+  "variants": 1,
+  "target": {
+    "section": "stages",
+    "dir": "templates/stages"
+  },
+  "jobs": [
+    {
+      "id": "buehne-unterwasser",
+      "name": "Unter Wasser",
+      "kind": "scene",
+      "subject": "Unter Wasser",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stages/buehne-unterwasser.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "buehne-weltall",
+      "name": "Im Weltall",
+      "kind": "scene",
+      "subject": "Im Weltall",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stages/buehne-weltall.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "buehne-rennstrecke",
+      "name": "Auf der Rennstrecke",
+      "kind": "scene",
+      "subject": "Auf der Rennstrecke",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stages/buehne-rennstrecke.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "buehne-nachtwiese",
+      "name": "Die Wiese bei Nacht",
+      "kind": "scene",
+      "subject": "Die Wiese bei Nacht",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stages/buehne-nachtwiese.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "buehne-vulkaninsel",
+      "name": "Die Vulkaninsel",
+      "kind": "scene",
+      "subject": "Die Vulkaninsel",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-stages/buehne-vulkaninsel.svg",
+      "pick": "v1"
+    }
+  ]
+}

@@ -59,7 +59,7 @@ He loves dinosaurs, vehicles of every kind and building bricks. The goal is a ca
 | `gallery.js`, `templates/manifest.json`, `templates/` | Picture picker and picture library | |
 | `sw.js`, `manifest.webmanifest`, `icons/`, `templates/versions.json`, `tools/versions.cjs` | Offline cache, picture hashes for updates, installation | Shipping files |
 | `tests/`, `tools/check.cjs`, `tools/serve.cjs`, `tools/audit-screens.cjs` | Checks, local server, screenshot contact sheets | |
-| `tools/art/` | Picture generation (`make_art.py`), jobs files, vector drawing kit (`vector/`) | Picture work |
+| `tools/art/` | Picture generation (`make_art.py`), jobs files, vector drawing kits (`vector/kit.py` line art, `vector/color.py` coloured) | Picture work |
 
 ## Commands
 

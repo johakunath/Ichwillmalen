@@ -1,0 +1,80 @@
+{
+  "set": "vector-water",
+  "variants": 1,
+  "target": {
+    "section": "water",
+    "dir": "templates/water"
+  },
+  "jobs": [
+    {
+      "id": "monstertruck-sprung",
+      "name": "Der Monstertruck springt",
+      "kind": "scene",
+      "subject": "Der Monstertruck springt",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/monstertruck-sprung.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    },
+    {
+      "id": "ballon-dino",
+      "name": "Dinos im Heißluftballon",
+      "kind": "scene",
+      "subject": "Dinos im Heißluftballon",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/ballon-dino.svg",
+      "pick": "v1",
+      "theme": "dinos"
+    },
+    {
+      "id": "rennauto-ziel",
+      "name": "Das Rennauto auf der Strecke",
+      "kind": "scene",
+      "subject": "Das Rennauto auf der Strecke",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/rennauto-ziel.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    },
+    {
+      "id": "ufo-bauernhof",
+      "name": "Das Ufo über der Wiese",
+      "kind": "scene",
+      "subject": "Das Ufo über der Wiese",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/ufo-bauernhof.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    },
+    {
+      "id": "leuchtturm-abend",
+      "name": "Der Leuchtturm am Abend",
+      "kind": "scene",
+      "subject": "Der Leuchtturm am Abend",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/leuchtturm-abend.svg",
+      "pick": "v1",
+      "theme": "nature"
+    },
+    {
+      "id": "radlader-kies",
+      "name": "Der Radlader im Sand",
+      "kind": "scene",
+      "subject": "Der Radlader im Sand",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/radlader-kies.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    },
+    {
+      "id": "dino-zelten",
+      "name": "Der Dino zeltet",
+      "kind": "scene",
+      "subject": "Der Dino zeltet",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-water/dino-zelten.svg",
+      "pick": "v1",
+      "theme": "dinos"
+    }
+  ]
+}

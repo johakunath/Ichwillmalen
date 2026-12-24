@@ -1,0 +1,60 @@
+{
+  "set": "vector-puzzle",
+  "variants": 1,
+  "target": {
+    "section": "puzzle",
+    "dir": "templates/puzzle"
+  },
+  "jobs": [
+    {
+      "id": "baustellen-parade",
+      "name": "Alle Baumaschinen",
+      "kind": "scene",
+      "subject": "Alle Baumaschinen",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-puzzle/baustellen-parade.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    },
+    {
+      "id": "weltraum",
+      "name": "Unterwegs im Weltraum",
+      "kind": "scene",
+      "subject": "Unterwegs im Weltraum",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-puzzle/weltraum.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    },
+    {
+      "id": "unter-wasser",
+      "name": "Unter Wasser",
+      "kind": "scene",
+      "subject": "Unter Wasser",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-puzzle/unter-wasser.svg",
+      "pick": "v1",
+      "theme": "animals"
+    },
+    {
+      "id": "dino-zug",
+      "name": "Der Dino-Zug",
+      "kind": "scene",
+      "subject": "Der Dino-Zug",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-puzzle/dino-zug.svg",
+      "pick": "v1",
+      "theme": "dinos"
+    },
+    {
+      "id": "strassenfest",
+      "name": "Straßenfest in der Stadt",
+      "kind": "scene",
+      "subject": "Straßenfest in der Stadt",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-puzzle/strassenfest.svg",
+      "pick": "v1",
+      "theme": "vehicles"
+    }
+  ]
+}

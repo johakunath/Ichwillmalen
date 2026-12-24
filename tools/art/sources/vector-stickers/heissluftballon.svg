@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1080" viewBox="0 0 800 1080">
+  <defs><linearGradient id="g2274cc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e90d6"/><stop offset=".5" stop-color="#2274cc"/><stop offset="1" stop-color="#2d62a6"/></linearGradient><linearGradient id="g9b6236" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#af815e"/><stop offset=".5" stop-color="#9b6236"/><stop offset="1" stop-color="#8e542e"/></linearGradient><linearGradient id="ge23a2e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e86158"/><stop offset=".5" stop-color="#e23a2e"/><stop offset="1" stop-color="#c73428"/></linearGradient><linearGradient id="gfbbf1d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fccc4a"/><stop offset=".5" stop-color="#fbbf1d"/><stop offset="1" stop-color="#db9e1a"/></linearGradient></defs>
+  <g fill="none" stroke="#3a2418" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M250 640L320 860M550 640L480 860M400 650V860" fill="none" stroke-width="9"/>
+    <clipPath id="k8"><path d="M400 700C330 700 285 650 235 590C130 470 40 400 40 270C40 110 200 20 400 20S760 110 760 270C760 400 670 470 565 590C515 650 470 700 400 700Z"/></clipPath><path d="M400 700C330 700 285 650 235 590C130 470 40 400 40 270C40 110 200 20 400 20S760 110 760 270C760 400 670 470 565 590C515 650 470 700 400 700Z" fill="url(#ge23a2e)"/><g clip-path="url(#k8)"><path d="M400 0C180 100 180 520 330 710H470C620 520 620 100 400 0Z" fill="url(#gfbbf1d)"/><path d="M400 0C310 120 310 560 370 710H430C490 560 490 120 400 0Z" fill="url(#g2274cc)"/></g><path d="M400 700C330 700 285 650 235 590C130 470 40 400 40 270C40 110 200 20 400 20S760 110 760 270C760 400 670 470 565 590C515 650 470 700 400 700Z" fill="none"/>
+    <path d="M105 240C115 160 170 105 240 80" fill="none" stroke="#fff" stroke-width="22" opacity="0.5"/>
+    <path d="M300 880H500L480 1030Q477 1055 455 1055H345Q323 1055 320 1030Z" fill="url(#g9b6236)"/>
+    <path d="M308 935H492M316 985H484M400 885V1050" fill="none" stroke-width="9"/>
+    <rect x="282" y="845" width="236" height="48" rx="20" fill="url(#g9b6236)"/>
+  </g>
+</svg>

@@ -1,5 +1,12 @@
 {
   "water": [
+    {"name":"Der Monstertruck springt","file":"templates/water/monstertruck-sprung.webp","theme":"vehicles"},
+    {"name":"Dinos im Heißluftballon","file":"templates/water/ballon-dino.webp","theme":"dinos"},
+    {"name":"Das Rennauto auf der Strecke","file":"templates/water/rennauto-ziel.webp","theme":"vehicles"},
+    {"name":"Das Ufo über der Wiese","file":"templates/water/ufo-bauernhof.webp","theme":"vehicles"},
+    {"name":"Der Leuchtturm am Abend","file":"templates/water/leuchtturm-abend.webp","theme":"nature"},
+    {"name":"Der Radlader im Sand","file":"templates/water/radlader-kies.webp","theme":"vehicles"},
+    {"name":"Der Dino zeltet","file":"templates/water/dino-zelten.webp","theme":"dinos"},
     {"name":"Der Dino und die Birne","file":"templates/water/birnen-dino.webp","theme":"dinos"},
     {"name":"Die Pistenraupe im Neuschnee","file":"templates/water/pistenraupe.webp","theme":"vehicles"},
     {"name":"Der Oktopus und die Muschel","file":"templates/water/oktopus-muschel.webp","theme":"animals"},
@@ -187,6 +194,10 @@
     {"name":"Star","file":"templates/pbn/star.svg","level":"easy","theme":"shapes"}
   ],
   "find": [
+    {"name":"Der Dino-Strand","file":"templates/find/dino-strand.webp","theme":"dino-tal"},
+    {"name":"Die neue Straße","file":"templates/find/strassenbau.webp","theme":"baustelle"},
+    {"name":"Der Bahnhof am See","file":"templates/find/bahnhof-am-see.webp","theme":"bahnhof"},
+    {"name":"Der Bausteinpark","file":"templates/find/bausteinpark.webp","theme":"bausteinstadt"},
     {"name":"Die Baustein-Bergwacht","file":"templates/find/baustein-bergwacht.webp","theme":"bausteinstadt"},
     {"name":"Die Drachenwerkstatt","file":"templates/find/drachenwerkstatt.webp","theme":"bausteinstadt"},
     {"name":"Der Fossilienhof","file":"templates/find/fossilienhof.webp","theme":"dino-tal"},
@@ -211,6 +222,11 @@
     {"name":"Busy town","file":"templates/find/town.svg","theme":"vehicles","retired":true}
   ],
   "puzzle": [
+    {"name":"Alle Baumaschinen","file":"templates/puzzle/baustellen-parade.webp","theme":"vehicles"},
+    {"name":"Unterwegs im Weltraum","file":"templates/puzzle/weltraum.webp","theme":"vehicles"},
+    {"name":"Unter Wasser","file":"templates/puzzle/unter-wasser.webp","theme":"animals"},
+    {"name":"Der Dino-Zug","file":"templates/puzzle/dino-zug.webp","theme":"dinos"},
+    {"name":"Straßenfest in der Stadt","file":"templates/puzzle/strassenfest.webp","theme":"vehicles"},
     {"name":"Die Seilbahn am Meer","file":"templates/puzzle/seilbahn-kueste.webp","theme":"vehicles"},
     {"name":"Der schwimmende Markt","file":"templates/puzzle/flussmarkt.webp","theme":"everyday"},
     {"name":"Durch die Kanalschleuse","file":"templates/puzzle/kanalschleuse.webp","theme":"vehicles"},
@@ -240,6 +256,29 @@
     {"name":"Kinderzimmer voller Bausteine","file":"templates/puzzle/kinderzimmer-bausteine.webp","theme":"bricks"}
   ],
   "stickers": [
+    {"name":"Monstertruck","file":"templates/stickers/monstertruck.webp","theme":"vehicles"},
+    {"name":"Rennauto","file":"templates/stickers/rennauto.webp","theme":"vehicles"},
+    {"name":"Radlader","file":"templates/stickers/radlader.webp","theme":"vehicles"},
+    {"name":"Regenbogen","file":"templates/stickers/regenbogen.webp","theme":"nature"},
+    {"name":"Straßenwalze","file":"templates/stickers/strassenwalze.webp","theme":"vehicles"},
+    {"name":"Abschleppwagen","file":"templates/stickers/abschleppwagen.webp","theme":"vehicles"},
+    {"name":"Planierraupe","file":"templates/stickers/planierraupe.webp","theme":"vehicles"},
+    {"name":"Postauto","file":"templates/stickers/postauto.webp","theme":"vehicles"},
+    {"name":"Zugwaggon","file":"templates/stickers/waggon.webp","theme":"vehicles"},
+    {"name":"Ufo","file":"templates/stickers/ufo.webp","theme":"vehicles"},
+    {"name":"U-Boot","file":"templates/stickers/u-boot.webp","theme":"vehicles"},
+    {"name":"Segelboot","file":"templates/stickers/segelboot.webp","theme":"vehicles"},
+    {"name":"Heißluftballon","file":"templates/stickers/heissluftballon.webp","theme":"vehicles"},
+    {"name":"Haus","file":"templates/stickers/haus.webp","theme":"nature"},
+    {"name":"Leuchtturm","file":"templates/stickers/leuchtturm.webp","theme":"nature"},
+    {"name":"Zelt","file":"templates/stickers/zelt.webp","theme":"nature"},
+    {"name":"Apfelbaum","file":"templates/stickers/apfelbaum.webp","theme":"nature"},
+    {"name":"Tanne","file":"templates/stickers/tanne.webp","theme":"nature"},
+    {"name":"Blume","file":"templates/stickers/blume.webp","theme":"nature"},
+    {"name":"Sonne","file":"templates/stickers/sonne.webp","theme":"nature"},
+    {"name":"Wolke","file":"templates/stickers/wolke.webp","theme":"nature"},
+    {"name":"Mond","file":"templates/stickers/mond.webp","theme":"nature"},
+    {"name":"Stern","file":"templates/stickers/stern.webp","theme":"nature"},
     {"name":"Wollmammut aus Filz","file":"templates/stickers/felt-wollmammut.webp","theme":"animals"},
     {"name":"Gelber Spielzeug-Gabelstapler","file":"templates/stickers/ton-gabelstapler.webp","theme":"vehicles"},
     {"name":"Bunter Bauklotz-Wasserturm","file":"templates/stickers/bauklotz-wasserturm.webp","theme":"bricks"},
@@ -287,6 +326,11 @@
     {"name":"Verkehrshütchen","file":"templates/stickers/huetchen.webp","theme":"everyday"}
   ],
   "stages": [
+    {"name":"Unter Wasser","file":"templates/stages/buehne-unterwasser.webp"},
+    {"name":"Im Weltall","file":"templates/stages/buehne-weltall.webp"},
+    {"name":"Auf der Rennstrecke","file":"templates/stages/buehne-rennstrecke.webp"},
+    {"name":"Die Wiese bei Nacht","file":"templates/stages/buehne-nachtwiese.webp"},
+    {"name":"Die Vulkaninsel","file":"templates/stages/buehne-vulkaninsel.webp"},
     {"name":"Der Hubschrauberplatz am Meer","file":"templates/stages/hubschrauberplatz.webp"},
     {"name":"Bausteinplatte","file":"templates/stages/bausteinplatte-gross.webp"},
     {"name":"Die Wetterwiese","file":"templates/stages/wetterwiese.webp"},

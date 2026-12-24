@@ -349,7 +349,13 @@ def export(jobs_path):
             image.convert("1").save(os.path.join(ROOT, file), optimize=True)
         elif kind == "sticker":
             file = "%s/%s.webp" % (target["dir"], job["id"])
-            cutout(source, os.path.join(ROOT, file), white=job.get("white", 232), holes=bool(job.get("holes")))
+            if variant.startswith("v"):  # vector stickers come with a transparent background
+                image = Image.open(source).convert("RGBA")
+                image = image.crop(image.getchannel("A").getbbox())
+                image.thumbnail((512, 512), Image.LANCZOS)
+                image.save(os.path.join(ROOT, file), quality=88, method=6)
+            else:
+                cutout(source, os.path.join(ROOT, file), white=job.get("white", 232), holes=bool(job.get("holes")))
         else:
             file = "%s/%s.webp" % (target["dir"], job["id"])
             image = Image.open(source).convert("RGB")

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <defs><linearGradient id="g44474f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#696c72"/><stop offset=".5" stop-color="#44474f"/><stop offset="1" stop-color="#36393f"/></linearGradient><linearGradient id="ge23a2e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e86158"/><stop offset=".5" stop-color="#e23a2e"/><stop offset="1" stop-color="#c73428"/></linearGradient><linearGradient id="gf47f20" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6994d"/><stop offset=".5" stop-color="#f47f20"/><stop offset="1" stop-color="#d56b1d"/></linearGradient><linearGradient id="gfbbf1d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fccc4a"/><stop offset=".5" stop-color="#fbbf1d"/><stop offset="1" stop-color="#db9e1a"/></linearGradient></defs>
+  <g fill="none" stroke="#3a2418" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M500 60L950 650H50Z" fill="url(#gf47f20)"/>
+    <clipPath id="k12"><path d="M500 60L950 650H620Z"/></clipPath><path d="M500 60L950 650H620Z" fill="url(#gfbbf1d)"/><g clip-path="url(#k12)"></g><path d="M500 60L950 650H620Z" fill="none"/>
+    <path d="M500 180L640 650H360Z" fill="url(#g44474f)"/>
+    <path d="M500 180C490 380 440 540 330 650H250L500 60Z" fill="url(#gf47f20)"/>
+    <path d="M470 150L190 590" fill="none" stroke="#fff" stroke-width="16" opacity="0.4"/>
+    <path d="M500 60V20" fill="none" stroke-width="14"/>
+    <path d="M500 15L590 42L500 70Z" fill="url(#ge23a2e)"/>
+    <path d="M50 650H950" fill="none" stroke-width="14"/>
+  </g>
+</svg>
