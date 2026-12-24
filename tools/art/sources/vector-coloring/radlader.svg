@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <rect width="1536" height="1024" fill="white"/>
+  <g fill="white" stroke="black" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(1330 150)"><circle cx="0" cy="0" r="60"/><path d="M78 24L107 33" fill="none"/><path d="M49 66L67 90" fill="none"/><path d="M1 82L2 112" fill="none"/><path d="M-47 67L-65 92" fill="none"/><path d="M-78 26L-106 36" fill="none"/><path d="M-78 -24L-107 -33" fill="none"/><path d="M-49 -66L-67 -90" fill="none"/><path d="M-1 -82L-2 -112" fill="none"/><path d="M47 -67L65 -92" fill="none"/><path d="M78 -26L106 -36" fill="none"/></g>
+    <g transform="translate(230 190)"><path d="M-120 40C-170 40-170-25-115-25C-110-75-45-90-15-55C15-95 85-80 85-30C140-35 145 40 95 40Z"/></g>
+    <path d="M40 900H1496" fill="none"/>
+    <path d="M1200 625C1250 520 1330 540 1360 610C1425 650 1445 740 1440 830L1230 800Z"/>
+    <path d="M215 700V560Q215 505 270 495L600 460V720H260Q215 720 215 700Z"/>
+    <path d="M290 560V650M345 552V650M400 545V650" fill="none"/>
+    <path d="M330 492V400Q330 385 345 385H365Q380 385 380 400V486Z"/>
+    <path d="M545 720V275H800L880 600V720Z"/>
+    <path d="M600 320H765L825 560H600Z"/>
+    <g transform="translate(690 430)"><path d="M-78 150C-78 80-50 52 0 52C50 52 78 80 78 150Z"/><circle cx="0" cy="0" r="48"/><circle cx="-15" cy="-4" r="7" fill="black" stroke="none"/><circle cx="19" cy="-4" r="7" fill="black" stroke="none"/><path d="M-14 17Q4 34 22 17" fill="none" stroke-width="8"/><path d="M-50-16C-50-72 46-72 48-16Z"/><path d="M10-40H66Q82-26 68-12H10Z"/></g>
+    <path d="M545 555H870L885 600V720H545Z"/>
+    <path d="M650 640H710" fill="none"/>
+    <rect x="510" y="225" width="330" height="52" rx="20"/>
+    <path d="M800 720L850 600H1000Q1040 600 1040 640V720Z"/>
+    <path d="M900 620L1080 600L1190 740" fill="none" stroke-width="62"/><path d="M900 620L1080 600L1190 740" fill="none" stroke="white" stroke-width="40"/>
+    <circle cx="905" cy="620" r="17"/>
+    <circle cx="1078" cy="602" r="17"/>
+    <path d="M1165 600H1255L1465 838Q1480 864 1450 864H1240C1120 850 1110 700 1165 600Z"/>
+    <path d="M1215 690L1330 820H1255C1205 805 1195 745 1215 690Z" fill="none"/>
+    <circle cx="400" cy="768" r="132"/><circle cx="400" cy="768" r="77"/><circle cx="400" cy="768" r="26"/>
+    <circle cx="900" cy="768" r="132"/><circle cx="900" cy="768" r="77"/><circle cx="900" cy="768" r="26"/>
+  </g>
+</svg>

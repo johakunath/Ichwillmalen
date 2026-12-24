@@ -1,0 +1,131 @@
+{
+  "set": "vector-coloring",
+  "variants": 1,
+  "target": {
+    "section": "coloring",
+    "dir": "templates/coloring"
+  },
+  "jobs": [
+    {
+      "id": "dino-bus",
+      "name": "Der Dino-Bus",
+      "kind": "lineart",
+      "subject": "A double-decker bus full of dinosaurs, a child and a driver.",
+      "theme": "dinos",
+      "level": "hard",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/dino-bus.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "monstertruck",
+      "name": "Der Monstertruck",
+      "kind": "lineart",
+      "subject": "A monster truck with huge lugged wheels, a flag and a plain bolt on its side.",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/monstertruck.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "dino-rennauto",
+      "name": "T-Rex im Rennauto",
+      "kind": "lineart",
+      "subject": "A smiling T-Rex drives an open racing car with a plain star.",
+      "theme": "dinos",
+      "level": "easy",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/dino-rennauto.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "betonmischer",
+      "name": "Der Betonmischer",
+      "kind": "lineart",
+      "subject": "A concrete mixer with a striped drum, hopper and chute.",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/betonmischer.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "baustein-dino",
+      "name": "Baustein-Langhals",
+      "kind": "lineart",
+      "subject": "A long-necked dinosaur built from generic toy bricks.",
+      "theme": "bricks",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/baustein-dino.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "autotransporter",
+      "name": "Der Autotransporter",
+      "kind": "lineart",
+      "subject": "A car transporter with four small cars on two decks.",
+      "theme": "vehicles",
+      "level": "hard",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/autotransporter.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "radlader",
+      "name": "Der Radlader",
+      "kind": "lineart",
+      "subject": "A wheel loader carrying a heap of sand.",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/radlader.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "dino-ballon",
+      "name": "Der Dino im Heißluftballon",
+      "kind": "lineart",
+      "subject": "A smiling dinosaur waves from the basket of a hot-air balloon.",
+      "theme": "dinos",
+      "level": "easy",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/dino-ballon.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "abschleppwagen",
+      "name": "Der Abschleppwagen",
+      "kind": "lineart",
+      "subject": "A tow truck lifts the front of a small car with its hook.",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/abschleppwagen.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "strassenwalze",
+      "name": "Die Straßenwalze",
+      "kind": "lineart",
+      "subject": "A road roller with a big drum on fresh road between two cones.",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/strassenwalze.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "baustein-schiff",
+      "name": "Baustein-Schiff",
+      "kind": "lineart",
+      "subject": "A sailing ship built from generic toy bricks on two waves.",
+      "theme": "bricks",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-coloring/baustein-schiff.svg",
+      "pick": "v1"
+    }
+  ]
+}

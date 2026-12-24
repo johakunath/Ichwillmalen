@@ -106,6 +106,17 @@ Screen every batch yourself before the owner sees it; in the first batch about o
 
 A hand-drawn variant uses a `v` suffix. Its job records `source_svg` with the editable source. Render that SVG to PNG at the generate size and run the line-art check before exporting.
 
+### Vector pages without FLUX
+
+Line art can also be written as vectors on any machine, without a GPU. `tools/art/vector/kit.py` has the parts (wheels, drivers, three dino heads, toy bricks on a stud grid, clouds), `tools/art/vector/coloring.py` the pages. Good for vehicles, brick builds and dinosaurs of which only the head shows; whole animals and painted scenes stay with FLUX or Codex. Lines are 11 px wide; draw arms and poles with `bar` at 32 or wider, or the inside closes to black.
+
+```sh
+python tools/art/vector/coloring.py                    # SVG sources in tools/art/sources/vector-coloring/
+node tools/art/vector/render.cjs vector-coloring       # art-work/vector-coloring/<id>_v1.png
+python tools/art/vector/clean.py vector-coloring       # black and white, region numbers
+python tools/art/make_art.py export tools/art/jobs/vector-coloring.json
+```
+
 `retire` sets `"retired": true` on manifest entries. The pickers skip retired pictures, but the files stay in the repository and in the offline cache, and a saved draft that points to one still opens.
 
 After a batch: bump the cache version in `sw.js`, run `npm run versions` (picture hashes for the offline update) and run `npm run check`.
