@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+<rect width="1536" height="1024" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(1330 285.0) rotate(0) scale(0.32857142857142857 0.3286) translate(-350.0 -700.0)"><g fill="none" stroke="#000" stroke-width="33" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M350 15L409 130L518 60L511 189L640 182L570 291L685 350L570 409L640 517L511 511L518 640L409 570L350 685L291 570L183 640L189 511L60 518L130 409L15 350L130 291L60 182L189 189L182 60L291 130Z" fill="#fff"/>
+    <circle cx="350" cy="350" r="205" fill="#fff"/>
+    
+    <ellipse cx="280" cy="325" rx="20" ry="28" fill="#000" stroke="none"/>
+    <ellipse cx="420" cy="325" rx="20" ry="28" fill="#000" stroke="none"/>
+    <path d="M285 405Q350 470 415 405" fill="none" stroke-width="33"/>
+    
+    
+  </g></g>
+<g transform="translate(1000 150) rotate(0) scale(0.9)"><path d="M-130 60C-190 60-190-15-125-20C-120-85-40-100-5-55C35-95 110-75 108-15C170-15 175 60 118 60Z" fill="#fff"/></g>
+<g transform="translate(180 170) rotate(0) scale(1)"><path d="M-130 60C-190 60-190-15-125-20C-120-85-40-100-5-55C35-95 110-75 108-15C170-15 175 60 118 60Z" fill="#fff"/></g>
+<path d="M-40 560Q0 540 40 560T120 560T200 560T280 560T360 560T440 560T520 560T600 560T680 560T760 560T840 560T920 560T1000 560T1080 560T1160 560T1240 560T1320 560T1400 560T1480 560T1560 560V1100H-40Z" fill="#fff"/>
+<g transform="translate(1110 800) rotate(0) scale(0.5777777777777777 0.5778) translate(-450.0 -940.0)"><g fill="none" stroke="#000" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M430 40V720" fill="none" stroke-width="40"/><path d="M430 40V720" fill="none" stroke="#fff" stroke-width="14"/>
+    <path d="M455 60C660 130 780 330 790 600H455Z" fill="#fff"/>
+    <clipPath id="ksege1110_7"><path d="M405 130C270 260 150 430 110 600H405Z"/></clipPath><path d="M405 130C270 260 150 430 110 600H405Z" fill="#fff"/><g clip-path="url(#ksege1110_7)"><g stroke="#fff" stroke-width="46"><path d="M60 330H420M60 470H420"/></g></g><path d="M405 130C270 260 150 430 110 600H405Z" fill="none"/>
+    
+    <path d="M430 40L560 15V85L430 100Z" fill="#fff"/>
+    <path d="M50 690H860C850 800 780 890 690 900H230C130 890 60 800 50 690Z" fill="#fff"/>
+    <path d="M40 660H870Q885 660 885 680V700Q885 720 870 720H40Q25 720 25 700V680Q25 660 40 660Z" fill="#fff"/>
+    <path d="M95 790H812" fill="none" stroke-width="19"/>
+    <circle cx="290" cy="800" r="34" fill="#fff"/>
+    <circle cx="450" cy="800" r="34" fill="#fff"/>
+    <circle cx="610" cy="800" r="34" fill="#fff"/>
+  </g></g>
+<path d="M-40 760Q0 728 40 760T120 760T200 760T280 760T360 760T440 760T520 760T600 760T680 760T760 760T840 760T920 760T1000 760T1080 760T1160 760T1240 760T1320 760T1400 760T1480 760T1560 760V1100H-40Z" fill="#fff"/>
+<path d="M-40 1060V880C120 820 240 820 420 830C640 830 760 880 830 980L850 1060Z" fill="#fff"/>
+<g transform="translate(430 940) rotate(0) scale(0.8125 0.8125) translate(-320.0 -1080.0)"><g fill="none" stroke="#000" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 1050C60 970 130 960 170 960H470C520 960 590 980 580 1050Z" fill="#fff"/>
+    <clipPath id="kleuc430_10"><path d="M215 340H425L490 980H150Z"/></clipPath><path d="M215 340H425L490 980H150Z" fill="#fff"/><g clip-path="url(#kleuc430_10)"><g fill="#fff"><path d="M100 460H540V580H100ZM100 700H540V830H100Z"/></g></g><path d="M215 340H425L490 980H150Z" fill="none"/>
+    
+    <path d="M275 980V885Q275 840 320 840Q365 840 365 885V980Z" fill="#fff"/>
+    <clipPath id="kleuc430_11"><path d="M285 610H355V680H285Z"/></clipPath><path d="M285 610H355V680H285Z" fill="#fff"/><g clip-path="url(#kleuc430_11)"></g><path d="M285 610H355V680H285Z" fill="none"/>
+    <rect x="175" y="300" width="290" height="50" rx="12" fill="#fff"/>
+    <path d="M225 300V170H415V300Z" fill="#fff"/>
+    <path d="M288 170V300M352 170V300" fill="none" stroke-width="14"/>
+    <path d="M190 175C210 90 270 60 320 55C370 60 430 90 450 175Z" fill="#fff"/>
+    <circle cx="320" cy="40" r="22" fill="#fff"/>
+    
+  </g></g>
+<path d="M-40 955Q0 923 40 955T120 955T200 955T280 955T360 955T440 955T520 955T600 955T680 955T760 955T840 955T920 955T1000 955T1080 955T1160 955T1240 955T1320 955T1400 955T1480 955T1560 955V1100H-40Z" fill="#fff"/>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+<g fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<rect class="region" data-number="1" data-color="#a9dcf3" x="-30" y="-30" width="1600" height="1100" rx="0" fill="#ffffff"/>
+<ellipse pointer-events="none" cx="230" cy="200" rx="175.0" ry="42.0" fill="none" stroke-width="30.0"/><ellipse pointer-events="none" cx="230" cy="200" rx="175.0" ry="42.0" fill="none" stroke="#fbbf1d" stroke-width="16.0"/><circle class="region" data-number="2" data-color="#f47f20" cx="230" cy="200" r="100" fill="#ffffff"/><path pointer-events="none" d="M160 190Q170 140 220 128" fill="none" stroke="#fff" stroke-width="10.0" opacity="0.5"/><path pointer-events="none" d="M58 210Q230 284 402 210" stroke-width="30.0"/><path pointer-events="none" d="M58 210Q230 284 402 210" stroke="#fbbf1d" stroke-width="16.0"/>
+<path class="region" data-number="3" data-color="#fbbf1d" d="M1360 65L1388 122L1450 131L1405 175L1416 237L1360 208L1304 237L1315 175L1270 131L1332 122Z" fill="#ffffff"/>
+<path class="region" data-number="3" data-color="#fbbf1d" d="M1390 420L1408 456L1447 461L1419 489L1425 529L1390 510L1355 529L1361 489L1333 461L1372 456Z" fill="#ffffff"/>
+<path class="region" data-number="3" data-color="#fbbf1d" d="M120 420L138 456L177 461L149 489L155 529L120 510L85 529L91 489L63 461L102 456Z" fill="#ffffff"/>
+<path class="region" data-number="4" data-color="#a4afb7" d="M-40 1060V850C300 740 1240 740 1580 850V1060Z" fill="#ffffff"/>
+<ellipse class="region" data-number="4" data-color="#a4afb7" cx="210" cy="930" rx="95" ry="30.400000000000002" fill="#ffffff"/>
+<ellipse class="region" data-number="4" data-color="#a4afb7" cx="1290" cy="930" rx="105" ry="33.6" fill="#ffffff"/>
+<ellipse class="region" data-number="4" data-color="#a4afb7" cx="760" cy="930" rx="110" ry="35.2" fill="#ffffff"/>
+<g transform="translate(768 730) rotate(0) scale(0.9818181818181818 0.9818) translate(-550.0 -640.0)"><g fill="none" stroke="#3a2418" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path pointer-events="none" d="M330 420L260 560" fill="none" stroke-width="42"/><path pointer-events="none" d="M330 420L260 560" fill="none" stroke="#7d8a94" stroke-width="16"/><path pointer-events="none" d="M330 420L260 560" fill="none" stroke="#fff" opacity=".35" stroke-width="11" transform="translate(0 -4)"/><rect class="region" data-number="5" data-color="#44474f" x="200" y="552" width="120" height="40" rx="18" fill="#ffffff"/>
+    <path pointer-events="none" d="M770 420L840 560" fill="none" stroke-width="42"/><path pointer-events="none" d="M770 420L840 560" fill="none" stroke="#7d8a94" stroke-width="16"/><path pointer-events="none" d="M770 420L840 560" fill="none" stroke="#fff" opacity=".35" stroke-width="11" transform="translate(0 -4)"/><rect class="region" data-number="5" data-color="#44474f" x="780" y="552" width="120" height="40" rx="18" fill="#ffffff"/>
+    <path class="region" data-number="1" data-color="#a9dcf3" d="M320 290C320 90 420 40 550 40S780 90 780 290Z" fill="#ffffff"/>
+    <path class="region" data-number="6" data-color="#4f9f3c" d="M450 300C430 210 470 140 550 140S670 210 650 300Z" fill="#ffffff"/>
+    <path pointer-events="none" d="M505 145L480 85M595 145L620 85" fill="none" stroke-width="11"/>
+    <circle class="region" data-number="6" data-color="#4f9f3c" cx="478" cy="80" r="16" fill="#ffffff"/>
+    <circle class="region" data-number="6" data-color="#4f9f3c" cx="622" cy="80" r="16" fill="#ffffff"/>
+    <ellipse pointer-events="none" cx="515" cy="215" rx="16" ry="23" fill="#3a2418" stroke="none"/><circle pointer-events="none" cx="520" cy="207" r="6" fill="#fff" stroke="none"/>
+    <ellipse pointer-events="none" cx="585" cy="215" rx="16" ry="23" fill="#3a2418" stroke="none"/><circle pointer-events="none" cx="590" cy="207" r="6" fill="#fff" stroke="none"/>
+    <path pointer-events="none" d="M518 258Q550 285 582 258" fill="none" stroke-width="11"/>
+    <path pointer-events="none" d="M365 250C370 140 420 95 480 78" fill="none" stroke="#fff" stroke-width="18" opacity="0.8"/>
+    <path class="region" data-number="7" data-color="#8a5cc2" d="M40 380C60 300 280 260 550 260S1040 300 1060 380C1040 470 820 500 550 500S60 470 40 380Z" fill="#ffffff"/>
+    <path pointer-events="none" d="M150 325C280 292 420 285 560 285" fill="none" stroke="#fff" stroke-width="16" opacity="0.5"/>
+    <circle class="region" data-number="3" data-color="#fbbf1d" cx="170" cy="385" r="34" fill="#ffffff"/><circle pointer-events="none" cx="159.8" cy="374.8" r="8.5" fill="#fff" stroke="none"/>
+    <circle class="region" data-number="3" data-color="#fbbf1d" cx="355" cy="415" r="34" fill="#ffffff"/><circle pointer-events="none" cx="344.8" cy="404.8" r="8.5" fill="#fff" stroke="none"/>
+    <circle class="region" data-number="3" data-color="#fbbf1d" cx="550" cy="424" r="34" fill="#ffffff"/><circle pointer-events="none" cx="539.8" cy="413.8" r="8.5" fill="#fff" stroke="none"/>
+    <circle class="region" data-number="3" data-color="#fbbf1d" cx="745" cy="415" r="34" fill="#ffffff"/><circle pointer-events="none" cx="734.8" cy="404.8" r="8.5" fill="#fff" stroke="none"/>
+    <circle class="region" data-number="3" data-color="#fbbf1d" cx="930" cy="385" r="34" fill="#ffffff"/><circle pointer-events="none" cx="919.8" cy="374.8" r="8.5" fill="#fff" stroke="none"/>
+  </g></g>
+</g>
+</svg>

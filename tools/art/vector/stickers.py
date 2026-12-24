@@ -1,7 +1,9 @@
 """Stickers of the set vector-stickers: `python tools/art/vector/stickers.py`, then render.cjs and make_art.py export."""
 import os
 from color import *
+from color import _clip
 
+_clip[0] = 0  # the same numbers no matter what was drawn before
 S = {}
 S["radlader"] = picture((0, 0, 1200, 800),
     P(BROWN, "M935 460C965 380 1035 385 1060 445C1115 470 1140 560 1130 640L950 620Z"),

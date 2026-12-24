@@ -1,0 +1,120 @@
+{
+  "set": "vector-lines",
+  "variants": 1,
+  "target": {
+    "section": "coloring",
+    "dir": "templates/coloring"
+  },
+  "jobs": [
+    {
+      "id": "u-boot-tauchfahrt",
+      "name": "Das U-Boot taucht",
+      "kind": "lineart",
+      "subject": "Das U-Boot taucht",
+      "theme": "vehicles",
+      "level": "hard",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/u-boot-tauchfahrt.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "ufo-besuch",
+      "name": "Besuch vom Ufo",
+      "kind": "lineart",
+      "subject": "Besuch vom Ufo",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/ufo-besuch.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "leuchtturm-meer",
+      "name": "Der Leuchtturm am Meer",
+      "kind": "lineart",
+      "subject": "Der Leuchtturm am Meer",
+      "theme": "nature",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/leuchtturm-meer.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "rennauto-start",
+      "name": "Das Rennauto",
+      "kind": "lineart",
+      "subject": "Das Rennauto",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/rennauto-start.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "planierraupe",
+      "name": "Die Planierraupe",
+      "kind": "lineart",
+      "subject": "Die Planierraupe",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/planierraupe.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "postauto-dorf",
+      "name": "Das Postauto",
+      "kind": "lineart",
+      "subject": "Das Postauto",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/postauto-dorf.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "zelt-wald",
+      "name": "Zelten im Wald",
+      "kind": "lineart",
+      "subject": "Zelten im Wald",
+      "theme": "nature",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/zelt-wald.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "ballonfahrt",
+      "name": "Zwei Ballons",
+      "kind": "lineart",
+      "subject": "Zwei Ballons",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/ballonfahrt.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "zug-tal",
+      "name": "Der Zug im Tal",
+      "kind": "lineart",
+      "subject": "Der Zug im Tal",
+      "theme": "vehicles",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/zug-tal.svg",
+      "pick": "v1"
+    },
+    {
+      "id": "haus-regenbogen",
+      "name": "Das Haus unter dem Regenbogen",
+      "kind": "lineart",
+      "subject": "Das Haus unter dem Regenbogen",
+      "theme": "nature",
+      "level": "medium",
+      "variants": 0,
+      "source_svg": "tools/art/sources/vector-lines/haus-regenbogen.svg",
+      "pick": "v1"
+    }
+  ]
+}

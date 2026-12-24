@@ -9,6 +9,7 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 - **Batch 2:** more for the pen activities from pictures that already ship: Straßenmaler has twelve places (new: Bausteinland, Winterdorf, Strand, Berge, Lokschuppen, Spielzimmer) with snow and brick roads and ten vehicles (two rows on a phone), Waschanlage 24 guests, Sternbilder-Buch 17 pages. Cache `studio-v23`. Device check PEN3-02.
 - **Batch 3:** 23 stickers drawn as coloured vectors (`tools/art/vector/stickers.py`): building machines, racing car, monster truck, boats, balloon, ufo, and things for the scenery (house, trees, sun, moon, rainbow). Eight of them are guests in the Waschanlage (32 now); monster truck and racing car drive in Straßenmaler instead of the mixer and the ambulance. Cache `studio-v24`. Device check ART-04.
 - **Batch 3, scenes** (`tools/art/vector/scenes.py`): seven pictures for Zauberwasser, five for Bilderpuzzle, five stages for Klebewelten and four worlds for Suchspaß. The dinos and people in them are the FLUX stickers. Same cache version.
+- **Batch 4:** ten more colouring pages made from the coloured drawings (`tools/art/vector/lines.py`): submarine, ufo, lighthouse, racing car, bulldozer, post van, tent, balloons, train, house under the rainbow. Cache `studio-v25`. Device check ART-05. The same script writes tap-to-fill versions for Farbenfreunde into `tools/art/sources/vector-regions/`; they are not in the app, because bringing that activity back is the owner's choice.
 
 ## Sounds and strong colours on 2026-12-22
 

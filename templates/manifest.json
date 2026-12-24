@@ -86,6 +86,16 @@
     {"name":"Smiley","file":"templates/pixel/smiley.json","level":"easy","theme":"shapes"}
   ],
   "coloring": [
+    {"name":"Das U-Boot taucht","file":"templates/coloring/u-boot-tauchfahrt.png","level":"hard","theme":"vehicles"},
+    {"name":"Besuch vom Ufo","file":"templates/coloring/ufo-besuch.png","level":"medium","theme":"vehicles"},
+    {"name":"Der Leuchtturm am Meer","file":"templates/coloring/leuchtturm-meer.png","level":"medium","theme":"nature"},
+    {"name":"Das Rennauto","file":"templates/coloring/rennauto-start.png","level":"medium","theme":"vehicles"},
+    {"name":"Die Planierraupe","file":"templates/coloring/planierraupe.png","level":"medium","theme":"vehicles"},
+    {"name":"Das Postauto","file":"templates/coloring/postauto-dorf.png","level":"medium","theme":"vehicles"},
+    {"name":"Zelten im Wald","file":"templates/coloring/zelt-wald.png","level":"medium","theme":"nature"},
+    {"name":"Zwei Ballons","file":"templates/coloring/ballonfahrt.png","level":"medium","theme":"vehicles"},
+    {"name":"Der Zug im Tal","file":"templates/coloring/zug-tal.png","level":"medium","theme":"vehicles"},
+    {"name":"Das Haus unter dem Regenbogen","file":"templates/coloring/haus-regenbogen.png","level":"medium","theme":"nature"},
     {"name":"Der Dino-Bus","file":"templates/coloring/dino-bus.png","level":"hard","theme":"dinos"},
     {"name":"Der Monstertruck","file":"templates/coloring/monstertruck.png","level":"hard","theme":"vehicles"},
     {"name":"T-Rex im Rennauto","file":"templates/coloring/dino-rennauto.png","level":"hard","theme":"dinos"},
