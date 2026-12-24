@@ -36,7 +36,7 @@ One PR per phase. Each phase ends with a tablet test plan; findings go into the 
 | 1b | Activity screens: one fixed tool rail on the left for every activity and the picture picker (owner decision 2026-12-22: the hand rests at the bottom and on the right; no function may be lost), picture buttons, band colours, bigger pictures | Implemented and browser-tested 2026-12-22. Needs device check RAIL-01. |
 | 2 | Magic pens in Malatelier: Regenbogen, Glitzer, Neon, stamp brushes, Zauberstift, Kaleidoskop, pressure and tilt | Implemented and browser-tested 2026-12-22: glitter, neon, three trails (dino, tyre, brick), wand, kaleidoscope, flat pencil. Regenbogen existed. Needs device check PENS-01. |
 | 3 | Pen-only activities: Straßenmaler, Waschanlage, Sternbilder-Buch | Implemented and browser-tested 2026-12-22 from existing pictures, without a mockup (owner asked to build the rest in one go). Needs device check PEN3-01. |
-| content | Content batches, one PR after each merge (owner request 2026-12-24). Batch 1: eleven vector colouring pages | Batch 1 implemented and browser-tested. Needs device check ART-03. |
+| content | Content batches, one PR after the other, merged by the agent after review (owner request 2026-12-24). Batch 1: eleven vector colouring pages | Batch 1 implemented and browser-tested. Needs device check ART-03. |
 | 4 | Device test after every phase | Ongoing |
 
 ## Open device checks

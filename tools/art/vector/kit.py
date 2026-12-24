@@ -40,10 +40,28 @@ def longhead(neck=260): return p(f'M-48 {neck}C-50 150-72 90-72 10C-72-62-20-92 
 def trikehead():
     sc='M-60 118C-100 140-140 120-138 88C-176 80-190 36-166 14C-190-14-176-56-142-62C-138-100-94-118-66-98C-44-130 6-130 24-98C54-104 80-84 78-54L20 90Z'
     return p(sc)+p('M34-64C40-120 70-160 112-184C112-130 104-90 84-52Z')+p('M-60 96C-112 30-86-66 8-72C78-76 108-34 156-18C200-2 214 40 188 82C172 64 150 80 120 94C60 118-20 124-60 96Z')+p('M-34-56C-36-116-12-160 26-190C34-136 30-90 14-62Z')+p('M136-24C142-52 156-70 176-82C182-56 180-30 170-8Z')+eye(40,-6,.9)+e(172,22,7,6)+l('M176 66C140 84 90 84 62 58')
-U=70;BH=76
-def brick(cx,cy,n,h=1,ox=0,oy=0): # n studs wide, position in studs / rows from the bottom
-    x=ox+cx*U;y=oy-(cy+h)*BH
-    return ''.join(r(round(x+i*U+15),y-19,40,30,6) for i in range(n))+r(round(x),y,n*U,h*BH,5)
+def brick(cx,cy,n,h=1,ox=0,oy=0,U=92,B=96): # n studs wide; cx in studs, cy in rows from the bottom
+    x=ox+cx*U;y=oy-(cy+h)*B
+    return ''.join(r(round(x+i*U+U*.2),round(y-B*.24),round(U*.6),40,8) for i in range(n))+r(round(x),round(y),n*U,round(h*B),7)
+# ---- Surroundings: few, big shapes that can be coloured as well
+def fit(inner,cx,gy,s,x=768,y=935): return g(inner,f'translate({x} {y}) scale({s}) translate({-cx} {-gy})') # cx on x, its ground gy on y
+def bigsun(x,y,s=1): # rays are closed shapes too
+    rays=''.join(g(p('M-24-92L0-148L24-92Z'),f'rotate({i*36+8})') for i in range(10))
+    return g(rays+c(0,0,74),f'translate({x} {y}) scale({s})')
+def hills(y=640,flip=False):
+    d=f'M-20 {y+70}C180 {y-110} 470 {y-70} 690 {y+50}C840 {y+130} 960 {y+230} 1010 1044H-20Z',f'M-20 {y+110}C700 {y-20} 900 {y-130} 1200 {y-130}S1450 {y-40} 1556 {y+30}V1044H-20Z'
+    return g(p(d[1])+p(d[0]),'translate(1536 0) scale(-1 1)' if flip else '')
+def road(y=935): return r(-20,y,1576,130)+''.join(r(x,y+34,130,28,10) for x in range(60,1536,240))
+def meadow(y=935): return p(f'M-20 {y}H1556V1044H-20Z')
+def tree(x,y,s=1): return g(p('M-22 0L-16-150H16L22 0Z')+p('M-95-110C-160-120-160-215-100-225C-100-300-15-325 20-280C80-310 135-255 110-205C160-180 140-105 85-110Z'),f'translate({x} {y}) scale({s})')
+def fir(x,y,s=1): return g(r(-20,-60,40,60)+p('M-120-50L-50-150H50L120-50Z')+p('M-98-130L-38-225H38L98-130Z')+p('M-74-205L0-320L74-205Z'),f'translate({x} {y}) scale({s})')
+def house(x,y,s=1): return g(r(60,-330,44,90)+r(-130,-200,260,200)+p('M-165-195L0-345L165-195Z')+r(-95,-150,80,76,6)+l('M-55-150V-74M-95-112H-15')+p('M25 0V-110Q25-150 62-150Q100-150 100-110V0Z'),f'translate({x} {y}) scale({s})')
+def palm(x,y,s=1):
+    leaf='M0 0C40-70 130-80 190-10C130-22 90-10 70 14C50-6 25-8 0 0Z'
+    return g(clipped('M-26 0C-10-120-14-220 0-300H34C22-220 26-120 34 0Z',l('M-40-75H60M-40-150H60M-40-225H60'))+''.join(g(p(leaf),f'translate(16 -300) {t}') for t in('rotate(35)','rotate(35) scale(-1 1) rotate(70)','rotate(-25)','scale(-1 1) rotate(-25)','rotate(-80) scale(.8)')),f'translate({x} {y}) scale({s})')
+def volcano(x,y,s=1): return g(p('M-300 0C-200-60-130-220-90-320H90C130-220 200-60 300 0Z')+p('M-90-320H90C120-270 80-240 62-190C44-240 18-240 4-170C-14-240-44-250-60-215C-76-250-112-270-90-320Z')+g(p('M-70 40C-120 40-120-20-70-25C-70-75 5-85 25-50C70-70 115-25 85 15C80 40 60 40 40 40Z'),'translate(0 -390)'),f'translate({x} {y}) scale({s})')
+def bird(x,y,s=1): return g(p('M-70 0C-60-50 10-60 30-20C50-50 95-35 90 0L120 12L88 22C70 60-20 60-70 0L-110-20L-104 22Z')+dot(64,-4,8)+p('M-20 6C-10-20 30-14 34 8C20 30-10 28-20 6Z'),f'translate({x} {y}) scale({s})')
+def fish(x,y,s=1): return g(p('M-60 0L-125-48V48Z')+p('M-75 0C-40-70 50-70 95 0C50 70-40 70-75 0Z')+dot(52,-12,9)+l('M22-40Q0 0 22 40')+l('M72 18Q62 28 50 24',8),f'translate({x} {y}) scale({s})')
 def svg(*a):
     b='\n    '.join(a)
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">\n  <rect width="1536" height="1024" fill="white"/>\n  <g fill="white" stroke="black" stroke-width="{SW}" stroke-linejoin="round" stroke-linecap="round">\n    {b}\n  </g>\n</svg>\n'

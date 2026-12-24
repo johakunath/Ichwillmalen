@@ -28,6 +28,8 @@ A different style on purpose:
 - Region budget: easy about 12 areas, medium about 25, hard about 40. The main parts of the subject are big; areas smaller than a fingertip (about 30×30 px at 1536×1024) only appear as decoration inside a part.
 - The subject fills at least half of the page. A simple setting (ground line, sun, two clouds), no fields of grass or flowers.
 
+- **Big and a little richer** (owner feedback 2026-12-24 on the first vector pages): the subject fills the page edge to edge, its parts are few and large (four bus windows, not six), and two or three big things around it (hills, a house, a sun with closed rays) give more to colour. More areas than the budget are fine when the extra ones are big.
+
 ## Stickers and sprites (Klebewelten, Suchspaß, pen activities)
 
 - One object, side view, complete (nothing cut off), in the full-colour style, with a slightly thicker outline.

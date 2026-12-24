@@ -23,7 +23,7 @@
       "kind": "lineart",
       "subject": "A monster truck with huge lugged wheels, a flag and a plain bolt on its side.",
       "theme": "vehicles",
-      "level": "medium",
+      "level": "hard",
       "variants": 0,
       "source_svg": "tools/art/sources/vector-coloring/monstertruck.svg",
       "pick": "v1"
@@ -34,7 +34,7 @@
       "kind": "lineart",
       "subject": "A smiling T-Rex drives an open racing car with a plain star.",
       "theme": "dinos",
-      "level": "easy",
+      "level": "hard",
       "variants": 0,
       "source_svg": "tools/art/sources/vector-coloring/dino-rennauto.svg",
       "pick": "v1"
@@ -45,7 +45,7 @@
       "kind": "lineart",
       "subject": "A concrete mixer with a striped drum, hopper and chute.",
       "theme": "vehicles",
-      "level": "medium",
+      "level": "hard",
       "variants": 0,
       "source_svg": "tools/art/sources/vector-coloring/betonmischer.svg",
       "pick": "v1"
@@ -89,7 +89,7 @@
       "kind": "lineart",
       "subject": "A smiling dinosaur waves from the basket of a hot-air balloon.",
       "theme": "dinos",
-      "level": "easy",
+      "level": "medium",
       "variants": 0,
       "source_svg": "tools/art/sources/vector-coloring/dino-ballon.svg",
       "pick": "v1"
@@ -100,7 +100,7 @@
       "kind": "lineart",
       "subject": "A tow truck lifts the front of a small car with its hook.",
       "theme": "vehicles",
-      "level": "medium",
+      "level": "hard",
       "variants": 0,
       "source_svg": "tools/art/sources/vector-coloring/abschleppwagen.svg",
       "pick": "v1"
