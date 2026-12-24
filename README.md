@@ -38,8 +38,8 @@ Every activity has one fixed rail on the left with all its tools as pictures: th
 The three violet activities belong to the pen: it draws, while a finger taps things and otherwise sees a small pen where it touched (`js/pen-only.js`). Each has an ending that stays until the child chooses what comes next.
 
 - **Straßenmaler:** draw a road from the car to whoever is waiting, in one go or in pieces. The car drives along it when the pen is lifted, friends beside the road hop, and on arrival something happens (the egg hatches) and the dino with the hat comes along. Six places with their own kind of road (dirt, asphalt, moon dust, rainbow), six vehicles, drive again, undo, a new road (undo brings the old one back) and the album. Every place remembers its road.
-- **Waschanlage:** twelve muddy guests, vehicles and dinos. Sponge, shower and towel in any order that works: foam takes the mud, water takes the foam and leaves drops, the towel takes the drops. The clean guest gleams and hops. The bucket makes it muddy again.
-- **Sternbilder-Buch:** join neighbouring stars, in any order and direction, with as many lines as needed. When all are joined the picture appears in the sky. Eight pages; the star positions come from the sticker outlines (`tools/art/make_stars.py`).
+- **Waschanlage:** 24 muddy guests, vehicles and dinos. Sponge, shower and towel in any order that works: foam takes the mud, water takes the foam and leaves drops, the towel takes the drops. The clean guest gleams and hops. The bucket makes it muddy again.
+- **Sternbilder-Buch:** join neighbouring stars, in any order and direction, with as many lines as needed. When all are joined the picture appears in the sky. Seventeen pages; the star positions come from the sticker outlines (`tools/art/make_stars.py`).
 
 Hidden on the home screen since 2026-11-25, until they have new pictures (the pages still work and saved pictures open from the album):
 

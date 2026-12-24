@@ -291,7 +291,7 @@ async function main() {
           });
         const found = () => page.locator("#sky.found").count();
         const count = await page.evaluate(() => StarPictures.length);
-        assert.equal(count, 8);
+        assert.equal(count, 17);
         for (let i = 0; i < count; i++) {
           const stars = await places();
           assert.equal(await found(), 0);

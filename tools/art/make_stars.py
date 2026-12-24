@@ -14,6 +14,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # Sticker, name for parents, number of stars (few first: the book gets a little richer from page to page).
 PICTURES = [("rakete", "Rakete", 8), ("trex", "T-Rex", 12), ("bagger", "Bagger", 12), ("triceratops", "Triceratops", 12),
             ("feuerwehrauto", "Feuerwehrauto", 10), ("traktor", "Traktor", 10), ("dampflok", "Dampflok", 12),
+            ("vulkan", "Vulkan", 9), ("stegosaurus", "Stegosaurus", 14), ("flugzeug", "Flugzeug", 12),
+            ("dino-baby", "Dino-Baby", 11), ("baustein-haus", "Baustein-Haus", 8), ("hubschrauber", "Hubschrauber", 12),
+            ("flugsaurier", "Flugsaurier", 12), ("kipplaster", "Kipplaster", 11), ("spinosaurus", "Spinosaurus", 14),
             ("langhals", "Mond-Dino", 13)]
 GRID = 160
 NEAR = 0.12  # smallest distance between two stars, as a share of the longer side
