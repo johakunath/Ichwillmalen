@@ -108,6 +108,13 @@ body[data-mode="roads"] {
   object-fit: contain;
   pointer-events: none;
 }
+/* Ten vehicles: two rows below the picture on a phone. */
+@media (max-width: 650px) {
+  #road-cars {
+    flex-wrap: wrap;
+    padding: 0 40px;
+  }
+}
 #road-things > img {
   position: absolute;
   transform: translate(-50%, -100%);

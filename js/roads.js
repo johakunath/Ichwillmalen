@@ -98,6 +98,78 @@
         [S + "flugsaurier", 850, 260, 210],
       ],
     },
+    {
+      key: "bausteinplatte-gross",
+      name: "Bausteinland",
+      road: "bricks",
+      start: [260, 890],
+      goal: { at: [1150, 560], who: [F + "stein-giraffe", 1320, 600, 140] },
+      friends: [
+        [F + "stein-hund", 560, 610, 170],
+        [F + "stein-ente", 860, 910, 150],
+        [F + "stein-vogel", 880, 520, 130],
+      ],
+    },
+    {
+      key: "winterplatz",
+      name: "Winterdorf",
+      road: "snow",
+      start: [270, 700],
+      goal: { at: [1180, 540], who: [F + "bahn-kind", 1350, 580, 110] },
+      friends: [
+        [S + "felt-wollmammut", 620, 540, 230],
+        [F + "dino-rucksack", 800, 900, 190],
+        [F + "bau-vogel", 1090, 860, 110],
+      ],
+    },
+    {
+      key: "muschelbucht",
+      name: "Strand",
+      road: "dirt",
+      start: [330, 660],
+      goal: { at: [1090, 560], who: [S + "knet-krebs", 1290, 600, 200] },
+      friends: [
+        [F + "dino-kueken", 620, 520, 110],
+        [S + "spinosaurus", 760, 950, 240],
+        [F + "dino-schlaf", 1080, 900, 210],
+      ],
+    },
+    {
+      key: "alpenpass",
+      name: "Berge",
+      road: "asphalt",
+      start: [220, 880],
+      goal: { at: [1160, 560], who: [S + "filz-bergretter", 1330, 600, 100] },
+      friends: [
+        [S + "ankylosaurus", 560, 590, 240],
+        [F + "dino-blatt", 850, 500, 140],
+        [S + "stegosaurus", 840, 940, 250],
+      ],
+    },
+    {
+      key: "drehscheibenhof",
+      name: "Lokschuppen",
+      road: "asphalt",
+      start: [560, 900],
+      goal: { at: [1170, 640], who: [F + "bahn-schaffner", 1330, 690, 130] },
+      friends: [
+        [F + "bahn-lokfuehrer", 690, 620, 120],
+        [F + "bahn-taube", 950, 560, 100],
+        [F + "bahn-traeger", 960, 950, 160],
+      ],
+    },
+    {
+      key: "spielzimmer",
+      name: "Spielzimmer",
+      road: "rainbow",
+      start: [270, 880],
+      goal: { at: [1130, 560], who: [S + "baustein-haus", 1310, 600, 190] },
+      friends: [
+        [S + "ton-gabelstapler", 540, 570, 200],
+        [S + "baustein-roboter", 820, 530, 120],
+        [F + "stein-katze", 860, 920, 170],
+      ],
+    },
   ];
   // -1: the picture faces left and is mirrored to drive to the right.
   const cars = [
@@ -107,6 +179,10 @@
     ["traktor", "Traktor", 1],
     ["kipplaster", "Kipplaster", -1],
     ["bus", "Bus", -1],
+    ["betonmischer", "Betonmischer", -1],
+    ["krankenwagen", "Krankenwagen", -1],
+    ["dampflok", "Dampflok", -1],
+    ["baustein-auto", "Baustein-Auto", 1],
   ];
   // Each road from its widest, lowest layer up: width, colour, dashes.
   const roads = {
@@ -124,6 +200,16 @@
       [92, "#6c7180"],
       [80, "#e3e6ee"],
       [48, "#b4b9c8", [7, 28]],
+    ],
+    snow: [
+      [92, "#7fa6c4"],
+      [80, "#fff"],
+      [46, "#c9deec", [7, 26]],
+    ],
+    bricks: [
+      [92, "#a8701c"],
+      [80, "#f6c453"],
+      [34, "#dc9c2c", [34, 24]],
     ],
     rainbow: [
       [100, "#fff"],

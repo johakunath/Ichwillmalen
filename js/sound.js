@@ -185,6 +185,8 @@
     dirt: ["bandpass", 800, 0.31],
     asphalt: ["lowpass", 620, 0.36],
     moon: ["bandpass", 1500, 0.2],
+    snow: ["bandpass", 1900, 0.18],
+    bricks: ["bandpass", 1000, 0.28],
     rainbow: ["bandpass", 3000, 0.03, { every: 80, grain: "chime" }],
   };
   let voice = null,

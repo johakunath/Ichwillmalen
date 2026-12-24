@@ -6,6 +6,7 @@ Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). T
 
 - The owner asked for steady content growth: one PR at a time; the agent fixes review findings and merges itself, then goes on. Device checks no longer hold this up.
 - **Batch 1:** eleven new colouring pages (`tools/art/jobs/vector-coloring.json`), drawn as vectors because the cloud session has no FLUX: Dino-Bus, Monstertruck, T-Rex im Rennauto, Betonmischer, Baustein-Langhals, Autotransporter, Radlader, Dino im Heißluftballon, Abschleppwagen, Straßenwalze, Baustein-Schiff. Drawing kit and steps are in docs/IMAGE_PIPELINE.md. Cache `studio-v22`. Device check ART-03.
+- **Batch 2:** more for the pen activities from pictures that already ship: Straßenmaler has twelve places (new: Bausteinland, Winterdorf, Strand, Berge, Lokschuppen, Spielzimmer) with snow and brick roads and ten vehicles (two rows on a phone), Waschanlage 24 guests, Sternbilder-Buch 17 pages. Cache `studio-v23`. Device check PEN3-02.
 
 ## Sounds and strong colours on 2026-12-22
 
