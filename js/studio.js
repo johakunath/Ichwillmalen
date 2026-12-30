@@ -9,6 +9,7 @@
     roads: ["Straßenmaler", "Mal eine Straße, und das Auto fährt los."],
     wash: ["Waschanlage", "Schmutzig, schaumig, sauber."],
     stars: ["Sternbilder-Buch", "Verbinde die Sterne."],
+    dig: ["Dino-Ausgrabung", "Pinsel die Knochen frei."],
     trace: ["Zauberspuren", "Folge deiner Fantasie."],
     pixel: ["Kästchenkunst", "Aus kleinen Kästchen wird ein Bild."],
     pbn: ["Farbenfreunde", "Finde die passende Farbe."],
@@ -416,6 +417,7 @@
     roads: "explore",
     wash: "explore",
     stars: "explore",
+    dig: "explore",
   };
   function mount(key) {
     document.body.dataset.mode = key;

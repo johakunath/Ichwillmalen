@@ -1,10 +1,15 @@
-/* The pen activities: Straßenmaler, Waschanlage and Sternbilder-Buch. Only the
-   pen draws, a finger never leaves a mark, and each one has an ending that
+/* The pen activities: Straßenmaler, Waschanlage, Sternbilder-Buch and
+   Dino-Ausgrabung. Only the pen draws, a finger never leaves a mark, and each one has an ending that
    stays until the child chooses what comes next. */
 const { chromium } = require("playwright");
 const assert = require("./quiet-assert.cjs");
 const base = process.env.APP_URL || "http://127.0.0.1:8000";
-const sizes = { roads: [1536, 1024], wash: [1200, 800], stars: [1200, 800] };
+const sizes = {
+  roads: [1536, 1024],
+  wash: [1200, 800],
+  stars: [1200, 800],
+  dig: [1200, 800],
+};
 async function main() {
   const browser = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || undefined,
@@ -70,6 +75,7 @@ async function main() {
           ["roads", "#road-paper"],
           ["wash", "#wash-foam"],
           ["stars", "#sky-paper"],
+          ["dig", "#dig-sand"],
         ].map(async ([name, canvas]) => {
           const page = await open(name);
           const before = await pixels(page, canvas);
@@ -163,6 +169,7 @@ async function main() {
           ["roads", "Nächster Ort"],
           ["wash", "Der Nächste, bitte"],
           ["stars", "Nächste Seite"],
+          ["dig", "Neue Ausgrabung"],
         ].map(async ([name, next]) => {
           const page = await open(name);
           const problems = [];
@@ -329,6 +336,160 @@ async function main() {
         await page.context().close();
       },
     ),
+    check("Dino-Ausgrabung: brush, carry, wake up, lights out", async () => {
+      const page = await open("dig");
+      const bones = () =>
+        page.evaluate(async () => (await StudioStore.getDraft("dig")).bones);
+      const state = (key, wanted) =>
+        page.waitForFunction(
+          async ([key, wanted]) =>
+            (await StudioStore.getDraft("dig")).bones[key].state === wanted,
+          [key, wanted],
+          { timeout: 4000 },
+        );
+      const free = async (key) => {
+        const { x, y } = (await bones())[key];
+        await draw(
+          page,
+          "dig",
+          Array.from({ length: 8 }, (_, i) => [
+            x + (i % 2 ? 110 : -110),
+            Math.max(445, y - 95 + i * 27),
+          ]),
+          8,
+        );
+        await state(key, "loose");
+      };
+      // Where a piece of the bone is now, and the way from there to its place.
+      const ways = (key) =>
+        page.evaluate((key) => {
+          const middle = (n) => {
+            const r = n.getBoundingClientRect(),
+              s = document.querySelector(".scene").getBoundingClientRect();
+            return [
+              ((r.x + r.width / 2 - s.x) / s.width) * 1200,
+              ((r.y + r.height / 2 - s.y) / s.height) * 800,
+            ];
+          };
+          const part = "circle, rect, path:not([fill=none])";
+          return {
+            grip: middle(
+              document
+                .querySelector(`#dig-loose [data-bone="${key}"]`)
+                .querySelector(part),
+            ),
+            slot: DigDinos.trex.bones.find((b) => b.key === key).middle,
+            box: (() => {
+              const s = document.getElementById("dig-dino").style;
+              return ["left", "top", "width"].map((k) => parseFloat(s[k]));
+            })(),
+          };
+        }, key);
+      const carry = async (key, dx = 0, dy = 0) => {
+        await page.waitForTimeout(650);
+        const { grip, slot, box } = await ways(key),
+          scale = (box[2] * 12) / 512,
+          from = (await bones())[key];
+        const to = [
+          box[0] * 12 + slot[0] * scale + dx,
+          box[1] * 8 + slot[1] * scale + dy,
+        ];
+        await draw(page, "dig", [
+          grip,
+          [grip[0] + to[0] - from.x, grip[1] + to[1] - from.y],
+        ]);
+      };
+      // Brushing the meadow does nothing.
+      const full = await pixels(page, "#dig-sand");
+      await draw(page, "dig", [
+        [300, 200],
+        [420, 380],
+      ]);
+      assert.equal(await pixels(page, "#dig-sand"), full);
+      // Opened again untouched, the pen still shows where to begin.
+      await page.reload();
+      await ready(page);
+      assert.ok(await page.locator("#dig-pen").isVisible());
+      const keys = Object.keys(await bones());
+      assert.equal(keys.length, 6);
+      const [first, ...others] = keys;
+      await free(first);
+      // Far from its place it goes back, near it it snaps in.
+      const lay = (await bones())[first];
+      await carry(first, 330, 60);
+      await page.waitForTimeout(450);
+      assert.deepEqual((await bones())[first], lay);
+      await carry(first, 40, -30);
+      await state(first, "in");
+      // A dig that has begun survives a visit elsewhere and one wrong tap.
+      await page.reload();
+      await ready(page);
+      assert.equal((await bones())[first].state, "in");
+      assert.equal(await page.locator("#dig-skeleton .in").count(), 1);
+      assert.notEqual(await pixels(page, "#dig-sand"), full);
+      await button(page, "Neue Ausgrabung").click();
+      await page
+        .getByRole("button", { name: "Weitergraben", exact: true })
+        .click();
+      assert.equal((await bones())[first].state, "in");
+      for (const key of others) {
+        await free(key);
+        await carry(key);
+        await state(key, "in");
+      }
+      await page.waitForSelector("#dig-world.awake", { timeout: 3000 });
+      await page.waitForSelector("#dig-world.over", { timeout: 15000 });
+      // The end stays, also when it is opened again.
+      const end = await pixels(page, "#dig-sand");
+      await draw(page, "dig", [
+        [300, 600],
+        [700, 700],
+      ]);
+      assert.equal(await pixels(page, "#dig-sand"), end);
+      await page.reload();
+      await ready(page);
+      assert.equal(await page.locator("#dig-world.over").count(), 1);
+      await button(page, "Neue Ausgrabung").click();
+      assert.equal(await page.locator("#dig-world.over").count(), 0);
+      assert.ok(
+        Object.values(await bones()).every((b) => b.state === "buried"),
+      );
+      await page.context().close();
+    }),
+    check("Dino-Ausgrabung: a new dig in the middle of the walk", async () => {
+      const page = await open("dig");
+      await page.evaluate(async () => {
+        const saved = await StudioStore.getDraft("dig");
+        for (const b of Object.values(saved.bones)) b.state = "in";
+        saved.bones.skull = { state: "loose", x: 600, y: 620, turn: 0 };
+        await StudioStore.draft("dig", saved);
+      });
+      await page.reload();
+      await ready(page);
+      const target = await page.evaluate(() => {
+        const s = document.getElementById("dig-dino").style,
+          scale = (parseFloat(s.width) * 12) / 512;
+        return [
+          parseFloat(s.left) * 12 + 110 * scale,
+          parseFloat(s.top) * 8 + 88 * scale,
+        ];
+      });
+      await draw(page, "dig", [[600, 620], target]);
+      await page.waitForSelector("#dig-world.open", { timeout: 5000 });
+      await page.waitForTimeout(900);
+      await button(page, "Neue Ausgrabung").click();
+      await page.waitForTimeout(5500);
+      assert.equal(
+        await page.locator("#dig-world").getAttribute("class"),
+        "scene",
+      );
+      assert.equal(await page.locator("#dig-steps > *").count(), 0);
+      const still = await page
+        .locator("#dig-dino")
+        .evaluate((n) => getComputedStyle(n).transform);
+      assert.equal(still, "none");
+      await page.context().close();
+    }),
   ]);
   assert.deepEqual(errors, []);
   await browser.close();

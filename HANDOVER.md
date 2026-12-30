@@ -2,6 +2,14 @@
 
 Rules, product decisions and the repository map are in [AGENTS.md](AGENTS.md). This file only says what was done last and what comes next. Keep it short: replace old state instead of adding to it.
 
+## Dino-Ausgrabung on 2026-12-30
+
+- Fourth activity in **Entdecken** (`dig.html`, `js/dig.js`, `js/dig-bones.js`), from the owner's Notion idea. He chose layout A ("dig below, build above") with the museum ending from three mockups. What it does is in the README.
+- Bones are code, not pictures: drawn in the coordinates of the T-Rex sticker, so the skeleton turns into the sticker without a jump. The app asks at points all over a bone whether the sand is off (72%) and whether the pen is on it.
+- The draft keeps the bones and a small mask of the sand; the grains are always the same. The walk is not kept: a dig whose bones are all in opens at night.
+- `Splash` (drops that fly off) moved from `js/wash.js` to `js/pen-only.js`; points from `PenArea` carry the pen pressure now. How strong pressure works is a guess until DIG-01.
+- Cache `studio-v26`. Suites extended: explore, sound, rail, tablet, browser.
+
 ## Content batches from 2026-12-24
 
 - The owner asked for steady content growth: one PR at a time; the agent fixes review findings and merges itself, then goes on. Device checks no longer hold this up.
@@ -89,7 +97,7 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Next
 
-1. Device checks RAIL-01, TAB-03, PENS-01, PEN3-01 and SOUND-01 on the tablet, plus ART-03. All four phases of the plan are built; content batches go on beside the checks.
+1. Device checks RAIL-01, TAB-03, PENS-01, PEN3-01, DIG-01 and SOUND-01 on the tablet, plus ART-03. All four phases of the plan are built; content batches go on beside the checks.
 2. Open questions for the owner are in docs/BACKLOG.md (place for the body pictures).
 
 ## Things that are easy to get wrong
@@ -102,4 +110,4 @@ A full code audit led to fixes that do not change how the app looks or plays:
 
 ## Last validation
 
-2026-12-24 (content batch 1): core tests and all six browser suites pass, Chromium on Linux; each new page opened and tap-filled in the app. Not tried on the tablet.
+2026-12-30 (Dino-Ausgrabung): core tests and all six browser suites pass, Chromium on Linux. Not tried on the tablet.

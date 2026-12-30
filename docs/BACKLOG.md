@@ -33,6 +33,8 @@ Status words: **ask** (needs the owner's decision), **idea** (not decided), **pl
 | --- | --- | --- |
 | A natural ending for each existing activity | idea | Brief rule: every activity closes (the book shuts, the car parks). Zauberwasser, Bilderpuzzle, Suchspaß and Bunte Bilder have none. Mockup first. |
 | Zauberwasser cover that does not give the picture away, and a picture that fills a landscape screen | idea | |
+| Dino-Ausgrabung: more dinosaurs (Triceratops, Langhals, Stegosaurus from the stickers), one dig site each | idea | After DIG-01. A skeleton is one entry in `js/dig-bones.js`; the picker and "next" button come with the second one. |
+| Dino-Ausgrabung: a small chisel for stone as a second tool; one true fact per dinosaur for a parent to read aloud | idea | From the owner's Notion page. Left out of the first version: two tools ask for a choice before the fun starts, and he cannot read. |
 | Straßenmaler variant: wide roads to trace inside | idea | After the basic version works. |
 | Straßenmaler seen from above, with its own maps and vehicles | idea | Phase 3 uses the side view because those pictures exist. Only if he likes the activity; see the picture list in [ART_BIBLE.md](ART_BIBLE.md). |
 | "Erzähl mir dein Bild": a voice note recorded with a picture in the album | idea | A role for the parent (Draw and Tell). Needs microphone permission and storage. |

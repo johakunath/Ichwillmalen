@@ -70,7 +70,7 @@ async function main() {
   try {
     await check("Nine picture-led choices on the home screen", async () => {
       await go("index");
-      assert.equal(await page.locator(".play-card").count(), 9);
+      assert.equal(await page.locator(".play-card").count(), 10);
       const last = await page.locator(".play-card").last().boundingBox();
       assert.ok(
         last.y + last.height <= 768,
@@ -679,6 +679,7 @@ async function main() {
             "roads",
             "wash",
             "stars",
+            "dig",
             "pbn",
             "pixel",
             "trace",
@@ -772,6 +773,7 @@ async function main() {
           "roads",
           "wash",
           "stars",
+          "dig",
           "pixel",
           "trace",
           "pbn",

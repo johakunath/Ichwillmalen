@@ -1,6 +1,6 @@
 /* An atomic app shell and a complete local picture library, isolated by scope. */
 const PREFIX = "ichwillmalen:" + self.registration.scope + ":";
-const CACHE = PREFIX + "studio-v25";
+const CACHE = PREFIX + "studio-v26";
 const SHELL = [
   "./",
   "index.html",
@@ -13,6 +13,7 @@ const SHELL = [
   "roads.html",
   "wash.html",
   "stars.html",
+  "dig.html",
   "pixel.html",
   "trace.html",
   "pbn.html",
@@ -48,6 +49,8 @@ const SHELL = [
   "js/wash.js",
   "js/star-pictures.js",
   "js/stars.js",
+  "js/dig-bones.js",
+  "js/dig.js",
   "js/pbn.js",
   "js/pixel.js",
   "js/legacy-chrome.js",
