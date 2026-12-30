@@ -169,6 +169,7 @@ async function main() {
           "roads",
           "wash",
           "stars",
+          "dig",
           "trace",
           "pixel",
           "pbn",

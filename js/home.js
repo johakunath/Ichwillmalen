@@ -13,6 +13,7 @@
     { key: "roads", name: "Straßenmaler", band: "exploreCards" },
     { key: "wash", name: "Waschanlage", band: "exploreCards" },
     { key: "stars", name: "Sternbilder-Buch", band: "exploreCards" },
+    { key: "dig", name: "Dino-Ausgrabung", band: "exploreCards" },
   ];
   cards.forEach((card) => {
     const a = document.createElement("a");

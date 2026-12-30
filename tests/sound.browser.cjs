@@ -14,6 +14,7 @@ const pages = [
   "roads",
   "wash",
   "stars",
+  "dig",
 ];
 async function main() {
   const browser = await chromium.launch({
@@ -152,7 +153,7 @@ async function main() {
         }),
       ]),
     ),
-    check("Road, car wash and stars answer with their own sound", () =>
+    check("Road, car wash, stars and dig answer with their own sound", () =>
       Promise.all([
         visit("roads").then(async (page) => {
           const spots = await page.evaluate(() =>
@@ -190,6 +191,11 @@ async function main() {
           });
           await drag(page, "#sky", a, b);
           await wait(page, "star");
+          await page.context().close();
+        }),
+        visit("dig").then(async (page) => {
+          await drag(page, "#dig-world", [0.3, 0.7], [0.6, 0.8]);
+          await wait(page, "sand");
           await page.context().close();
         }),
       ]),

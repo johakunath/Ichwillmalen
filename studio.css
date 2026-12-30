@@ -979,9 +979,9 @@ body.in-album .mascot {
   grid-template-columns: 1fr 1fr 1fr 0.72fr;
   gap: 12px;
 }
-/* Three wide cards: their pictures are 2 : 1. */
+/* Four wide cards: their pictures are 2 : 1. */
 .band-explore .band-cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .play-card,
 .side-tile {
@@ -1141,6 +1141,7 @@ body.studio-home:not(.in-album) .home {
     grid-template-rows: none;
   }
   .band-explore .band-cards {
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
   .band-explore .card-name {

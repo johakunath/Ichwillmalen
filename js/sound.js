@@ -182,6 +182,7 @@
     shower: ["bandpass", 2300, 0.28, { steady: true }],
     towel: ["bandpass", 780, 0.34],
     mud: ["lowpass", 500, 0.03, { every: 90, grain: "splat" }],
+    sand: ["bandpass", 2100, 0.24],
     dirt: ["bandpass", 800, 0.31],
     asphalt: ["lowpass", 620, 0.36],
     moon: ["bandpass", 1500, 0.2],

@@ -1,5 +1,5 @@
-/* The pen activities (home band "Entdecken"): Straßenmaler, Waschanlage and
-   Sternbilder-Buch. The rail is in rail.css. */
+/* The pen activities (home band "Entdecken"): Straßenmaler, Waschanlage,
+   Sternbilder-Buch and Dino-Ausgrabung. The rail is in rail.css. */
 body {
   height: 100dvh;
   overflow: hidden;
@@ -345,6 +345,126 @@ body[data-mode="stars"] {
   to {
     transform: translateX(70cqw);
     opacity: 0;
+  }
+}
+
+/* ---------- Dino-Ausgrabung ---------- */
+body[data-mode="dig"] {
+  --b: clamp(46px, 9.6dvh, 84px);
+}
+#dig-dino {
+  position: absolute;
+  transform-origin: 50% 100%;
+}
+#dig-dino > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dig-shadow {
+  filter: brightness(0) opacity(0.3);
+}
+/* The place of a bone is a pale trace of it until the bone is there. */
+#dig-skeleton {
+  overflow: visible;
+}
+#dig-skeleton > g {
+  opacity: 0.45;
+  filter: brightness(0) invert(1);
+}
+#dig-skeleton > .in {
+  opacity: 1;
+  filter: none;
+}
+#dig-skeleton > .here:not(.in) {
+  animation: here 0.7s ease-in-out 2;
+}
+@keyframes here {
+  50% {
+    opacity: 0.95;
+  }
+}
+.turning {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.turning.freed {
+  animation: freed 0.6s ease-out;
+}
+@keyframes freed {
+  30% {
+    transform: scale(1.18) rotate(-5deg);
+  }
+  65% {
+    transform: scale(0.97) rotate(3deg);
+  }
+}
+/* The skeleton turns into the living dinosaur. */
+.dig-alive {
+  opacity: 0;
+}
+.awake .dig-alive {
+  opacity: 1;
+  transition: opacity 1.1s ease-in-out;
+}
+.awake #dig-skeleton,
+.awake .dig-shadow {
+  opacity: 0;
+  transition: opacity 0.5s 0.8s;
+}
+.awake .dig-alive {
+  transform-origin: 50% 100%;
+  animation: hop 0.62s 1s ease-out;
+}
+#dig-door {
+  transition: opacity 0.4s;
+}
+.open #dig-door {
+  opacity: 0;
+}
+#dig-night {
+  opacity: 0;
+}
+.night #dig-night {
+  opacity: 1;
+  transition: opacity 1.8s ease-in-out;
+}
+.dark #dig-light {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.over #dig-dino {
+  visibility: hidden;
+}
+/* A dig that ended earlier opens asleep, without the way there. */
+.still * {
+  transition: none !important;
+}
+#dig-brush {
+  position: absolute;
+  width: 11cqw;
+  height: 11cqw;
+  translate: -12% -88%;
+  opacity: 0;
+  pointer-events: none;
+}
+#dig-brush.shown {
+  opacity: 1;
+}
+#dig-brush .icon {
+  width: 100%;
+  height: 100%;
+}
+.ready-pen.sweeps {
+  animation: sweeps 0.8s ease-in-out 2;
+}
+@keyframes sweeps {
+  25% {
+    transform: translateX(-3cqw);
+  }
+  75% {
+    transform: translateX(3cqw);
   }
 }
 @media (prefers-reduced-motion: reduce) {

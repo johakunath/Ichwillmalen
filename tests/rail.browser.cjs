@@ -13,6 +13,7 @@ const modes = [
   "roads",
   "wash",
   "stars",
+  "dig",
 ];
 const sizes = [
   [1280, 800],
@@ -111,6 +112,7 @@ async function main() {
         roads: ["#road-world", 0.72],
         wash: ["#wash-world", 0.8],
         stars: ["#sky", 0.8],
+        dig: ["#dig-world", 0.8],
       }).map(async ([mode, [selector, share]]) => {
         const page = await open(mode);
         const box = await page.locator(selector).boundingBox();

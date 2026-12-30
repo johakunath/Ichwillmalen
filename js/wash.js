@@ -20,7 +20,8 @@
   const mud = layer("wash-mud"),
     wet = layer("wash-wet"),
     foam = layer("wash-foam"),
-    splash = layer("wash-splash");
+    // What flies around: never part of the picture.
+    fling = Splash(document.getElementById("wash-splash"));
   const layers = [mud, wet, foam];
   const guests = [
     ["bagger", "Bagger"],
@@ -74,9 +75,7 @@
     visit = 0,
     pen = null,
     dirty = false,
-    looked = 0,
-    drops = [],
-    frame = 0;
+    looked = 0;
 
   // ---- The hall
   document.getElementById("wash-hall").innerHTML = (() => {
@@ -197,37 +196,6 @@ ${roll(38, "#e8845f", "#f6c453")}${roll(1082, "#58a7d8", "#7fb868")}`;
     wet.fill();
     wet.fillStyle = "#fff";
     disc(wet, x - r * 0.3, y + r * 0.1, r * 0.26);
-  }
-
-  // ---- What flies around: never part of the picture
-  function fling(x, y, colour, count, wild, r = 5) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (let i = 0; i < count && drops.length < 160; i++)
-      drops.push({
-        x: x + random(-40, 40),
-        y: y + random(-14, 14),
-        vx: random(-wild, wild),
-        vy: random(-wild, wild * 0.4),
-        r: random(r * 0.5, r * 1.3),
-        colour,
-        life: 0,
-      });
-    if (!frame) frame = requestAnimationFrame(fly);
-  }
-  function fly() {
-    splash.clearRect(0, 0, W, H);
-    drops = drops.filter((d) => {
-      d.vy += 0.75;
-      d.x += d.vx;
-      d.y += d.vy;
-      d.life++;
-      splash.globalAlpha = Math.max(0, 1 - d.life / 34);
-      splash.fillStyle = d.colour;
-      disc(splash, d.x, d.y, d.r);
-      return d.life < 34 && d.y < H;
-    });
-    splash.globalAlpha = 1;
-    frame = drops.length ? requestAnimationFrame(fly) : 0;
   }
 
   // ---- The tools

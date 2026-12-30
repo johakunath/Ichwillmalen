@@ -1,6 +1,7 @@
-/* Home cards of the pen activities (templates/cards/roads|wash|stars.webp), 2 : 1:
-   plays each one for a moment and keeps what is on the screen. The local server
-   must run (`npm start`). Afterwards `npm run versions`. */
+/* Home cards of the pen activities (templates/cards/roads|wash|stars|dig.webp),
+   2 : 1: plays each one for a moment and keeps what is on the screen. The local server
+   must run (`npm start`). Names of cards as arguments make only those.
+   Afterwards `npm run versions`. */
 const { chromium } = require("playwright");
 const fs = require("node:fs"),
   path = require("node:path");
@@ -56,13 +57,54 @@ const cards = {
       await page.waitForTimeout(2200);
     },
   },
+  dig: {
+    size: [1200, 800],
+    top: 0.04,
+    // Two bones are in, two lie free, and the brush is at work on the ribs.
+    async play(draw, page) {
+      await page.evaluate(() => {
+        const sand = document.createElement("canvas");
+        sand.width = 300;
+        sand.height = 200;
+        sand.getContext("2d").fillRect(0, 0, 300, 200);
+        const at = (state, x, y, turn) => ({ state, x, y, turn });
+        return StudioStore.draft("dig", {
+          dino: "trex",
+          bones: {
+            skull: at("in", 900, 700, 0),
+            tail: at("in", 900, 700, 0),
+            "leg-near": at("buried", 270, 535, 64),
+            ribs: at("buried", 640, 540, 14),
+            "leg-far": at("buried", 960, 535, -70),
+            arm: at("buried", 1100, 720, 0),
+          },
+          sand: sand.toDataURL(),
+        });
+      });
+      await page.reload();
+      await page.waitForSelector('.scene[data-ready="true"]');
+      await page.waitForTimeout(700);
+      const rows = (x, y) =>
+        Array.from({ length: 6 }, (_, i) => [
+          x + (i % 2 ? 105 : -105),
+          y - 70 + i * 28,
+        ]);
+      await draw(rows(270, 535));
+      await draw(rows(640, 540).slice(0, 5));
+      await page.waitForTimeout(900);
+    },
+  },
 };
+const wanted = process.argv.slice(2);
+const chosen = Object.entries(cards).filter(
+  ([key]) => !wanted.length || wanted.includes(key),
+);
 (async () => {
   const browser = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || undefined,
   });
   await Promise.all(
-    Object.entries(cards).map(async ([key, { size, top, play }]) => {
+    chosen.map(async ([key, { size, top, play }]) => {
       const context = await browser.newContext({
         viewport: { width: 1280, height: 800 },
         serviceWorkers: "block",
@@ -109,5 +151,5 @@ const cards = {
     }),
   );
   await browser.close();
-  console.log("CARDS: " + Object.keys(cards).join(", "));
+  console.log("CARDS: " + chosen.map(([key]) => key).join(", "));
 })();
